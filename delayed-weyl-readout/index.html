@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Exact large-register discrimination limits when a Weyl label is disclosed after all quantum measurements. Manuscript and proof outline.">
+<title>Delayed Weyl readout from identical quantum references</title>
+<style>
+:root{color-scheme:light;--ink:#1c2929;--muted:#455955;--line:#c7d8d0;--paper:#f3f7f5;--link:#14604d}*{box-sizing:border-box}body{margin:0;font:1rem/1.65 system-ui,sans-serif;background:var(--paper);color:var(--ink)}main{max-width:55rem;margin:auto;padding:clamp(1.2rem,5vw,4rem)}header{padding-bottom:1.35rem;border-bottom:1px solid var(--line)}h1{font:700 clamp(2.05rem,5.8vw,3.65rem)/1.08 Georgia,serif;letter-spacing:-.035em;margin:.35rem 0 1rem}h2{font-size:1.35rem;line-height:1.3;margin:0 0 .5rem}p{margin:.35rem 0 1rem}a{color:var(--link);text-underline-offset:.15em;overflow-wrap:anywhere}a:focus-visible{outline:3px solid #895714;outline-offset:4px}.kicker{font-size:.88rem;font-weight:720;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.byline,.note{color:var(--muted)}section{margin:1.8rem 0}.materials{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}.materials a{display:inline-flex;align-items:center;min-height:44px;padding:.35rem .7rem;border:1px solid var(--link);border-radius:.35rem;font-weight:700}.materials a:first-child{background:var(--link);color:#fff}.result{padding:1rem 1.2rem;border:1px solid var(--line);border-left:4px solid var(--link);background:white}ol,ul{padding-left:1.35rem}li+li{margin-top:.55rem}footer{border-top:1px solid var(--line);padding-top:1rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="kicker">Quantum state discrimination</p>
+<h1>Delayed Weyl readout from identical quantum references</h1>
+<p class="byline">hys-ops · Technical review draft · 29 November 2026</p>
+<p>Several copies of a quantum state are measured before the information that tells the receiver what to distinguish arrives. Once that information is disclosed, only the classical measurement record remains. How much can extra copies recover?</p>
+<nav class="materials" aria-label="Research materials">
+<a href="files/delayed-weyl-readout.pdf">Read the manuscript (PDF)</a>
+<a href="files/delayed-weyl-readout.tex">LaTeX source</a>
+</nav>
+<p class="note"><a href="files/SHA256SUMS">SHA-256 checksums</a></p>
+</header>
+<section class="result" aria-labelledby="results">
+<h2 id="results">What the manuscript proves</h2>
+<ul>
+<li>For a fixed odd prime local dimension, copy count and spectral profile, the optimal discrimination advantage in the large-register limit is a finite optimization over totally isotropic subspaces of the copy-index space. The converse allows arbitrary joint measurements before disclosure.</li>
+<li>For a qutrit eigenspace promise with a uniformly sampled label, three copies suffice for perfect discrimination at every register size. With one or two copies, even the optimal success probability tends to one half as the register grows.</li>
+<li>For the binary Pauli sign promise at fixed nonzero signal strength, keeping only a classical record before the label is disclosed requires a number of copies proportional to the number of qubits for any fixed target success probability strictly between chance and one. The manuscript also gives a distinct zero-error obstruction for compact connected groups, including strategies allowed to abstain.</li>
+</ul>
+</section>
+<section aria-labelledby="proof">
+<h2 id="proof">How the proof works</h2>
+<ol>
+<li><strong>Separate the informative terms.</strong> A Fourier expansion expresses the contrast between the two states in terms of tensor products of Weyl operators.</li>
+<li><strong>Find the terms that commute.</strong> The dot product on copy indices controls the commutation phase. Isotropic subspaces permit a joint measurement without knowing the later label.</li>
+<li><strong>Bound every other measurement.</strong> Fourier orthogonality suppresses nonisotropic terms. The remaining spectral projections yield a limiting distribution of compatible outcomes, giving a matching upper bound.</li>
+</ol>
+</section>
+<section aria-labelledby="benchmark">
+<h2 id="benchmark">Connection to a Pauli-learning benchmark</h2>
+<p><a href="https://arxiv.org/html/2112.00778#S3">Huang and coauthors, Fig. 2</a>, used two-copy Bell measurements and asked which of two disclosed Pauli strings had the larger expectation magnitude. In the same ideal state family, Bell records do not distinguish the sign. Section 3 shows the copy cost if the output also includes the sign and the receiver still finishes all measurements before disclosure. With the experiment’s signal magnitude 0.95 and the uniform nonidentity-Pauli prior of their theoretical Task 1, at 20 qubits the bound rules out 70% sign accuracy from ten or fewer copies. This is a bound in the ideal model, not a reported hardware measurement or a guarantee that eleven copies suffice.</p>
+</section>
+<section aria-labelledby="lean">
+<h2 id="lean">Formal verification</h2>
+<p>Lean formalization of the full manuscript is in progress. This page does not claim complete formal verification.</p>
+</section>
+<section aria-labelledby="context">
+<h2 id="context">Relation to earlier work</h2>
+<p>The fixed-disclosure formulation fits the framework of <a href="https://arxiv.org/abs/1804.09693">Carmeli, Heinosaari and Toigo</a>. Commuting tensor constructions occur in earlier stabilizer work, including <a href="https://arxiv.org/abs/2504.12263">Bittel and coauthors</a> and in a different discrimination problem in <a href="https://arxiv.org/abs/2609.07233">Li, Wang and Zheng, Theorem 2</a>. <a href="https://arxiv.org/abs/2412.19022">Chen, Gong and Zhang</a> study a closely related sign problem with nonadaptive two-copy blocks. The scope here is the arbitrary-collective-measurement converse for the delayed promise and the exact general spectral-profile optimum.</p>
+<h2 id="origin">Where the idea came from</h2>
+<p>Earlier work on Fourier Kirkwood–Dirac state spaces suggested using one measurement to handle many possible later labels. The proof here is independent of the KD theorems.</p>
+</section>
+<footer><p>Research direction by hys-ops. ChatGPT and Codex assisted with developing arguments, drafting, and formalization. No independent human review is recorded.</p></footer>
+</main>
+</body>
+</html>

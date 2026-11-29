@@ -1,0 +1,136 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper, margin=0.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\F}{\mathbb{F}}
+\begin{document}
+\begin{center}
+{\Large\bf Delayed Weyl readout from identical quantum references}\\[0.6em]
+{\small Technical review draft, revision 2 \quad\textbar\quad 29 November 2026}
+\end{center}
+\begin{abstract}
+Consider repeated copies of a Weyl eigenspace mixture whose axis is disclosed only after all quantum data have been measured. For each fixed odd prime local dimension, spectral profile, and copy number, we characterize the optimal limiting discrimination advantage as the register dimension grows. The answer is a finite optimization over totally isotropic subspaces of the copy-index space. In particular, the first copy number with nonvanishing large-register advantage is a zero-sum length of squared Fourier frequencies. For eigenspace states this threshold is two or three, according to the prime modulo four, whereas binary Pauli eigenspace states require order $n$ copies at fixed error on $n$ qubits. We also give a transfer to compact connected groups: a continuous transitive orbit of orthogonal choices can rule out even unambiguous delayed readout at every finite copy number.
+\end{abstract}
+
+\section{Problem}
+Fix an odd prime $p$, let $d=p^n$, and write $V=\F_p^{2n}$ with a nondegenerate alternating form $[\cdot,\cdot]$. Set $\omega=\exp(2\pi i/p)$. We take symmetric Weyl unitaries with
+\[
+ W_vW_w=\omega^{[v,w]/2}W_{v+w},\qquad
+ \Tr W_v=d\,1_{\{v=0\}}.
+\]
+Let $\mu$ be a probability law on $\F_p$ with Fourier transform $m_s=\sum_x\mu(x)\omega^{-sx}$. For $v\ne0$ define a state
+\[
+ \sigma_{v,b}=\frac1d\sum_{s\in\F_p}m_s\omega^{-bs}W_{sv}.
+\]
+It is a mixture, with weights $\mu(x)$, of the normalized projectors onto eigenvalues $\omega^{x+b}$ of $W_v$. Sample $(v,b)$ uniformly from $V\setminus\{0\}\times\F_p$ and an independent fair bit. The two alternatives are $r$ copies of $\sigma_{v,b}$ or $r$ copies of $\sigma_{v,b-1}$. A single joint POVM is allowed on the $r$ copies, but no quantum output is retained until $(v,b)$ is revealed. Write $A_{r,n}$ for the best value of $2P_{\rm succ}-1$.
+
+Equivalently, a finite Clifford action permutes orthogonal labels $(v,b)$ on an active register and acts by conjugation on the reference. Twirling a common unknown Clifford orientation on the labels $(v_0,0)$ and $(v_0,1)$, with the same fixed reference in both cases, gives the experiment above. The phase shift under Clifford conjugation is common to adjacent labels; the joint orbit is transitive on $(v,b)$. For this relative formulation the complete measurement and decoder can be Clifford-averaged without changing the information order or its score.
+
+\section{Exact large-register optimum}
+For $t=(t_1,\ldots,t_r)\in\F_p^r$, put $L(t)=\sum_i t_i$, $Q(t)=t\cdot t$, and $m(t)=\prod_i m_{t_i}$. A subspace $T\le\F_p^r$ is totally isotropic if $t\cdot u=0$ for all $t,u\in T$. For $T^*=\operatorname{Hom}_{\F_p}(T,\F_p)$ set
+\[
+ B(T)=\frac1{2|T|}\sum_{a\in T^*}
+ \left|\sum_{t\in T}m(t)\bigl(1-\omega^{L(t)}\bigr)\omega^{a(t)}\right|.
+\]
+
+\begin{theorem}
+For fixed $p,r,\mu$,
+\[
+ \lim_{n\to\infty} A_{r,n}=\max_{T\ \mathrm{totally\ isotropic}} B(T).
+\]
+For every finite $n$, the expression on the right is achievable. The converse allows arbitrary collective measurements of all copies made before the label is supplied.
+\end{theorem}
+
+\begin{proof}
+Define $X_{t,v}=\bigotimes_i W_{t_iv}$. For an effect $E$ put $q_E=\Tr E/d^r$ and $\tau_E=E/\Tr E$, ignoring zero effects. A general POVM may be expressed in this form using its trace as dominating measure. The advantage equals the $q$-weighted integral of
+\[
+ \frac12\,\mathbb{E}_{v,b}\left|\sum_t m(t)(1-\omega^{L(t)})
+       \omega^{-bL(t)}\Tr(\tau_E X_{t,v})\right|.                 \tag{1}
+\]
+If $Q(t)\ne0$, the map $v\mapsto X_{t,v}$ realizes a nondegenerate Weyl multiplier $Q(t)[v,w]/2$ and generates a unital copy of $M_d$. One may see this from the finite twisted group algebra: its center is scalar by nondegeneracy and its dimension is $d^2$. Restricting $\tau_E$ to this algebra and applying Weyl Parseval gives
+\[
+ \mathbb E_{v\ne0}|\Tr \tau_E X_{t,v}|\le (d+1)^{-1/2}.           \tag{2}
+\]
+All such terms cost $O_{p,r}(d^{-1/2})$ in (1).
+
+For a totally isotropic $T$ the elements with arguments in $T\otimes V$ form an ordinary representation of that additive group; measure its joint characters. For a given character, the normalized effect has zero expectation on Weyl tensors outside $T\otimes V$, by trace orthogonality. The characters are equally weighted by trace, and their evaluation at every nonzero $v$ is uniform on $T^*$. Equation (1) gives exactly $B(T)$.
+
+For the converse let $\mathcal L$ be the finite set of isotropic lines in $\F_p^r$. Choose a generator for each line. The commuting unitaries $X_{t,v}$ on a line have character projections $P_{\ell,\chi}$, $\chi\in V^*$, each of normalized trace $d^{-2}$. For lines orthogonal to each other the character projections commute. For lines not orthogonal one has
+\[
+ P_{\ell,\chi}P_{m,\psi}P_{\ell,\chi}=d^{-2}P_{\ell,\chi}.
+\]
+Indeed every nonidentity generator of $m$ has zero compression to $P_{\ell,\chi}$ by conjugation by an appropriate generator of $\ell$; character averaging gives the identity contribution. Thus products across incompatible lines have norm $d^{-1}$.
+
+Across the POVM the average total probability of zero characters is $|\mathcal L|d^{-2}$. Dropping effects on which this total exceeds $d^{-1}$ removes at most $|\mathcal L|d^{-1}$ of the baseline trace weight; (1) is uniformly bounded by $p^r$, so the lost score is $O_{p,r}(d^{-1})$. It suffices to bound (1) along any sequence of normalized effects for which the probability of each zero character tends to zero.
+
+Order the atoms $P_{\ell,\chi}$ in each line by decreasing probability in that sequence. The tail beyond its first $K$ atoms has squared probabilities summing to at most $1/(K+1)$. Plancherel on $V$ bounds the omitted contribution in (1), in averaged absolute value, by $O_{p,r}(1/\sqrt{K+1})$. For a subsequence, extract the limits of all ordered-product moments of the countably many numbered atoms. Every finite set has asymptotically commuting projections, so its limiting moments are realized by a random yes/no pattern. In detail, ordered products of chosen projections and their complements differ by $o(1)$ from positive products of the form $M^*M$; inserting $P+(I-P)=I$ proves consistency. The resulting consistent cylinder laws give a random pattern on the countable list. Almost surely at most one atom per line is selected and no incompatible pair is selected.
+
+The selected lines are almost surely exactly the lines of an isotropic subspace $T$. To see closure, fix a selection of finitely many compatible atoms with positive joint probability. Their commuting intersection forces the uniquely prescribed character on each linear-combination line. The probability of that forced atom is at least the intersection probability, so its rank in the ordered list stays bounded. By a further diagonal subsequence, the index of every such bounded-rank induced atom can be taken constant, and exact projection inclusion forces it in the limiting pattern. Only countably many cylinder events are involved, and the extractions do not change the already fixed cylinder laws. The assignments thus constitute a joint character of $T\otimes V$. A selected atom of nonzero limiting weight cannot have the zero character, by the earlier removal. This makes the joint evaluation $V\to T^*$ surjective, since every nonzero $t\in T$ would otherwise have a zero character on its line.
+
+Replace the first $K$ atom weights by their extracted limits and use convexity of the absolute value to average over random patterns. Now restore all selected atoms. The cost tends to zero with $K$ because the tail of the limiting probabilities on each of the finitely many lines is summable. There are only countably many full patterns because there are finitely many lines and at most one numbered atom per line. For each such pattern of positive probability, the average over nonzero $v$ tends to the uniform average on $T^*$ by surjectivity. The shift $-bL$ preserves this average. Dominated convergence gives a limiting upper bound $\mathbb{E}B(T)\le\max_T B(T)$. If a sequence of effects violated the uniform asymptotic upper bound, this subsequence construction applied to it would be a contradiction.
+\end{proof}
+
+\begin{corollary}
+If $S=\{s\ne0:m_s\ne0\}$ is nonempty, the least fixed copy count with positive limiting advantage is the shortest nonempty sequence in $S$ whose squares sum to zero in $\F_p$. If $S$ is empty there is never an advantage.
+\end{corollary}
+\begin{proof}
+Distinct $t\in T$ give distinct Fourier coefficients of the expression defining $B(T)$. A nonzero coefficient requires $m(t)\ne0$ and $L(t)\ne0$. A tuple with square sum zero and linear sum zero can be changed by flipping one nonzero sign, since $S=-S$ and $p$ is odd. Conversely, the span of any such tuple is isotropic, so its nonzero coefficient gives $B(T)>0$.
+\end{proof}
+
+For $\mu=\delta_0$ the shortest lengths are $2$ for $p\equiv1\pmod4$ and $3$ for $p\equiv3\pmod4$. Length two requires $-1$ to be a square; a length-three solution follows by intersecting the two sets of $(p+1)/2$ residues of the form $x^2$ and $-1-y^2$. Measuring the commuting family for a witnessing tuple reads its deterministic eigenvalue and gives perfect finite-$n$ discrimination at those lengths. Below the threshold, (2) gives a vanishing advantage. For a strictly positive cosine profile $\mu(x)=(1+a\cos(2\pi x/p))/p$, $0<a<1$, the only nonzero frequencies are $\{\pm1\}$, so the threshold equals $p$; its positive advantage at threshold is not required to be uniform in $p$.
+
+\section{Binary contrast}
+Let $d=2^n$ and the label specify a signed nonidentity Pauli $P$. The reference contrast is between $(I+\epsilon P)/d$ and $(I-\epsilon P)/d$. Use all signed Pauli axes uniformly. On any odd subset of the reference copies, $P\mapsto P^{\otimes S}$ realizes the same Pauli anticommutation relations, up to phase, and again generates a copy of $M_d$. Only odd subsets contribute to the contrast. Equation (2) now gives
+\[
+ A_{r,n}\le
+ \frac{(1+\epsilon)^r-(1-\epsilon)^r}{2\sqrt{d+1}}.
+\]
+Thus $\Omega(n)$ copies are necessary at any fixed nonzero advantage. For fixed $\epsilon>0$, $O_{\epsilon}(n)$ suffice: Bell-measure pairs to identify the one unsigned Pauli with nonzero tensor-square expectation, then measure the remaining copies in that basis while the label is still withheld. For each wrong Pauli the Bell expectation is zero; for the correct one it is $\epsilon^2$. Hoeffding's inequality and a union bound over $d^2-1$ possibilities establish the needed identification confidence. Repeating the last sign measurement a constant number of times gives any fixed target error. The late label provides the sign convention. If the label arrives first, one reference gives advantage $\epsilon$.
+
+\section*{Relation to existing work}
+{\small
+\href{https://arxiv.org/abs/1804.09693}{Carmeli, Heinosaari and Toigo} and
+\href{https://arxiv.org/abs/quant-ph/0608014}{Ballester, Wehner and Winter} establish the postmeasurement setting. The former solves dihedral qubit and two Fourier-conjugate basis examples.
+Multi-copy compatibility \href{https://arxiv.org/abs/1605.07551}{[Carmeli et al., 2016]},
+\href{https://arxiv.org/abs/2506.21223}{[Tendick et al., 2026]} reproduces statistics across input states, rather than optimizing this promise. Isotropic tensor geometry is established by
+\href{https://doi.org/10.1007/s00220-021-04118-7}{Gross et al.} and
+\href{https://arxiv.org/abs/2504.12263}{Bittel et al.}; the prime-modulo-four algebra appears in
+\href{https://arxiv.org/html/2510.06848v3}{Allcock et al.} for stabilizer conjugation. The binary protocol uses Bell sampling \href{https://arxiv.org/abs/2404.19105}{[Chen et al.]}. 
+\href{https://arxiv.org/abs/2610.18031}{Svetlichnyy} treats another collective planted-sign model.
+The proposed contribution here is the exact limiting signed-readout optimum and its converse for the shifted Weyl promise. Priority is not asserted.\par}
+
+\clearpage
+\section{Transfer outside the Weyl model}
+\begin{theorem}
+Let $G$ be a compact connected Lie group with a finite-dimensional continuous unitary representation. Let the two references be $\rho_g=U_g\rho U_g^\dagger$ and $\rho_{gh}$ for fixed $h\in G$, with $g$ Haar. No measurement of any fixed finite number of copies, followed by disclosure of $g$ and only classical postprocessing, can produce an unambiguous decision with positive probability. This includes decisions allowed to abstain. If $\rho$ and $\rho_h$ have orthogonal supports, one copy suffices when $g$ is disclosed first.
+\end{theorem}
+\begin{proof}
+Use the trace measure of the POVM as a dominating measure and take its measurable positive matrix density $E_z$. For each $z$, the probabilities $\Tr E_z\rho_g^{\otimes r}$ and $\Tr E_z\rho_{gh}^{\otimes r}$ are nonnegative real-analytic functions on $G$ because continuous finite-dimensional Lie group representations are analytic. They either vanish identically together, since right translation by $h$ is a bijection, or are both positive outside Haar-null analytic zero sets. These traces are jointly measurable in $(z,g)$, so Fubini gives both alternatives positive conditional weight at almost every informative pair $(z,g)$, making a zero-error answer impossible there. In the prior-information setting, rotate the orthogonal-support measurement according to $g$.
+\end{proof}
+For example, the two states can be the maximally mixed states on complementary half-dimensional subspaces of an even-dimensional register, with a Haar $SU(d)$ rotation and a delayed classical description of the rotated subspace. This is a different operational phase: finite copies can suffice for perfect delayed readout in the odd-prime Weyl family, whereas no finite copy count gives even unambiguous delayed readout on the connected orbit. It is not a claim about fixed-error copy scaling for $SU(d)$.
+
+If $G$ is disconnected, the same argument gives a componentwise test. Let $S_{b,C}$ be the span of the $r$-copy supports of alternative $b$ over a connected component $C$. For any effect, vanishing on one alternative almost everywhere in $C$ is equivalent to annihilating $S_{b,C}$. Positive unambiguous success is possible exactly if $S_{0,C}\ne S_{1,C}$ for at least one positive-mass component; project onto the complement of a support span and abstain elsewhere. In particular, shifts within the identity component cannot enable unambiguous readout.
+
+\paragraph{A finite-confidence bound and weak-signal formula.}
+In the complementary-subspace example let $J=\operatorname{diag}(I_{d/2},-I_{d/2})$, $Q=UJU^\dagger$, and take states $(I\pm\epsilon Q)/d$ with $0\le\epsilon\le1$. For any normalized effect $\tau$, the signed likelihood contrast
+\[
+ f_\tau(U)=\Tr \tau\left[(I+\epsilon Q)^{\otimes r}-
+                         (I-\epsilon Q)^{\otimes r}\right]
+\]
+has mean zero and Lipschitz constant at most $4 r\epsilon(1+\epsilon)^{r-1}$ for the Hilbert--Schmidt geodesic metric. \href{https://case.edu/artsci/math/mwmeckes/elizabeth/Haar_book.pdf}{Haar concentration on $SU(d)$} therefore bounds the advantage of any front POVM by $O(r\epsilon(1+\epsilon)^{r-1}/\sqrt d)$. In particular fixed accuracy better than chance at fixed nonzero $\epsilon$ requires $\Omega_\epsilon(\log d)$ copies; we do not assert that this bound is sharp.
+
+There is also an exact first-order formula. If $V_\lambda$ and $P_\lambda$ are the unitary and symmetric-group factors in Schur--Weyl duality on $r$ copies, then
+\[
+ A_r(\epsilon)=\epsilon\sum_{\lambda\vdash r,\ \ell(\lambda)\le d}
+  \frac{\dim V_\lambda\,\dim P_\lambda}{d^r}\,
+  \mathbb E_U\left|\Tr(\operatorname{diag}(\lambda)\,UJU^\dagger)\right|
+  +O_r(\epsilon^3).
+\]
+It holds without the remainder for $r=1,2$. To verify it, the linear contrast on block $\lambda$ is twice the infinitesimal unitary action of $Q$. A normalized effect on that block determines a one-body moment matrix $M$ of trace $r$. Its spectrum is majorized by $\lambda$: the expectation on a rank-$j$ test projection is bounded by the top weight sum $\sum_{i\le j}\lambda_i$. The Haar absolute-value average is convex and unitarily invariant in $M$, so it is maximal for $\operatorname{diag}(\lambda)$. A highest-weight vector realizes that moment, and its covariant orbit resolves the block identity. The block weights are fixed by completeness. The odd tensor expansion bounds all omitted terms uniformly by $O_r(\epsilon^3)$.
+
+
+\end{document}
+

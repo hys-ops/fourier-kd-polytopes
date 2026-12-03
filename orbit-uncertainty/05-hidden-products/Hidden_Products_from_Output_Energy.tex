@@ -1,0 +1,284 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\one}{\mathbf 1}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\hypersetup{pdfauthor={},pdftitle={Testing hidden products from output energy}}
+\title{Testing hidden products from output energy}
+\author{}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A pulse passes through a programmable sum of shifts and then its adjoint.
+The detector integrates squared amplitude over the output positions. Four
+terms with a known \(S_3\) coordinate make this energy exactly 32 or 28
+according as the proposed product \(w=yx\) holds or fails in an unknown
+finite group. Even unlimited experiments on three hidden positions per
+setting cannot decide the question. A finite reference group enables
+universal directed comparisons in this model precisely when it is
+nonabelian. We compare the test with independently programmable stages,
+give an extension to reversible maps with fixed points, and recover the
+earlier finite-resolution uncertainty reading from energy measurements.
+\end{abstract}
+
+\section{What the instrument can do}
+Let \(X,Y,W\) be left regular shifts with supplied names \(x,y,w\)
+in a finite group \(\Gamma\). The action is \(X\delta_j=\delta_{xj}\).
+The instrument can implement a coherent scalar filter
+\[
+ T=\sum_r c_r\,\lambda_K(k_r)\otimes\lambda_\Gamma(g_r).
+\]
+Here \(K\) is a known group and \(g_r\) is a supplied shift name.
+A term (a tap) is one selectable shift with one complex weight. A
+setting produces \(T\), and its return pass applies the conjugate
+transpose \(T^*\) with no independent reprogramming. A unit impulse is
+injected. Only the squared norm in the monitored output channel is read;
+the detector does not identify spatial positions or trajectories.
+In a passive implementation, complementary routing ports are excluded
+from that reading. Summing energy over every port of an ideal lossless
+circuit would be constant. We assume calibrated relative amplitudes and
+phases and coherent adjoint access. A classical black-box permutation
+does not by itself supply these operations.
+
+For the regular action the impulse may be at any single position. Its
+energy after applying \(T\) is \(\tau(T^*T)\), and its return energy is
+\[
+             E(T)=\|(T^*T)\delta_j\|^2=\tau((T^*T)^2),
+\]
+where \(\tau\) is the normalized regular trace. Indeed all the diagonal
+entries of any convolution operator agree. A single forward pass gives
+only the sum of squared absolute coefficients after equal taps have been
+combined. This observation assumes an impulse or a tracial mean input.
+
+\section{A single four-term return pass}
+Choose distinct transpositions \(P,Q\in S_3\), put \(R=QP\), and set
+\(\zeta=\exp(i\pi/4)\). We write shifts and group elements interchangeably.
+\begin{theorem}\label{echo}
+For every finite group and all three names, take
+\[
+ T=I+\zeta(P,X)+\zeta(Q,Y)+i(R,W).
+\]
+With no distinctness assumptions on \(e,x,y,w\), the return energy is
+\[
+             E(T)=28+4\,\one_{\{w=yx\}} .
+\]
+\end{theorem}
+\begin{proof}
+Write \(D=Y^*W\) and \(T^*T=\sum_{k\in S_3}k\otimes B_k\).
+The six reference coordinates are orthogonal. Their coefficients and
+contributions to the trace energy are
+\[
+\begin{array}{c|l|c}
+k&B_k&\tau_\Gamma(B_k^*B_k)\\ \hline
+ e&4I&16\\
+ P&\zeta(X+D)+\bar\zeta(X^*+D^*)&4+4\,\one_{\{X=D\}}\\
+ Q&\zeta Y+\bar\zeta Y^*&2\\
+ PQP&\zeta X^*W+\bar\zeta W^*X&2\\
+ R&iW+Y^*X&2\\
+ R^{-1}&B_R^*&2
+\end{array}
+\]
+All traces of products of group shifts are real. Terms weighted by
+\(\zeta^2=i\) therefore give zero real cross term even when two group
+elements coincide. At \(P\) the same-phase terms have the additional
+overlap \(\tau_\Gamma(X^*D)=\one_{\{w=yx\}}\). Summation proves the
+claim. The same proof works for countable discrete groups with their
+canonical trace.
+\end{proof}
+
+The formula has a preparation margin. If each actual forward or return
+operator differs from its intended unnormalized operator by at most
+\(\eta\) in norm, the output vector error is at most \(8\eta+\eta^2\),
+since \(\|T\|\le4\). At \(\eta=0.01\), the energy error is bounded by
+\(2\sqrt{32}(8\eta+\eta^2)+(8\eta+\eta^2)^2<0.913\). A further
+additive detector error of at most one still permits thresholding at 30.
+These error units refer to the displayed unnormalized filter.
+
+\paragraph{Arbitrary permutations.}
+If \(X,Y,W\) permute a finite set \(\Omega\), inject at a reference
+coordinate and a uniform random point \(j\). With \(D=Y^{-1}W\), at
+a specified \(j\) the energy is
+\[
+ 28+2\,\one_{\{Xj=Dj\}}+2\,\one_{\{X^{-1}j=D^{-1}j\}}.
+\]
+This follows by taking the column energy in the six rows of the table.
+The two indicators have the same mean under uniform \(j\), since taking
+inverses preserves the number of points of agreement. Hence
+\[
+ \mathbb E_j E_j(T)=28+4\,\frac{|\{j:Wj=YXj\}|}{|\Omega|}.
+\]
+A single impulse suffices in the regular group case. A localized
+defect of an arbitrary permutation requires sampling the configurations
+on which it occurs.
+
+\section{What four positions and a nonabelian reference buy}
+\begin{theorem}\label{lower}
+Even the complete singular-value distributions from arbitrarily many
+separate filters using at most three hidden positions each cannot
+universally decide \(w=yx\). This holds for every known reference \(K\),
+with unlimited taps in its coordinate.
+\end{theorem}
+\begin{proof}
+Take \(\Gamma=(\mathbb F_2)^3\). In the first instance the labels
+\((e,x,y,w)\) mean \((0,e_1,e_2,e_1+e_2)\); in the second they mean
+\((0,e_1,e_2,e_3)\). One may match all hidden names by the permutation
+swapping \(e_1+e_2\) and \(e_3\) and fixing the rest. Every three
+distinct points in this space are affinely independent. Thus on the at
+most three coordinates of any one filter this relabelling agrees with
+an affine automorphism \(g\mapsto b+Ag\). The second convolution is
+the first transported by a group automorphism on \(\Gamma\), followed
+by multiplication on the left by the shift \(b\). These preserve the
+full singular law while acting identically on \(K\). Each query has
+identical answers, including for an adaptive choice of setting. Yet
+the proposed product holds only in the first instance. The bound
+concerns separately initialized experiments. Feeding one independently
+programmed filter into another changes the access model.
+\end{proof}
+
+\begin{theorem}\label{marker}
+A finite known reference \(K\) permits universal directed product
+testing by these scalar return energies exactly when \(K\) is nonabelian.
+Four hidden positions suffice. The least possible reference order is six.
+\end{theorem}
+\begin{proof}
+If \(K\) is abelian, passage from \(K\times\Gamma\) to
+\(K\times\Gamma^{\mathrm{op}}\) fixes the labels and induces a linear
+trace-preserving \(*\)-anti-isomorphism. It carries \(T^*T\) to
+\(T'T'^*\), whose trace law is that of \(T'^*T'\). Even full singular
+laws therefore fail to distinguish the two instances. Pick
+\(w=yx\ne xy\) in a nonabelian \(\Gamma\).
+
+If \(P,Q\in K\) do not commute, put \(A=(P,X)\), \(B=(Q,Y)\),
+\(D=(QP,W)\). Average the return energy of
+\[
+              I+zA+uB+zuD
+\]
+over all nine pairs of cube roots \(z,u\). In its Gram operator the
+zero phase component is \(4I\). The components for \(z,z^{-1}\) are
+\(A+B^*D\) and its adjoint; their energies are each \(2+2\one_{\{w=yx\}}\).
+The two components for \(u,u^{-1}\) have energy two each because
+\(B\) and \(A^*D\) have different reference coordinates
+\(Q\) and \(P^{-1}QP\). The four remaining components each contain
+one unitary. Orthogonality of the nine phase characters gives the mean
+\(28+4\one_{\{w=yx\}}\). Every group of order below six is abelian
+and Theorem~\ref{echo} uses the group of order six \(S_3\).
+\end{proof}
+
+\section{Comparisons under explicit controls}
+The marked test has a measurable advantage when a single programmed
+filter must be used with its own adjoint and the input positions are
+hidden. Two less restrictive instruments admit simpler comparisons.
+
+\paragraph{Independently programmable stages.}
+Use \((I+\zeta X)\) first and \((Y+\zeta W)\) second. The four path
+amplitudes at \(Y,YX,W,WX\) are \(1,\zeta,\zeta,i\).
+For an impulse their unnormalized total energy is
+\[
+ 4+2\sqrt2\,(\one_{\{x=e\}}+\one_{\{y=w\}})+2\,\one_{\{w=yx\}} .
+\]
+The other possible ordered collision \(Y=WX\) carries the purely
+imaginary weight \(i\) and has no effect. The two additional indicators
+use equality of supplied names. For a nondegenerate query the
+energies are four and six. A single independently controlled input
+preparation can replace the first stage if its two addressed impulses
+are available. No finite group reference is necessary here.
+
+\paragraph{Two independently routed coherent paths.}
+Apply \(X\) then \(Y\) on one path, and \(W\) on the other. Subtract and
+measure the energy. For a regular impulse, \((YX-W)/2\) has output
+energy zero for a true candidate and \(1/2\) for a false one. This
+requires phase-matched paths and access to their recombination. If
+an endpoint or a multiplication table is directly readable, ordinary
+composition gives an additional simple baseline.
+
+\paragraph{Analogue readings and counts.}
+Each method above uses one final ideal energy value per setting.
+For a different cost model, normalize each coherent sum by its
+coefficient \(\ell^1\) bound and send independent individual pulses with
+a click probability equal to the monitored energy. For the following
+regular-group inputs the indicated counts suffice for error below \(1\%\)
+under either hypothesis. They are sufficient budgets chosen for a
+direct comparison, with ideal detectors, no independent losses and no
+preparation error.
+\[
+\begin{array}{l|c|c|l}
+ \text{controls}&p_{\rm false}&p_{\rm true}&\text{decision}\\ \hline
+ T/4\ \text{then }T^*/4&7/64&1/8&
+      \text{true if at least }1172\text{ of }10000\\
+ \text{independent stages, each}/2&1/4&3/8&
+      \text{true if at least }100\text{ of }320\\
+ \text{two paths, difference}/2&1/2&0&
+      \text{false on any click in }7
+\end{array}
+\]
+The middle row assumes \(x\ne e\), \(y\ne w\). In the first two rows
+the binomial false-positive and false-negative probabilities are,
+respectively, below \((0.006754,0.008386)\) and \((0.006814,0.008354)\).
+In the last row the only error is \(2^{-7}\). The earlier 747-sample
+bound assumed direct independent access to spectral threshold bits.
+Its sampling primitive and the energy click here have different costs.
+
+\section{Recovering the earlier threshold statistic itself}
+The four-term observable is a fourth spectral moment. For the earlier
+eight-position filter \(L\) on \(S_3\times\Gamma\), one can also recover
+the original proposed readout \(p_b=\tau(\one_{(b,\infty)}(|L|))\)
+from energies, with exact arithmetic, known \(N=6|\Gamma|\), and
+permission to recirculate the same signal. Put \(H=L^*L\).
+For \(j=2r\) measure \(\|H^r\delta\|^2\); for \(j=2r+1\) measure
+\(\|LH^r\delta\|^2\). In both cases the result is \(\tau(H^j)\).
+The pulse goes through \(j\) applications of \(L\) or \(L^*\).
+Newton's identities applied to \(N\tau(H^j)\), \(1\le j\le N\),
+give the characteristic polynomial of \(H\). Counting its real roots
+above \(b^2\) with multiplicity gives \(Np_b\). No multiplication
+table is used in this inversion. The construction costs \(N\) exact
+energies and \(N(N+1)/2\) passages for separately prepared impulses.
+High moments and root counting can be sensitive to noise. This is an
+exact identifiability result, without a comparable finite-precision
+promise on that inversion.
+
+For reproducibility the earlier filter is
+\[
+ L=U+\tfrac14(Us)X+\tfrac14(Vs)Y+\tfrac1{16}VW,\quad
+ U=(1-\omega a)/(1-\omega^2),\quad V=(1-\omega^2a)/(1-\omega),
+\]
+where \(a=(123),s=(12),\omega=\exp(2\pi i/3)\). Grouping by the two
+scalar representations and the standard representation gives the
+standard block \(\left(\begin{smallmatrix}1&X/4\\Y/4&W/16\end{smallmatrix}\right)\).
+For \(C_3=\langle g\rangle\), \(X=Y=g\), the two examples \(W=g^2,e\)
+have \(p_{1/50}=12/18,16/18\), respectively. In \(C_4\), the candidates
+\(W=g^2,g^3\) give the same first forward energy, yet the 24-moment
+reconstructions give \(16/24\) and \(22/24\). The accompanying
+\texttt{verify\_threshold.py} generates impulse energies and passes only
+these scalars and a threshold to the inversion routine. Scaling by 48
+permits exact arithmetic over the Eisenstein integers; the last integer
+energies in the \(C_4\) examples have 85 decimal digits.
+
+\paragraph{Verification and physical scope.}
+The accompanying \texttt{verify\_energy.py} propagates impulse
+amplitudes in the eighth roots of unity using integer arithmetic. It
+checks the marked return, the independent forward stages and the
+two-path comparator. The regular actions of \(C_6,S_3,D_4,S_4\)
+give 14,768 triples (\(D_4\) has order eight). The natural actions of
+\(S_3,D_4,S_4\) give another 57,992 triple--point inputs. All 72,760
+inputs agree exactly with the predicted outputs.
+
+A pertinent physical setting is verification of a reversible mode
+router whose output ports are unresolved. Reconfigurable coherent
+six-mode optical processors have been demonstrated \cite{carolan}.
+A physical test of the present proposal would also require a calibrated
+reference register, coherent mixing of the named transformations and a
+verified adjoint of that mixture. The numerical experiments above
+simulate these controls. They do not measure the cost or precision of
+building them, or demonstrate an advantage over interferometry on a
+device with independently routable paths.
+
+\begin{thebibliography}{9}
+\bibitem{carolan} J. Carolan et al.,
+ \href{https://doi.org/10.1126/science.aab3642}{Universal linear optics},
+ \emph{Science} \textbf{349} (2015), 711--716.
+\end{thebibliography}
+\end{document}

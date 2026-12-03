@@ -1,0 +1,536 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\CG}{\mathbb C}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\hypersetup{pdfauthor={},pdftitle={Finite subgroups and the recovery of multiplication from orbit uncertainty}}
+\title{Finite subgroups and the recovery of multiplication from orbit uncertainty}
+\author{}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a countable discrete group, multiply the support size of a signal by
+the trace density of its closed translation span. We prove that if the
+group contains a finite nonabelian subgroup \(K\), this scalar on signals
+occupying at most \(4|K|\) positions determines multiplication up to
+translation and reversal. The comparison allows an arbitrary relabelling
+of positions. For \(K=S_3\), eight positions suffice, even when the
+subgroup is not normal. These tests can use a fixed finite set of real
+rational coefficients and tolerate uniform normalized readout discrepancies
+smaller than \(1/3000\). As a consequence, a finite group \(K\) makes
+\(K\times\Gamma\) determine every countable group \(\Gamma\) exactly when
+\(K\) is nonabelian. The smallest such group is \(S_3\). Five positions are necessary and
+sufficient to distinguish the products with \(\mathbb Z\) and
+\(F_2\) under arbitrary relabelling. Five also recover the addition law
+of any torsion-free abelian second factor within that class.
+\end{abstract}
+
+\section{The scalar and the recovery theorem}
+Write \(\lambda\) for the left regular representation of a countable
+discrete group \(G\). For \(0\ne f\in\ell^2(G)\), let \(P_f\) be the
+orthogonal projection onto the closed span of the translates
+\(\lambda(x)f\). With counting measure, put
+\[
+ d_G(f)=\langle P_f\delta_e,\delta_e\rangle,\qquad
+ u_G(f)=|\supp f|\,d_G(f).
+\]
+For a bijection \(F:G\to H\), define \(F_*f(F(x))=f(x)\). Agreement on
+\(b\) positions means \(u_H(F_*f)=u_G(f)\) for every complex signal
+supported on at most \(b\) points. The same \(F\) must work for all
+signals. No multiplication table, subgroup labels or quotient map in
+the target are part of the data.
+
+\begin{theorem}\label{main}
+Suppose \(G\) contains a finite nonabelian subgroup \(K\) of order \(m\).
+If a bijection to a countable discrete group \(H\) preserves the scalar
+on \(4m\) positions, it is a left translation of an isomorphism or an
+anti-isomorphism. When \(K=S_3\), agreement on eight positions suffices.
+\end{theorem}
+
+For example, the theorem applies to \(S_3*\mathbb Z\), in which the
+displayed \(S_3\) is not normal. In the absolute comparison with
+second-countable locally compact groups by a Haar-space isomorphism,
+the target is automatically discrete. Indeed, its Haar measure has an
+atom and, on a standard Borel space, a positive finite atom is
+concentrated at a point. Local finiteness and translation invariance then
+give a finite neighborhood of the identity, so the identity is open.
+
+We shall write \(x\) for the group operator \(\lambda(x)\) in a group
+algebra, and \(T\) for the linear coefficient transport induced by \(F\).
+In the finite von Neumann algebra \(L(G)\) with canonical trace \(\tau\),
+write \(\rk X\) for the trace of the range projection of \(X\).
+For a finitely supported \(f\), put \(X=\sum_x f(x)x\). Then
+\[
+ d_G(f)=\rk X.
+\]
+Indeed, in the tracial space \(L^2(L(G),\tau)\), the orbit span is
+\(L^2(L(G),\tau)s_r(X)\), with \(s_r(X)\) the support of \(X^*X\).
+Polar decomposition and spectral truncation of \(|X|^{-1}\) approximate
+\(s_r(X)\) by left multiples of \(X\). The group algebra is strongly
+dense, so the orbit has the same closure. Evaluation at \(1=\delta_e\)
+gives \(\tau(s_r(X))=\rk X\). Consequently the measured scalars give
+rank on every permitted support. Left and right position translations
+preserve this rank. Position inversion does too, since it induces a
+trace-preserving linear \(*\)-anti-isomorphism interchanging left and
+right supports. We use these operations to normalize \(F\).
+
+\section{Recognizing the finite subgroup}
+Normalize \(F(e)=e\) by a left translation. A finite set \(E\) containing
+\(e\) satisfies \(u(1_E)=1\) exactly when \(E\) is a subgroup.
+Indeed, the compression of \(P_{1_E}\) to \(\ell^2(E)\) has ordinary
+trace \(1\), since the diagonal of the orbit projection is constant.
+It fixes \(1_E\), so it is the projection onto that line. Every vector
+of the orbit span therefore restricts on \(E\) to a constant multiple
+of \(1_E\): if \(v\perp 1_E\) is supported in \(E\), then
+\(\|P_{1_E}v\|^2=0\). In particular a translate of \(E\) meeting \(E\)
+coincides with \(E\). Thus \(xE=E\) for all \(x\in E\), which gives a
+subgroup. Conversely a subgroup's coset indicators are mutually
+orthogonal, and the density is \(1/|E|\).
+
+It follows that \(L=F(K)\) is a subgroup of order \(m\). For functions
+on a finite subgroup, ambient trace rank equals ordinary convolution
+matrix rank divided by \(m\). This follows by restricting the regular
+action to copies of the subgroup, or by the trace-preserving inclusion
+of its group von Neumann algebra.
+
+Here is the general finite-group normalization. Use probability Haar
+measure on \(K\), and write \(R(f)\) for its ordinary convolution rank.
+The Fourier algebra norm satisfies
+\[
+  \|f\|_{A(K)}=\inf_{f=\sum_j f_j}\sum_j\sqrt{R(f_j)}\,\|f_j\|_2 .
+\]
+For irreducible Fourier blocks of dimension \(d_\pi\), the formulas are
+\[
+ \|f\|_{A(K)}=\sum_\pi d_\pi\|\widehat f(\pi)\|_1,\qquad
+ \|f\|_2^2=\sum_\pi d_\pi\|\widehat f(\pi)\|_{\mathrm{HS}}^2,\qquad
+ R(f)=\sum_\pi d_\pi\rk_{\mathrm{mat}}\widehat f(\pi).
+\]
+Weighted Cauchy--Schwarz bounds the first norm by every cost in the
+infimum. Splitting each matrix into its singular rank-one terms attains
+equality. Thus \(F|_K\) induces an isometric, pointwise algebra
+isomorphism. The finite-group case of Walter's isometry theorem
+\cite[Theorem 2 and its proof]{walter} makes the normalized position
+map an isomorphism or an anti-isomorphism.
+
+For \(S_3\) the same conclusion is elementary. The two-point test
+\(\rk(1-x)=1-1/\ord(x)\) reads element orders, with \(1/\infty=0\).
+Indeed the kernel consists of constant vectors on each cyclic orbit.
+The image subgroup of order six has three involutions and is \(S_3\).
+Any permutation of its three transpositions is induced by conjugation.
+Once they are fixed, only a possible interchange of the two
+three-cycles remains, which is inversion. In either normalization
+argument, compose with target inversion if needed and identify \(L\)
+with \(K\). From now on \(F\) fixes \(K\) pointwise.
+
+\section{How the finite subgroup acts on every position}
+\begin{lemma}\label{tangent}
+In a finite von Neumann algebra with faithful trace, let \(A\) be a
+partial isometry with final projection \(p\) and initial projection
+\(q\). If \(\rk(A+tB)\le\tau(p)\) for every sufficiently small real
+\(t\ne0\), then \((1-p)B(1-q)=0\).
+\end{lemma}
+\begin{proof}
+Use rows \(p,1-p\) and columns \(q,1-q\). The upper-left block
+\(A+t pBq\) is invertible between the two corners for small \(t\),
+with uniformly bounded inverse. Invertible row and column elimination
+splits off rank \(\tau(p)\), forcing the Schur complement to vanish by
+faithfulness of the trace. Its first-order term is
+\(t(1-p)B(1-q)\). Divide by \(t\) and take the norm limit.
+\end{proof}
+
+Fix \(g\in G\), and put \(S_g(Y)=T(Yg)\) for \(Y\in\CG K\).
+Consider a nonlinear irreducible block \(M_d(\CG)\subset\CG K\)
+with unit \(z\), so \(d\ge2\). If \(Y\) has matrix rank one and range
+line \(p\), then \(Yg\) also has range \(p\). Choose a partial isometry
+\(A\) in this block with range \(p\) and initial line \(q\). The source
+rank of \(A+tYg\) is at most \(\tau(p)\). Each such signal occupies at
+most \(2m\) positions, and \(T(A)=A\). Lemma~\ref{tangent} gives
+\((1-p)S_g(Y)(1-q)=0\). Taking two orthogonal choices of \(q\)
+forces \((1-p)S_g(Y)=0\).
+
+For an arbitrary \(Y\) in this block, decompose it by an orthonormal
+basis of range lines. The preceding conclusion yields
+\(S_g(pY)=pS_g(Y)\) for every line \(p\), and \(zS_g(Y)=S_g(Y)\).
+Line projections linearly span the matrix algebra, so in particular
+\[
+ S_g(kz)=kS_g(z)\qquad(k\in K).
+\]
+Sum this identity over the nonlinear blocks. Their combined unit is
+\[
+ z_* = 1-\frac1{|K'|}\sum_{a\in K'}a,\qquad K'=[K,K],
+\]
+because invariance under \(K'\) selects exactly the representations
+factoring through the abelianization. Since \(K\) is nonabelian,
+\(z_*\) has its unique positive coefficient at the identity. The
+unique positive coefficients of \(S_g(kz_*)\) and \(kS_g(z_*)\)
+therefore occur at \(F(kg)\) and \(kF(g)\), respectively. This yields
+\[
+                 F(kg)=kF(g).
+\]
+Applying the same argument with rows and columns interchanged to
+\(Y\mapsto T(gY)\) gives \(F(gk)=F(g)k\). Equivalently one can apply
+the left result to \(x\mapsto F(x^{-1})^{-1}\), which fixes \(K\).
+Neither step requires \(g\) to normalize \(K\).
+
+\section{A four-term test for the product}
+Fix \(h,g\in G\), and write \(H_0=F(h)\), \(G_0=F(g)\) and
+\(c=H_0^{-1}F(hg)G_0^{-1}\). The two normalized maps
+\[
+ x\longmapsto H_0^{-1}F(hx),\qquad
+ x\longmapsto F(xg)G_0^{-1}
+\]
+preserve the same sparse data and fix \(K\) pointwise. Apply left
+equivariance to the first and right equivariance to the second. This gives
+\[
+ F(hkg)=H_0kH_0^{-1}F(hg)=F(hg)G_0^{-1}kG_0
+ \qquad(k\in K).
+\]
+In particular \(c\) centralizes \(K\), and for every \(Y\in\CG K\),
+\begin{equation}\label{transport}
+ T(hYg)=H_0 YcG_0 .
+\end{equation}
+It remains to prove \(c=e\).
+
+Fix matrix units \(e_{ij}\) in one nonlinear irreducible block and a
+fixed index \(w\). For arbitrary \(i,j\) set \(p_i=e_{ii},p_j=e_{jj}\),
+\(q=e_{ww}\). Consider the polynomial in the source group algebra
+\begin{align*}
+ X(t)&=(e_{iw}+t hq)(e_{wj}+t qg)\\
+     &=e_{ij}+t(e_{iw}g+h e_{wj})+t^2h qg .
+\end{align*}
+It factors through \(q\), so \(\rk X(t)\le\tau(q)\). It occupies at
+most \(4m\) positions. Its image, using \eqref{transport}, is
+\[
+ A+t(B+C)+t^2D,\qquad
+ A=e_{ij},\quad B=e_{iw}G_0,\quad C=H_0e_{wj},\quad
+ D=H_0 q cG_0 .
+\]
+In rows \(p_i,1-p_i\) and columns \(p_j,1-p_j\), the pivot has
+inverse \(A^*+O(t)\) between the two corners. Its rank already equals
+\(\tau(q)\), so the remaining Schur complement vanishes identically
+for small \(t\). Since \(p_i B=B\) and \(Cp_j=C\), its coefficient
+of \(t^2\) is
+\begin{equation}\label{curv}
+ (1-p_i)(D-CA^*B)(1-p_j)
+      =(1-p_i)H_0q(c-1)G_0(1-p_j)=0 .
+\end{equation}
+Explicitly, the two off-diagonal blocks start with
+\(t(1-p_i)C p_j\) and \(t p_iB(1-p_j)\); the lower-right
+block starts with \(t^2(1-p_i)D(1-p_j)\).
+
+The middle operator in \eqref{curv} is independent of \(i,j\).
+Hold \(j\) fixed and choose two orthogonal \(p_i\): its product on the
+right by \(1-p_j\) must have range in both lines, hence vanishes.
+Two orthogonal choices of \(p_j\) then show \(q(c-1)=0\).
+Summing over \(w\) and over all nonlinear blocks gives \(z_*c=z_*\).
+Its unique positive coefficient occurs at \(c\) on the left and at
+\(e\) on the right. Thus \(F(hg)=F(h)F(g)\) for every \(h,g\).
+Undoing the initial normalization proves the first part of
+Theorem~\ref{main}.
+
+\subsection{Eight positions suffice for an embedded \texorpdfstring{$S_3$}{S3}}
+Suppose $K\simeq S_3$. We sharpen the support bound to eight, including when $K$ is not normal. Use the finite normalization above, which involves at most six positions, and write $F(k)=k$ on $K$. We identify group elements with their convolution unitaries and write $\tau$ for the canonical group trace.
+
+Fix a transposition $s\in K$ and $x\in G$. The two-point order test makes $v=F(sx)F(x)^{-1}$ an involution. Put $p=(1+s)/2$ and $p_v=(1+v)/2$. For each $i\in K$, the pencil $pi+tpx$ has range in $p$ and uses at most four positions. Its image is $pi+tp_vF(x)$. The first-order rank observation therefore gives
+\[
+ (1-p)p_vF(x)(1-i^{-1}pi)=0.
+\]
+The meet of the projections $i^{-1}pi$ is $z_+=|K|^{-1}\sum_{k\in K} k$, since the conjugates of $s$ generate $K$. Thus $(1-p)p_vF(x)$ factors through $z_+$, of trace $1/6$. On the other hand,
+\[
+ \operatorname{rk}((1-p)p_v)=\tfrac12-\tau(p\wedge p_v)
+ =\tfrac12-1/|\langle s,v\rangle|,
+\]
+with reciprocal zero for an infinite subgroup. Indeed, the meet projects onto vectors fixed by the generated subgroup in the left regular representation. Its trace is the reciprocal of the subgroup order if finite, and it vanishes if the subgroup is infinite. Distinct involutions generate a group of order at least four, forcing rank at least $1/4$. Hence $v=s$. This conclusion for every $x$ and every transposition gives $F(kx)=kF(x)$ by iteration. Applying the same argument to $x\mapsto F(x^{-1})^{-1}$ gives $F(xk)=F(x)k$. The translated-chart identities above now show that $c=F(g)^{-1}F(gh)F(h)^{-1}$ centralizes $K$, and that $F(gkh)=F(g)kcF(h)$.
+
+To test this defect, fix a transposition $s$ and let $p$ run through $(1+s)/2,(1-s)/2$. For $i,j,k,l\in K$ consider the four coefficients
+\[
+ A=ipj,\qquad B=iplh,\qquad C=gkpj,\qquad D=gkplh.
+\]
+The polynomial $A+t(B+C)+t^2D=(i+tgk)p(j+tlh)$ has rank at most $1/2$ and support of size at most eight. The initial and final projections of $A$ are $j^{-1}pj$ and $ipi^{-1}$. In the transported polynomial write $U=F(g)$, $V=F(h)$. The two first-order terms are $ip l V$ and $U k p j$, and the quadratic term is $U k p l c V$. The second-order Schur calculation above, with $A^*=j^{-1}pi^{-1}$, gives
+\[
+ (1-ipi^{-1})\,U k p l(c-1)V\,(1-j^{-1}pj)=0.
+\]
+As $i,j$ vary independently, the meets of the conjugates of $p$ are $z_+$ for the plus sign and $z_-=|K|^{-1}\sum_{k\in K}\operatorname{sgn}(k)k$ for the minus sign. For the latter assertion, the common eigenspace is precisely the space on which every transposition acts by $-1$. For either sign the linear span of the $kpl$ contains the entire standard $2\times2$ block, since it is a two-sided ideal whose component in that simple block is nonzero. Write $z=1-z_+-z_-$ for its unit. Thus $T=Uz(c-1)V$ satisfies $(1-z_+)T(1-z_+)=0$ and $(1-z_-)T(1-z_-)=0$. Left multiplication of both equations by $z$ proves $zT=0$, using $z_+z_-=0$.
+
+For a three-cycle $a\in K$ we have $1-z=(1+a+a^2)/3$, so $aT=T$. If $c\ne e$ then $c\notin K$, since it centralizes $K$ and $Z(K)=\{e\}$. The translates $K$ and $Kc$ are disjoint; since $z=(2-a-a^2)/3$, the coefficient of $z(c-1)$ equal to $-2/3$ occurs only at the identity. Its left-translation stabilizer is therefore trivial. But $aT=T$ implies that $U^{-1}aU$ lies in that stabilizer. This contradiction gives $c=e$ and proves multiplicativity. The bound eight concerns the size of each test and does not assert optimality.
+
+
+\subsection{A fixed mixing amplitude and a uniform error margin}
+For countable discrete groups the eight-position assertion has a quantitative form. Set $t=1/128$. Only the subgroup indicator, two-point order tests, and the two types of pencils in the preceding proof, evaluated at this one value of $t$, are needed, together with their translates and inverse images under inversion. If a position bijection changes the trace rank of each of these probes by strictly less than $1/3000$, it has the same rigidity conclusion. The same threshold suffices for the raw support--rank product, since corresponding support sizes are equal. In particular, it suffices to compare all signals on at most eight positions with coefficients in $\{0,1,-1\}$ or in the finite set
+\[
+ \left\{(a+tb+t^2c)/2:\ a,c\in\{-1,0,1\},\ b\in\{-2,-1,0,1,2\}\right\}.
+\]
+This includes sums of coefficients when translated supports overlap. Thus no subgroup labels need be supplied to the comparison.
+
+First let $E$ be the six-element image of the base copy of $S_3$, $T=\sum_{x\in E}x$, and $X=T^*T$. Then $\tau X=6$, $\|X\|\le36$, and $\tau X^2$ is the multiplicative energy of $E$. Writing $s(X)$ for the support projection, functional calculus gives
+\[
+ 216-\tau X^2=\tau(X(36-X))\le36\tau(36s(X)-X)
+ =1296(\operatorname{rk}(T)-1/6).
+\]
+The energy is an integer at most $216$. Equality forces $E$ to be a coset. Indeed, writing $m_d=|\{(x,y)\in E^2:x^{-1}y=d\}|$, equality in $\sum_d m_d^2\le6\sum_d m_d=216$ makes each nonzero $m_d$ equal to six, so $E$ is invariant under right translation by all of $E^{-1}E$. Thus the rank error bound forces a coset. The two-point ranks $1-1/n$ for element order $n$, with $1/\infty=0$, separate each of orders two and three from every other order by at least $1/12$. The finite normalization and all involution tests therefore hold exactly.
+
+In the first-order pencil, put $P=p$, $Q=i^{-1}pi$, $R=p_v F(x)$ and $W=(1-P)R(1-Q)$. Its Fourier coefficients belong to $\tfrac18\mathbb Z$. Write $S(t)$ for the complementary Schur block of $pi+tR$; the pivot has inverse norm at most $(1-t)^{-1}$. Then
+\[
+ \|S(t)/t-W\|\le t/(1-t)<1/16,\qquad \|S(t)/t\|<2.
+\]
+If $W\ne0$, its trace $L^2$ norm is at least $1/8$, so $\|S(t)/t\|_2\ge1/16$. The inequality $\operatorname{rk}(L)\ge\|L\|_2^2/\|L\|^2$ yields complementary rank at least $1/1024$. The untransported pencil has rank $1/2$, and the transported pivot already has rank $1/2$, so the assumed error forces $W=0$.
+
+In the quadratic pencil use $P=ipi^{-1}$, $Q=j^{-1}pj$, and $W=(1-P)Ukpl(c-1)V(1-Q)$. Again its coefficients belong to $\tfrac18\mathbb Z$. For $d=2t+t^2$, the pivot differs from $A$ by norm at most $d$, so its inverse differs from $A^*$ by at most $d/(1-d)$. The two normalized off-diagonal factors differ from their first-order parts by norm at most $t$, and have norms at most $1+t$. Consequently
+\begin{align*}
+ \|S(t)/t^2-W\|&\le(1+t)^2d/(1-d)+2t+t^2=2d/(1-d)<1/16,\\
+ \|S(t)/t^2\|&\le1+(1+t)^2/(1-d)<3.
+\end{align*}
+A nonzero $W$ now entails complementary rank at least $1/2304$. Since the source pencil has rank $1/2$, the hypothesized error forces all of these compressions to vanish. The remainder of the eight-position proof applies without alteration. The bound is uniform over the two groups and the bijection. It controls an error on every required test and does not bound the number of positions that must be visited in an infinite group.
+
+
+\section{Which finite direct factors suffice?}
+\begin{corollary}\label{marker}
+A finite group \(K\) has the following property exactly when it is
+nonabelian: for all countable discrete \(\Gamma,\Lambda\), a position
+bijection preserving the entire orbit uncertainty profile of
+\(K\times\Gamma\) and \(K\times\Lambda\) implies
+\(\Gamma\simeq\Lambda\). The least possible order is six, achieved
+only by \(S_3\) up to isomorphism.
+\end{corollary}
+\begin{proof}
+For nonabelian \(K\) the theorem yields an isomorphism of the two
+products (compose an anti-isomorphism with inversion). Hirshon's finite
+direct-factor cancellation theorem \cite{hirshon} gives the conclusion,
+without any hypothesis on the remaining factors.
+
+For finite abelian \(K\), take \(\Gamma=\mathbb Z\) and
+\(\Lambda=F_2\). Every nonzero finite scalar convolution on either group
+acts injectively on its regular Hilbert space. For \(\mathbb Z\) this is
+Fourier transformation and the zero set of a Laurent polynomial. For
+\(F_2\) it follows from Linnell's division-ring result \cite{linnell},
+since a nonzero group-ring element is invertible in the affiliated
+algebra. Fourier transformation in \(K\) therefore gives, for a
+nonzero finitely supported \(f\) on either product,
+\[
+ u(f)=\frac{|\supp f|}{|K|}
+ \#\left\{\chi\in\widehat K:\ 
+       \sum_{k\in K}f(k,x)\chi(k)\ne0\text{ for some }x\right\}.
+\]
+This is unchanged under any bijection of the \(\mathbb Z\) positions
+with the \(F_2\) positions, applied identically in every \(K\) slice.
+For infinite support the scalar is infinite on both sides: the
+nonzero orbit projection has positive constant diagonal. Thus the full
+profiles agree while the groups are nonisomorphic. Every group of order
+less than six is abelian, and the only nonabelian group of order six
+is \(S_3\).
+\end{proof}
+
+\section{A five-position example and an order formula}
+The recovery theorem permits arbitrary position bijections. We now
+give an explicit formula when the \(S_3\) coordinate is available,
+illustrating what the scalar can read. This second statement concerns a
+specified labelling. Put \(a=(123)\), \(s=(12)\), and \(\omega=\exp(2\pi i/3)\).
+In the standard representation choose
+\(a=\operatorname{diag}(\omega,\omega^2)\) and \(s\) the interchanging
+matrix. Use two group-ring elements with two coefficients each:
+\[
+ U=(1-\omega a)/(1-\omega^2),\qquad
+ V=(1-\omega^2 a)/(1-\omega).
+\]
+In the standard representation they are \(e_{11},e_{22}\).
+In either one-dimensional representation they both have modulus one.
+Fix \(t=1/4\). For \(x,y,w\in\Gamma\), in the direct product set
+\[
+ L=U+t(Us)x+t(Vs)y+t^2 Vw .
+\]
+It occupies at most eight positions. Each one-dimensional block is
+invertible: its constant summand has modulus one and the perturbation
+has norm at most \(2t+t^2<1\). The remaining block is
+\[
+ \begin{pmatrix}1&t x\\t y&t^2 w\end{pmatrix}.
+\]
+Elimination leaves \(t^2(w-yx)\) in the lower-right corner. If
+\(n=\ord((yx)^{-1}w)\), its normalized rank in \(L(\Gamma)\) is
+\(1-1/n\), by averaging the cyclic subgroup as in the two-point test.
+The two scalar blocks have weight \(1/6\) each and each standard
+matrix line has weight \(2/6\). Hence
+\begin{equation}\label{order}
+             \frac{u(L)}{|\supp L|}=1-\frac1{3n}.
+\end{equation}
+The true product gives \(2/3\); every false product gives at least
+\(5/6\). This is a separation in the exact normalized readings for these
+specified input signals.
+
+For the square test \(y=x\), use \(L'=U+t sx+t^2Vw\).
+It has the same standard block and the scalar perturbation is at most
+\(t+t^2\), so \eqref{order} still holds. If \(e,x,w\) are distinct,
+the signal occupies exactly five positions. In \(\mathbb Z\), take the
+three labels \(0,1,2\). In \(F_2=\langle b,c\rangle\), take \(e,b,c\).
+The coefficient patterns agree at the matched positions. Since \(2=1+1\)
+and \(b^{-2}c\) has infinite order, the two uncertainty products are
+respectively \(10/3\) and \(5\). A single such comparison illustrates
+the relation test; Theorem~\ref{main} gives the result under all
+relabellings. Eight is a sufficient support size for that theorem.
+The optimal universal support size and stability under perturbations
+of the prepared signal coefficients remain open here.
+
+\section{Five positions are sharp for the cyclic and free examples}
+\begin{theorem}\label{sharpfive}
+For every bijection \(b:\mathbb Z\to F_2\), the position bijection
+\((k,n)\mapsto(k,b(n))\) from \(S_3\times\mathbb Z\) to
+\(S_3\times F_2\) preserves all orbit uncertainty readings on at most
+four positions. No position bijection between these groups preserves
+all readings on at most five positions.
+\end{theorem}
+
+We use the following injectivity criterion. In a discrete group \(D\)
+let \(X=\sum_g c_g g\) have finite support and let \(\phi:D\to\mathbb Z\)
+be a homomorphism. If the largest \(\phi\)-value on the support occurs
+at a single group element, then \(\rk X=1\).
+To see this, put \(A_j=\sum_{\phi(g)=j} c_g g\) and, after shifting the
+integer exponents, form \(P(z)=\sum_{j=0}^m z^j A_j\). Its leading
+coefficient is invertible. On the unit circle these operators have the
+same kernel trace as \(X\), since the unitary
+\(\delta_g\mapsto z^{\phi(g)}\delta_g\) implements the twist, up to an
+overall scalar. For \(m>0\), multiply on the left by \(A_m^{-1}\).
+For the resulting monic polynomial, the usual block companion operator
+sends \((v,zv,\ldots,z^{m-1}v)\) to \(z(v,zv,\ldots,z^{m-1}v)\)
+whenever \(P(z)v=0\). It belongs to \(M_m(L(D))\). For \(|z|=1\) this
+embedding of kernel modules is an isometry after division by
+\(\sqrt m\), so each such eigenspace has at least the common kernel
+trace, with the unnormalized matrix trace. Eigenspaces for a finite
+set of distinct eigenvalues have a closed direct sum: polynomials in
+the companion operator isolate each summand by interpolation. Their
+traces therefore sum to at most \(m\). Taking arbitrarily many points
+on the circle forces the common kernel trace to be zero. For \(m=0\)
+invertibility is immediate. The criterion also applies after a position
+translation and restriction to a subgroup containing the support, since
+both preserve trace rank.
+
+\begin{proof}[Proof of Theorem~\ref{sharpfive}]
+Call the subsets with fixed second coordinate fibers. If a signal
+occupies at most two fibers, translate one coordinate to the identity.
+The other relative coordinate, if present, generates an infinite cyclic
+group in both models. The identical \(S_3\)-coefficient functions on
+these one- or two-fiber supports thus have the same trace rank.
+
+Suppose a signal occupies three or four fibers but at most four
+positions. We show that it has full rank in each model, independently
+of the coefficients. Translate one second coordinate to the identity
+and let \(J\) be the subgroup generated by all relative coordinates.
+It is a finitely generated free group, also in the cyclic model.
+We use the Nielsen--Schreier theorem and the fact that a nonidentity
+element in a free group has infinite cyclic centralizer; both are
+recorded in E.~Kowalski, \emph{An Introduction to Expander Graphs},
+\href{https://people.math.ethz.ch/~kowalski/expander-graphs.pdf}{Appendix B, \S B.1}.
+
+If \(J\) is cyclic, its distinct coordinates have distinct integer
+heights. At most one fiber has more than one position, so an endpoint
+is a singleton. Reverse the height if needed. If \(J\) is noncyclic,
+the vectors of the relative coordinates in its free abelianization
+span an affine space of dimension at least two, as they include zero
+and generate the abelianization. With three fibers these are three
+distinct vertices, at most one of which carries multiple positions.
+With four fibers there are at least three distinct vectors and at most
+one repeated vector, and every fiber is a singleton. The convex hull
+has at least three vertices. In either case choose a vertex occurring
+at exactly one occupied position and expose it by an integer linear
+functional uniquely maximal there. Composing this functional with
+abelianization, and setting it to zero on \(S_3\), gives the required
+height on \(S_3\times J\). The criterion yields full rank. This proves
+the four-position assertion.
+
+Conversely suppose a position bijection preserves all five-position
+readings. The rank of the difference of two point masses detects
+whether their relative group element has finite order. In these two
+products this happens exactly within a fiber. Our bijection thus
+induces a bijection \(b:\mathbb Z\to F_2\), with arbitrary permutations
+inside the fibers. On each consecutive triple \(n-1,n,n+1\), use the
+translate of the square probe \(U+t sx+t^2 Vw\) above. Its rank is
+\(2/3\), and its three fibers contain two, one, and two positions,
+respectively. Write \(a=b(n-1)\). If \(a^{-1}b(n)\) and
+\(a^{-1}b(n+1)\) generate a noncyclic subgroup, this free subgroup
+has rank two. Their images form a basis of its abelianization: the two
+images generate \(\mathbb Z^2\). A height giving these images values
+\(1,0\) makes the middle position the unique maximum, regardless of
+the internal permutations. The criterion makes the transported signal
+have rank one, a contradiction. Each consecutive triple must therefore
+lie in a left coset of a cyclic subgroup.
+
+Every pair of distinct points \(a,b\in F_2\) lies in a unique maximal
+cyclic left coset, namely \(a C_{F_2}(a^{-1}b)\). Overlapping
+consecutive triples share two points, so all the \(b(n)\) lie in the
+same cyclic coset. This contradicts surjectivity onto \(F_2\).
+\end{proof}
+
+The sharp bound counts the positions occupied by one reading. The
+comparison requires a common relabelling for the family of readings.
+In fact every candidate relabelling has a discrepancy of at least
+\(1/3\) in normalized rank on some signal occupying at most five
+positions. If a fiber splits, take two positions from it with images
+in different fibers: their relative order changes from two or three to
+infinity. If no fiber splits, its six positions fill one fiber, and
+the consecutive-triple argument gives ranks \(2/3\) and one. The
+argument gives no bound on the number of triples that must be tried.
+
+\section{Addition from five positions with unidentified coordinates}
+There is a further inverse problem for which the five-position test
+recovers an entire operation. Suppose the model is \(S_3\times A\),
+where \(A\) is an unknown countable torsion-free abelian group. Then
+within this model class, five-position data determine \(A\) up to
+isomorphism, even under arbitrary position permutations.
+
+The two-point finite-order test first partitions the positions into
+the fibers over \(A\). For three distinct fibers \(x,y,z\), consider
+the following property of the observed data: there exists a signal
+using exactly two, one and two sites in these respective fibers
+whose normalized reading \(d\) is less than one. We claim this
+property holds exactly when \(x+z=2y\).
+
+For sufficiency, translate \(x\) to the identity in the five-position
+square test. For necessity, Fourier transform in the second factor,
+working in the free abelian subgroup generated by the finitely many
+relative coordinates. Its characters range over a torus. In a scalar
+block the Laurent polynomial has nonzero middle coefficient, since the
+middle fiber is a singleton. In the standard block the matrix is
+\(\chi_x B_x+\chi_y B_y+\chi_z B_z\), where \(B_y\) is a nonzero
+multiple of an invertible group matrix and
+\(\chi_j\) denotes the character monomial indexed by \(j\).
+In its determinant the contribution \(\chi_{2y}\det B_y\) can be
+cancelled only by another term with the same exponent. The other
+possible exponents are \(2x,2z,x+y,y+z,x+z\); the first four are
+excluded by torsion-freeness and distinctness. If \(x+z\ne 2y\),
+all three block determinants are therefore nonzero Laurent
+polynomials and vanish on Haar-null sets. The reading is \(d=1\).
+
+Choose any fiber as origin. The detected midpoint relation first
+defines \(D(x)=2x\) from the triple \(0,x,D(x)\), with \(D(0)=0\).
+For \(x\ne y\), the unique midpoint of \(D(x),D(y)\) is \(x+y\).
+For \(x=y\), their sum is already \(D(x)\). This reconstructs the
+addition law up to the choice of origin. It also works for groups
+in which arbitrary pairs need not have a midpoint.
+
+Five is optimal on this model class: the four-position lower-bound
+argument in Theorem~\ref{sharpfive} also applies to
+\(S_3\times\mathbb Z\) and \(S_3\times\mathbb Z^2\).
+Indeed the subgroup of relative coordinates in the second model is
+free abelian; the same exposed-vertex proof applies, and the
+one- and two-fiber ranks still coincide. These two second factors
+are nonisomorphic.
+
+\begin{thebibliography}{9}
+\bibitem{hirshon} R. Hirshon, On cancellation in groups,
+  \emph{Amer. Math. Monthly} \textbf{76} (1969), 1037--1039.
+\bibitem{linnell} P. A. Linnell,
+  \href{https://doi.org/10.1515/form.1993.5.561}{Division rings and group
+  von Neumann algebras}, \emph{Forum Math.} \textbf{5} (1993), 561--576.
+\bibitem{walter} M. E. Walter,
+  \href{https://doi.org/10.1016/0022-1236(72)90077-8}{\(W^*\)-algebras
+  and nonabelian harmonic analysis}, \emph{J. Funct. Anal.}
+  \textbf{11} (1972), 17--38.
+\end{thebibliography}
+\end{document}

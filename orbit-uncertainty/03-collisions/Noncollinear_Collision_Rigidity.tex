@@ -1,0 +1,363 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue,pdftitle={Recovering a common Lorentz transformation from a noncollinear collision}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\vct}[1]{\boldsymbol{#1}}
+\title{Recovering a common Lorentz transformation\\from a noncollinear collision}
+\author{hys-ops \\ \small Public research preprint}
+\date{3 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Consider two initially independent linear wave speeds, an unknown transported-clock rate, two unknown achromatic sky maps, and an unknown isotropic scalar read from an active collision. On an interior opening-angle band, a nonflat frequency dependence and reproducibility under a smooth family of small drifts along one axis force the two speeds to agree. They also determine the clock rate and aberration, up to one common spatial rotation. The scalar itself must be a function of the product of the two energies times one minus the cosine of the opening angle. We assume neither that function form nor a Lorentz group action. A rotation average constrains the possible angle dependence at first order. A finite comparison of null-vector inner products fixes the remaining exponents. One implementation reads the scalar by a finite abelian KD--orbit uncertainty equality on a coherent comparison register. For rotation-covariant spin tags in a calibrated singlet channel, a separately measured orbit uncertainty bounds the frequency exponent; saturation certifies pure extremal preparations, and explicit mixtures attain every smaller positive degree. A bounded local quantum instrument exhibits a signal with independent bare speeds; active reproducibility remains an independent physical condition. Constrained finite-direction tests and obstructions to dropping the premises are also given.
+\end{abstract}
+
+\section{What an observer actually compares}
+A stationary laboratory measures Euclidean spatial directions on a round unit sphere. Let $n,m\in S^2$ be the propagation directions of distinguishable branches $A,B$. The stationary dispersions are $|\vct k_A|=\alpha p$ and $|\vct k_B|=\beta q$, with $p,q>0$ their frequencies, and $\alpha,\beta>0$ initially unrelated inverse speeds. The clock on $\vct x=t v e$ moves along a fixed unit vector $e$ and ticks at an unknown rate $h(v)=\dd t/\dd\tau>0$, $h(0)=1$. Differentiating the plane-wave phase along this worldline gives
+\[
+ D_A(v,n)=h(v)(1-\alpha v\,e\cdot n),\qquad
+ D_B(v,m)=h(v)(1-\beta v\,e\cdot m).                         \tag{1}
+\]
+Take $|v|$ small enough for positivity. Equation (1) uses one fixed laboratory convention and a shared material clock. It uses no prior law for clock dilation, transformed wave vectors or event coordinates.
+
+Consider a scalar $P$ of the two independently variable incident frequencies and opening angle. Write $x=\log(p/p_*),\,y=\log(q/q_*),\,s=n\cdot m$. Rest rotational isotropy of this \emph{particular measured scalar} means that $P=P(x,y,s)$, including the preparation, marked output and analyzer conventions of the experiment. A construction from an ordered KD record is given in Section~\ref{s:qd}. The functional form is unknown. A direct scalar observable suffices for the mathematical result.
+
+The moving detector reports directions $F_v(n)$ and $G_v(m)$, potentially different for the two species. We assume they are achromatic over the tested frequencies and independent of the other incident particle. Their rest values are the identity in aligned spatial axes. The reported frequencies and directions are used as settings for a \emph{new} preparation of the same stationary collision template. Spectrometers and direction detectors can supply the numerical settings without inserting a theoretical aberration law. The empirical identity under investigation is
+\begin{align}
+ P\big(x+\log D_A(v,n),\,y+\log D_B(v,m),\,
+                 F_v(n)\cdot G_v(m)\big)=P(x,y,s).              \tag{2}
+\end{align}
+Passive coordinate replacement of a single event does not yield (2). Replacing the apparatus response by an unrelated joint function at every $v$ destroys the test. An unknown source, a changing pairwise detector phase, or axes determined by the partner beam can produce this ambiguity.
+
+\section{Rigidity on an interior angular band}
+\begin{theorem}\label{t:main}
+Assume $P$ is real $C^2$ on an open log-frequency box and an interval of opening cosines in $(-1,1)$, with a margin for the comparisons. At one interior point suppose $P_x\ne0$ or $P_y\ne0$. Suppose (2) holds for all such centres in a neighborhood of this point, \emph{for every orientation} of both directions with opening in that neighborhood, and for all sufficiently small signed $v$. Let $h,F,G$ be $C^1$ in $v$, with the directional maps continuous on the sphere, jointly $C^1$ in the variables for simplicity, and diffeomorphisms near rest. No parity of $h$ or group structure of the maps is assumed. On a possibly smaller velocity interval,
+\[
+ \alpha=\beta,\qquad h(v)=(1-\alpha^2 v^2)^{-1/2}.
+\]
+On a neighborhood of the nonflat point there is a scalar function $H$ with
+\[
+ P(x,y,s)=H\big(pq(1-s)\big).                                 \tag{3}
+\]
+For all incident directions $F_v=G_v$ and the common map is ordinary aberration followed by one rotation $O_v$. Explicitly, with $b=\alpha v$ and $\gamma=(1-b^2)^{-1/2}$, the unrotated map is
+\[
+ n_\parallel'=\frac{n_\parallel-b}{1-b n_\parallel},\qquad
+ \vct n_\perp'=\frac{\vct n_\perp}{\gamma(1-b n_\parallel)}.  \tag{4}
+\]
+Here $n_\parallel=e\cdot n$. Conversely any scalar of the form (3), on a band where this form holds for both samples, obeys (2) with these transformations. Only the tested scalar is classified.
+\end{theorem}
+
+\begin{proof}
+\textit{Step 1. An unknown motion field has few observable components under rotations.}
+Let $X,Y$ be the tangent fields $\partial_v F_v|_0,\partial_v G_v|_0$ and $k=h'(0)$. Differentiate (2) at $v=0$:
+\[
+ (k-\alpha e\cdot n)P_x+(k-\beta e\cdot m)P_y+
+                  (X(n)\cdot m+n\cdot Y(m))P_s=0.             \tag{5}
+\]
+All derivatives on the right depend only on $x,y,s$. For arbitrary $w\in\RR^3$, apply (5) to $(R^{-1}n,R^{-1}m)$, multiply by $3w\cdot Re$, and average over normalized Haar measure on $\SO(3)$. Since the first and second spherical moments of $Re$ are $0,I/3$, the $k$ terms disappear and the frequency terms become $-\alpha (w\cdot n)P_x-\beta(w\cdot m)P_y$. Define $U_w(n)=3\int(w\cdot Re)R X(R^{-1}n)\,\dd R$, and define $V_w$ similarly from $Y$. They are tangent, linear in $w$ and equivariant under simultaneous rotations of $w,n$. At the north pole the two-dimensional rotation stabilizer permits only the identity and a quarter-turn on the tangent plane; it kills the normal component. Rotating back gives
+\[
+ U_w(n)=A(w-(w\cdot n)n)+B\,w\times n,\qquad
+ V_w(m)=C(w-(w\cdot m)m)+E\,w\times m
+\]
+for real constants. Comparing coefficients of $w\cdot n,w\cdot m,w\cdot(n\times m)$ yields
+\[
+ \alpha P_x=(C-As)P_s,\qquad
+ \beta P_y=(A-Cs)P_s,\qquad (B-E)P_s=0.                      \tag{6}
+\]
+This projection rotates the stationary preparations in one tested data set. It makes no assumption that the detector fields $X,Y$ themselves are covariant.
+
+\textit{Step 2. The candidate angle dependence is derived from the data.}
+Energy sensitivity implies $P_s\ne0$ at the chosen point. Put $r=(C-As)/\alpha$, $l=(A-Cs)/\beta$. Commuting $\partial_x,\partial_y$ in $P_x=r P_s,\ P_y=l P_s$ gives $(r l'-l r')P_s=0$. Its coefficient is $(A^2-C^2)/(\alpha\beta)$. Thus $C=\sigma A$ with $\sigma=\pm1$, $A\ne0$. Define
+\[
+ k_1=-A/\alpha,\qquad k_2=-\sigma A/\beta,\qquad
+ z=k_1 x+k_2 y+\log(1-\sigma s).
+\]
+The ratios of the partial derivatives of $z$ satisfy (6). Since $z_s\ne0$, changing coordinates to $(x,y,z)$ makes $P$ independent of $x,y$ at fixed $z$. Locally $P=Q(z)$ with $Q'\ne0$ on a smaller interval. This one-to-one interval allows us to cancel $Q$ in (2) for any sufficiently small fixed $v$ and all direction pairs in the chosen angular window. Compactness of $S^2$ and continuity near the identity give uniform margins across rotations. We obtain
+\[
+ D_A(v,n)^{k_1}D_B(v,m)^{k_2}
+ \{1-\sigma F_v(n)\cdot G_v(m)\}=1-\sigma n\cdot m.           \tag{7}
+\]
+
+\textit{Step 3. Four independent directions fix a linear map.}
+Let $\eta=\operatorname{diag}(1,-1,-1,-1)$ and $N(n)=(1,n)^T$. Its appearance at this stage is the algebraic identity $N(n)^T\eta N(m)=1-n\cdot m$ for the round sphere, after (6)--(7); a spacetime metric has not been imposed. Take two small caps $U,V$ whose pairwise openings are all within the allowed interval. The two weights in (7) multiply the vectors $N(F_v(n))$ and $N(\sigma G_v(m))$. Choose four $m_j$ in $V$ for which the images $N(\sigma G_v(m_j))$ and initial lifts are each independent. For small $v$ any fixed independent four suffice by continuity. Solving the resulting four linear equations on $U$ gives
+\[
+ D_A(v,n)^{k_1}N(F_v(n))=L N(n).
+\]
+The images span four dimensions because $F_v(U)$ contains an open cap, so $L$ is invertible. Solving in the other direction gives a map $M$ on $V$ satisfying $L^T\eta M=\eta$ and $D_B(v,m)^{k_2}N(\sigma G_v(m))=M N(\sigma m)$. Two such local maps for the first species agree on any overlap because the lifted directions in an open set span $\RR^4$. Every ray belongs to a cap participating in this test. Connectedness of the sphere glues the maps to a single $L$, and the same $M=\eta L^{-T}\eta$ works for all second-species rays.
+
+In particular $D_A^{k_1}$ and $D_B^{k_2}$ are affine functions of the relevant unit direction. A function of $\mu=e\cdot n$ which is affine on the sphere must have the form $d_0+d_1\mu$. For nonzero sufficiently small $v$, the second derivative of $h^{k_i}(1-\alpha_i v\mu)^{k_i}$ vanishes on an open interval only for $k_i=0$ or $1$. Neither exponent is zero. Thus both equal one, giving $\sigma=+1,\alpha=\beta$. Formula (3) follows, absorbing reference units in $H$.
+
+\textit{Step 4. The normalization of the clock and both sky maps.}
+$L$ sends every future null ray to a future null ray. For completeness, the quadratic polynomial $N(n)^T L^T\eta L N(n)$ vanishes on $S^2$. Comparing $n,-n$, then the axes and their bisectors, makes its mixed time-space terms zero and its spatial block a scalar matrix. Hence $L^T\eta L=\lambda\eta$, $\lambda>0$ by invertibility and inertia. The cross-pair equality gives $M=L/\lambda$. Both first rows are now $h(v)(1,-\alpha v e^T)$, so $\lambda=1$, $L=M$. Its time row has squared $\eta$-norm $1$, which gives the stated $h$. Two time-oriented Lorentz maps with this row differ by an output spatial orthogonal transformation. Continuity from the identity fixes proper orientation. Applying the unrotated map to $N(n)$ gives (4), and the Lorentz inner product proves the converse.
+\end{proof}
+
+\paragraph{Operational predictions.}
+On a part of the band where $P$ changes, (3) yields the observable first-derivative identities
+\[
+                          P_x=P_y=-(1-s)P_s.                     \tag{8}
+\]
+They can be falsified using the stationary data alone; their satisfaction in a stationary experiment does not prove (2). A right-angle collision can therefore be informative without approaching parallel or antiparallel beams. For a pair initially perpendicular to the drift on opposite rays, (4) instead predicts $1-\cos\theta'=2/\gamma^2$, exactly cancelling the factor $\gamma^2$ in the two frequencies. A Galilean absolute clock $h=1$ with finite positive wave speeds cannot satisfy the theorem at a nonzero drift. This comparison is between the stated linear-wave models in one laboratory.
+
+One fixed drift axis suffices for Theorem~\ref{t:main}. Tests along other axes, or independent rotation covariance of the whole laboratory including its clock rates and motion, are needed for those other observer velocities. If multiple species are tested with the same clock at a common nonzero velocity, every passing pair has the same speed determined by that clock. On a connected graph of passing pairs with stable direction readouts for each species the common rotation agrees from edge to edge. No statement about a sector with no passing measurement follows.
+
+\paragraph{Conditional reconstruction of event coordinates.}
+Four independent wave phases can label nearby events once an origin and a continuous choice of phase are available. In common speed units put $X=(t,\vct x/c)$ and $K_i=p_i(1,n_i)$, $c=1/\alpha$. The phases are $K_i^T\eta X$ in the stationary chart. If the two observers label the \emph{same events} by those four phases and use the corresponding plane-wave convention in each chart, the inferred $K_i'=L K_i$ give $K_i^T L^T\eta X'=K_i^T\eta X$ for all four independent $K_i$. Hence $X'=LX$. Different origins add a translation. Phase matching for the same four waves and events is an additional physical comparison. The collision alone determines the transformation of the two packets' frequency-direction labels, with the output spatial rotation undetermined.
+
+\section{A single finite observer velocity and its clock ambiguity}
+\label{sec:onefinite}
+There is an alternative to scanning observer speeds. It needs a sufficiently extensive frequency scan and angularly differentiable pointing assignments. It uses derivatives of rotations of the input beams at one finite laboratory velocity.
+
+\begin{theorem}[One finite velocity, unknown angular law]\label{t:onefinite}
+Fix $v\ne0$, positive $D_A=H(1-\alpha v e\cdot n)$, $D_B=H(1-\beta v e\cdot m)$ on the whole sky, and $C^1$ sky diffeomorphisms $F,G$. Assume active comparison at this one $v$ for an isotropic $C^2$ scalar $P(x,y,s)$ on the full range of log frequencies and interior opening angles, wherever the image opening is interior. Suppose one frequency derivative is nonzero at one interior setting. Then $\alpha=\beta$, the two sky maps agree and give usual aberration up to a common orthogonal spatial map. The scalar is $Q(x+y+\log(1-s))$. Let $\Pi=\{d:Q(z+d)=Q(z)\ \forall z\in\RR\}$. Then exactly the following clock ambiguity is possible:
+\[
+ H=(1-\alpha^2v^2)^{-1/2}\exp(d/2),\qquad d\in\Pi .
+\]
+Orientation-preserving sky assignments reduce the spatial freedom to a rotation. Nothing is inferred about the clock at untested velocities.
+\end{theorem}
+\begin{proof}
+Write $T$ for the frequency and direction reassignment at the tested $v$. Since $T$ preserves the measured function and simultaneous rest rotations do so too, $T R_\theta T^{-1}$ preserves it locally. This is a composition of functional identities. Take $R_\theta$ about an axis $r\perp e$. On each output sky $\nu=F_i(n)$, $F_A=F,F_B=G$, the logarithmic frequency generator is
+\[
+ H_i^r(\nu)=
+ \frac{-v\alpha_i (e\times r)\cdot n}{1-v\alpha_i e\cdot n},
+ \qquad (\alpha_A,\alpha_B)=(\alpha,\beta).
+\]
+The two tangent fields $X_i(\nu)$ come from differentiating $F_i(R_\theta n)$.
+Thus the differential identity is $H_A^r P_x+H_B^r P_y+
+P_s\{X_A(n)\cdot m+n\cdot X_B(m)\}=0$ with the fields evaluated on the respective output directions. Pairs excluded by an exceptional collinear preimage are filled in by continuity.
+
+We show that an energy-sensitive leg, say $A$, has a nonzero dipole in $H_A^r$. For each $\ell\ge3$, project the rotated differential identity against a degree-$\ell$ rotation matrix coefficient. Schur orthogonality on the real spherical harmonics gives a coefficient of $W(n)$ proportional to $P_x\langle H_A^r,Z\rangle$ for arbitrary degree-$\ell$ harmonics $W,Z$. The other terms are a multiple of $W(m)$ and first tangential derivatives of $W$ at $n,m$. Indeed the projected tangent fields are equivariant linear functions of $W$, hence linear combinations of $\nabla W$ and its quarter-turn: at each pole the weights $\pm1$ of its stabilizing $SO(2)$ occur once. The six value/first-derivative functionals are independent for every noncollinear pair. With $n$ the north pole, the real and imaginary parts of $(X+iY)^\ell$ and the real part of $Z_c(X+iY)^{\ell-1}$ in Cartesian variables $(X,Y,Z_c)$ have zero first jet at $n$. On the meridian through $m$ the first and third give $\sin^\ell\theta$ and $\cos\theta\sin^{\ell-1}\theta$, whose ratio $\cot\theta$ varies strictly; the imaginary part supplies the azimuth derivative. They span the first jet at $m$; interchange the poles for the other jet. Consequently $H_A^r$ has no degrees $\ell\ge3$. If its dipole vanished it would be even, of degrees zero and two. This is impossible: for $a=v\alpha$ and $k=e\times r$, the function $(k\cdot n)/(1-a e\cdot n)$ has a unique maximum at $a e+\sqrt{1-a^2}\,k$ and a unique minimum, a property preserved by the sky diffeomorphism.
+
+Now apply the degree-one rotation projection of the main proof, with a weight selecting a nonzero energy dipole coefficient on leg $A$. Its energy coefficients are $c_A w\cdot n,c_B w\cdot m$ for an arbitrary input vector $w$. The second coefficient must be nonzero too: if it were zero the second relation in the projected pair would give $(A-Cs)P_s=0$ in the notation of the infinitesimal proof, while the first gives $P_s\ne0$ near the informative point. This forces $A=C=0$ and contradicts energy sensitivity. The same commutator calculation gives $P=Q(I)$, $I=k_1x+k_2y+\log(1-\sigma s)$, $k_1k_2\ne0$, $\sigma=\pm1$. The projected identities hold throughout their domain and each level set of $I$ over this domain is connected.
+
+Since both log frequencies can vary freely, the difference of the indices at matched settings belongs to $\Pi$. The continuous nonconstant $Q$ has closed period group either $\{0\}$ or $T_0\mathbb Z$. On each small pair of angular caps this difference therefore equals a constant $d$. The finite Gram argument of the main proof now gives the same paired null-vector identity with the right side multiplied by $e^d$. It still forces $k_1=k_2=1$ by the first rows' affineness. The two matrices satisfy $L^TJM=e^dJ$ and $L^TJL=\lambda J$, whence $M=e^d L/\lambda$. Their first rows $(H,-H\alpha v e^T)$ and $(H,-\sigma H\beta v e^T)$ have equal positive time coefficient, hence $\lambda=e^d$, $\sigma=+1$, and $\alpha=\beta$. Thus $e^{-d/2}L$ is Lorentz. Its time row gives the clock formula and fixes the same $d$ on every cap; cap overlap gives one global sky assignment. Conversely these clock values with usual aberration shift the index precisely by $d$, proving exact ambiguity.
+\end{proof}
+A nonconstant $Q$ possessing a soft limit cannot have a nonzero period. Two scalar records whose period groups intersect only at zero also fix $H$ uniquely. In a finite band, sufficient scan margin for the conjugated rotations and a common locally injective index branch for the original and shifted settings give the exact result locally. Without a branch check a finite shift can wrap. For example, $Q(z)=\cos(2\pi z/T_0)$ passes at $H=e^{T_0/2}/\sqrt{1-\alpha^2v^2}$. A pure collision $S=\exp[iL\cos(2\pi\log(pq(1-s))/T_0)]$ has fixed-width phase rectangles of this period for generic widths. The supplementary note gives the precise local overlap condition.
+
+\section{The quantum readout and its resources}\label{s:qd}
+For independent frequency marks $i,j\in\{0,1\}$ at fixed directions, define $p_0=p,\ p_1=p e^\delta$ and $q_0=q,\ q_1=q e^\epsilon$. On a fixed pure conditional channel with coherent incident amplitudes, the four output amplitudes are $S_{ij}$ up to leg factors. A product rank-one postselection $d=d_A\otimes d_B$ on marked registers gives ordered KD cells $K_{ij}=\langle\psi|d\rangle\overline{(d_A)_i(d_B)_j}\psi_{ij}$. On nonzero entries the ratios coincide:
+\[
+ R=\frac{K_{00}K_{11}}{K_{01}K_{10}}
+   =\frac{S_{00}S_{11}}{S_{01}S_{10}}=\frac{X}{Y}.
+\]
+Each experiment can have different independent, frequency- and direction-dependent leg gains. A joint nuisance phase with the same dependence as $S$ cannot be removed this way. The theorem can be run with $\Re R$, $\Im R$, a smooth local phase lift, or the following explicitly quantum observable, subject to the nonzero derivative assumption for the chosen scalar.
+
+Use a coherent comparison of the two order amplitudes $X,Y$. A controlled split of the first rail into three paths and matched attenuation of the second prepares a state proportional to $(X,X,X,Y)$ on $(\mathbb Z_2)^2$. The pure KD--orbit uncertainty theorem on the regular action of these four actual labels says that full KD positivity is equivalent to the support fraction times orbit dimension $\mathcal U$ equalling one. With all four entries nonzero, equality means a character of the finite group; the equal first three entries then force the trivial character. Thus $\mathcal U=1$ if and only if $X=Y$. A calibrated phase or complex attenuation in one arm permits a scan of $X/Y$ by this equality. With no scan, a useful continuous readout is the probability outside the constant Walsh mode,
+\[
+                 W=\frac{3|X-Y|^2}{4(3|X|^2+|Y|^2)}.           \tag{9}
+\]
+Its zero is the exact equality test. For equal rail magnitudes the unscanned numerical support product is exactly four at every unequal phase, because the three nonconstant Fourier coefficients are proportional to $X-Y$ and the constant coefficient $3X+Y$ cannot vanish. Thus one generic unscanned support value can hide a continuously varying phase. It is not the numerical support product minus one. Taking $P=W$ in Theorem~\ref{t:main} only requires a smooth patch where the frequency derivative is nonzero. A binary map of where $\mathcal U=1$ without a reference scan generally carries less information. The representation is the finite port shift; the theorem for a group's regular representation has not been assigned to an arbitrary physical Lorentz representation.
+
+\paragraph{Why energy--momentum conservation matters for these rectangles.}
+Four distinct incoming central energies and directions generally give four different total energy--momentum labels $P_{ij}=k_i+l_j$. In one sharp-sector copy, preparation and readout invariant under all common spacetime translations cannot compare phases of these different sectors. Four independent monochromatic shots also carry no common phase. On two copies the alternatives $(00,11)$ and $(01,10)$ have \emph{exactly the same total label}, since
+\[
+                  P_{00}+P_{11}=P_{01}+P_{10}.
+\]
+For two independent uses, a coherent sum of the input alternatives and a coherently matched sum of selected output alternatives yields a probability proportional to $|X+e^{-i\phi}Y|^2$, $X=S_{00}S_{11}$, $Y=S_{01}S_{10}$. The two quadratures of this fringe and the separate magnitudes recover $R$. Both sums and the split into four equal-charge comparison rails can live in one total translation sector. This proves sufficiency and one-copy blindness for the specified four distinct sharp sectors \emph{without an external translation reference}, when within-sector coherent controls are allowed. It does not prove that all such joint controls are local or experimentally convenient. For packets the alternatives must match their full total-momentum distributions coherently and unobserved recoil must not record the path. With losses or mixed conditional output one must check visibility. Known vortex-beam proposals also use coherence of alternative incoming momenta [3]. They do not demonstrate this observer comparison. A balanced phase readout can reveal a signal with constant individual carrier probabilities. A classical coherent port or an ordinary phase-sensitive Born measurement returning the same scalar also obeys the geometric theorem.
+
+\section{The numerical orbit uncertainty bounds a collision exponent}\label{s:spin}
+The four-port equality in (9) is not the only use of the original uncertainty. Here a separately measured numerical orbit product limits a measurable exponent and certifies initially unknown spin preparations.
+
+Let $D^j$ be one irreducible internal $SU(2)$ representation, $j>0$, $N=2j+1$, $d=2j$. It need not be physical Lorentz spin. On a genuinely controlled orientation rotor with normalized Haar measure, choose unit $\phi,\psi$ and prepare $f(g)=\sqrt N\langle\phi,D^j(g)\psi\rangle$. It has norm one by Schur orthogonality. Its analytic, nonzero coefficient has full Haar support. The compact connected regular-action formula in Sect.~6 of \href{https://hys-ops.github.io/fourier-kd-polytopes/orbit-uncertainty/01-foundations/Group_Structure_from_Orbit_Uncertainty.pdf}{Reading group structure from orbit uncertainty} gives the same result from a single rank-one coefficient. Left translation varies the bra through the irreducible space, and orthogonality makes the coefficient embedding injective. The orbit span has dimension $N$, so the original compact-group support--orbit product is $\mathcal U(f)=N$. Independently the inverse rotation-averaged return probability $[\int|\langle\phi,D^j(g)\phi\rangle|^2\,dg]^{-1}=N$ measures this number. This application uses the physical regular action on $L^2(SU(2))$ and a single irreducible control. A spinor tag by itself is not that regular representation.
+
+Both incident legs now carry this internal representation. Their directional preparations are separately rotation covariant densities $\rho_A(n),\rho_B(m)$. At a north pole they commute with the axial rotations and have unknown magnetic probabilities $a_\ell,b_\ell$, $-j\le\ell\le j$. They can be mixed. Suppose a controlled singlet interaction measures the \emph{absolute} scalar
+\[
+ J(p,q,s)=B(p,q)w(s),\qquad
+ w(s)=\operatorname{tr}\big[P_0(\rho_A(n)\otimes\rho_B(m))\big],
+\]
+with $P_0$ the normalized two-spin singlet projector and a real nonzero channel gap $B$. This is a calibrated interaction model. For $j>1/2$, rotational invariance alone permits independent gaps on further total-spin sectors. An enable/bypass mark on each input can let only $(1,1)$ experience the singlet gap while the other three see a matched reference. The normalized complex fringe of the enabled branch against a bypass is $A_\tau=1+(e^{-i\tau B}-1)w(s)$, so $i\,\partial_\tau\log A_\tau|_0=J$. With a pure preparation and restoration the four-mark KD ratio reads this amplitude. For mixed tags it is an ancilla coherence (or a purified protocol); the pure-state KD equality is not applied directly to a mixed tag. Leg and control phases must be removed or independently measured through the bypass. A swapped-directions subtraction would typically measure $B[w(s)-w(1)]$; that is a different calibration.
+
+\begin{theorem}[Spin preparations and the frequency exponent]\label{t:spin}
+Suppose the absolute singlet scalar $J$ is energy sensitive on an interior window and satisfies Theorem~\ref{t:main}'s active comparison. On the connected nonflat energy window
+\[
+ B(p,q)=C(pq)^\nu,\qquad
+ w(s)=\frac{\nu+1}{N^2}\left(\frac{1-s}{2}\right)^\nu,\qquad
+ 1\le\nu\le \mathcal U(f)-1,\quad \nu\in\mathbb Z .
+\]
+All these degrees occur with admissible spin preparations and gap functions. If both initial tags are pure, necessarily $\nu=\mathcal U(f)-1$. Conversely the top degree certifies that both tags are pure coherent states with the same choice of highest or lowest magnetic weight about their own marked directions. The unknown stationary polarization axes have to be physically tied to the direction marks.
+\end{theorem}
+\begin{proof}
+Equation (8) for $J$ shows on a nonzero subwindow that
+\[
+ \partial_x\log|B|=\partial_y\log|B|
+             =-(1-s)w'(s)/w(s)=\nu .
+\]
+The logarithmic derivatives and the angular function depend on independent settings, so $\nu$ is constant. Integration gives the stated frequency law. The angular probability is a polynomial in $s$ of degree at most $d$: the operator representation $D^j\otimes\overline{D^j}$ contains one copy of each integer spin $0,\ldots,d$. Axial invariance picks the zonal component in each, proportional to its Legendre polynomial. Equivalently the same bound follows from the squared spin rotation matrices. The equation $(1-s)w'=-\nu w$ extends polynomially from the tested window. Expanding $w$ in powers of $1-s$ shows that only one degree $\nu\in\{0,\ldots,d\}$ is present; energy sensitivity removes zero.
+
+Averaging the second density over all directions gives $I/N$ by covariance and Schur. The singlet has one-leg marginal $I/N$, so the spherical mean of $w$ is $1/N^2$, fixing its constant because the mean of $[(1-s)/2]^\nu$ is $1/(\nu+1)$. At opposite directions angular momentum addition gives
+\[
+                  \sum_\ell a_\ell b_\ell=N w(-1)=\frac{\nu+1}{N}.
+\]
+If both tags are pure their north weights are point masses, so the strictly positive overlap must be one. Conversely $\nu=d$ forces both weights to concentrate on one common $\ell$. Consider a deviation $\delta$ from antiparallel. In this case
+\[
+ Nw(-\cos\delta)=|\langle j,\ell|e^{-i\delta J_y}|j,\ell\rangle|^2
+ =1-\tfrac12[j(j+1)-\ell^2]\delta^2+O(\delta^4).
+\]
+The derived power $[(1+\cos\delta)/2]^{2j}$ gives coefficient $-j/2$. Therefore $\ell^2=j^2$. Coherent highest or lowest tags give exactly the displayed power.
+
+For each integer $1\le\nu\le d$, take the $A$ north tag $|j,j\rangle$ and the $B$ magnetic probabilities
+\[
+ b_{r-j}=\binom r\nu\big/\binom{d+1}{\nu+1},\qquad 0\le r\le d
+\]
+with $\binom r\nu=0$ if $r<\nu$. The hockey-stick identity normalizes these weights. With $t=(1-s)/2$, each elementary $B$ weight at $r-j$ contributes $\binom dr t^r(1-t)^{d-r}/N$. The binomial factorial moment identity reduces the sum to $(\nu+1)t^\nu/N^2$. Taking $B=C(pq)^\nu$ and the common Lorentz sky realizes all degrees in this channel data model. A generic bulk scattering of spin-$j$ particles need not be a calibrated singlet gate.
+\end{proof}
+For instance $\mathcal U=3$ for a spin-one tag. A measured exponent $1$ occurs with one highest-weight tag and other weights $b_1=2/3,b_0=1/3$; exponent $2$ certifies that both are fully aligned in their respective marked frames, with a common sign. If both tags have unknown purity, an observed intermediate degree rules out two pure tags but need not identify both density matrices. The absolute calibration matters: for opposite pure north weights at $j=1/2$, $w(s)=(1+s)/4$. The swapped subtraction $w(s)-w(1)=-(1-s)/4$ falsely imitates the maximally aligned angular law. For a known irreducible spin the rotor value equals its ordinary representation dimension. What is inferred here is how that independently accessible quantity restricts a different experiment. The spin-coherent overlap exponent itself is classical in the representation-theoretic literature [7].
+
+\paragraph{An angular error bound for polarization certification.}
+For arbitrary axial seeds write $m_j$ for each tag's mean magnetic quantum number and let $\langle\cdot\rangle_s$ denote the uniform mean over $-1\le s\le1$. Without assuming a perfect power law one has
+\[
+ -\frac{\langle s\,w(s)\rangle_s}{\langle w(s)\rangle_s}
+             =\frac{m_A m_B}{j(j+1)} .
+\]
+Indeed $\int_{S^2}(e_z\cdot m)\rho_B(m)\,d\Omega/(4\pi)$ is proportional to $J_z$, since the operator representation contains spin one with multiplicity one. Taking its $J_z$ trace fixes the coefficient $m_B/[N j(j+1)]$. The singlet anticorrelates $J_z$ on the two legs. This proves the formula; an unknown common nonzero $B$ cancels in the ratio at fixed frequencies. If the measured ratio is at least $j/(j+1)-\epsilon>0$, the means have the same sign and each tag has probability at most $\min(1,(j+1)\epsilon)$ outside the extremal state of that sign. Indeed $|m_i|\ge j-(j+1)\epsilon$ and the next magnetic level is one unit away. This bound concerns angular-state calibration rather than statistical error in the spacetime reconstruction. Since $w$ has degree at most $2j$, Gauss--Legendre quadrature with $\lceil(2j+2)/2\rceil$ nodes integrates both moments exactly for ideal data.
+
+
+\section{A local quantum model and an independent one-motion result}
+There is a route with different assumptions that can use a \emph{single finite} nonzero observer velocity. Take a real coefficient of a coherent collision's low-frequency $pq$ term. Rotational symmetry and a twice differentiable extension in the Cartesian energy and momentum components of each leg make it $pq\,K(n,m)$ with $K=a_0+a_1 n\cdot m$. This is just a bilinear Taylor coefficient: vector--time cross terms vanish under all rotations and the spatial mixed tensor is a multiple of the identity. Independent leg terms disappear from a frequency rectangle. This regular extension or the measured angular rank bound is an additional assumption; massless infrared singularities can invalidate it. For a continuous isotropic on-shell kernel, operator rank at most four gives the same alternatives by the spherical harmonic multiplicities $1,3,5,\ldots$.
+\begin{proposition}\label{p:soft}
+Assume the nonzero coefficient $K=a_0+a_1 n\cdot m$ obeys a single all-sky active comparison
+\[
+ D_A(n)D_B(m)K(F(n),G(m))=K(n,m)
+\]
+at $v\ne0$, with (1) and positive Doppler factors. Then $K$ is proportional to $1-n\cdot m$, and the two speeds, clock at that velocity and sky maps have the conclusions of Theorem~\ref{t:main}, up to a common orthogonal change of axes. Orientation data fix its parity.
+\end{proposition}
+\begin{proof}
+A nonzero constant would force both Doppler factors constant. For a pure dot product, rank-three bilinear matching gives $D_A(n)F(n)=Tn$ by anchoring three independent counterparts. The left norm would equal the even function $|Tn|$, impossible at nonzero drift. For the other cases put $K=a_0(1-\zeta n\cdot m)$, $H_\zeta=\operatorname{diag}(1,-\zeta I_3)$ nonsingular. Four independent lifts on each side give invertible $L,M$ satisfying $D_A N(F)=L N(n)$, $D_B N(G)=M N(m)$, $L^T H_\zeta M=H_\zeta$. Here ranks follow directly from rank four of the initial bilinear pairing. As in Step 4 both lifts preserve the null cone, so $L=r\Lambda$, $M=r^{-1}\Gamma$ for future Lorentz matrices $\Lambda,\Gamma$ and $r>0$ (take determinants). Write $H_\zeta=\eta T$, $T=\operatorname{diag}(1,\zeta I_3)$. Then $\Gamma=T^{-1}\Lambda T$. Its Lorentz property forces $\Lambda$ to preserve both $\eta$ and $T^{-T}\eta T^{-1}$. If $\zeta^2\ne1$, a linear combination isolates the time-coordinate square, implying a constant time row on the sky, impossible by (1). For $\zeta=-1$, $T=\eta$ and the two time-row spatial parts have opposite signs while (1) assigns the same drift direction to both, with strictly positive speeds. Thus $\zeta=1$. Now $\Gamma=\Lambda$ and the common constant time component $h$ gives $r=1$. The rest follows from the time-row unit norm.
+\end{proof}
+
+\paragraph{Local realization and an obstruction to a dynamical origin.}
+In two independent positive-energy free massless scalar fields with arbitrary speeds $c_A,c_B$, choose real compact smears $f,g$ in one laboratory region. Bounded smeared operators built from $\sin\phi_j(f)$ have vacuum-to-one-particle amplitude proportional to $\widehat f(E,\vct k)/\sqrt{2E}$, with an exactly known Gaussian scalar. Normalize these factors separately for the smear and each derivative smear. A derivative acts on the form factor by its wave covector. Products across the two fields commute. Two local Kraus operators may therefore be built from a product of undifferentiated smears and the products of time or spatial derivative smears, with conjugate relative coefficients. After an overall common attenuation their one-of-each-particle form factors are
+\[
+ M_\pm(p,q,n,m)=A(p,n)B(q,m)\big[1\pm i\ell pq(1-\zeta n\cdot m)\big].
+\]
+Here $\zeta$ is an arbitrary real ratio chosen by the temporal and spatial coupling strengths and the two speeds. Complete the bounded pair to a local instrument with $(I-K_+^\dagger K_+-K_-^\dagger K_-)^{1/2}$. On the selected two-particle channel $|M_+|^2=|M_-|^2$ pointwise. The ratio of their rectangle phases has leading coefficient proportional to $pq(1-\zeta n\cdot m)$ for nonzero fixed frequency widths. Thus a quantum probe with a varying, measurable angle response need not assume a Lorentz metric. This is a local instrument with an exclusive sector selection, not evidence of nontrivial bulk scattering in the free Hamiltonian. The angular projection and coherence of the selected outputs are additional controls. Even at equal free speeds a probe with $\zeta=0$ fails the active comparison at every nonzero velocity. Locality and positive energy alone therefore do not imply that an arbitrary probe passes. The supplemental derivation specifies the smearing and form-factor conventions.
+
+\section{Nine drifts determine an anisotropic local collision tensor}
+Let $x(n)=(1,n)^T$, $J=\operatorname{diag}(1,-I_3)$, and
+$\mathcal N=\{\pm e_i:1\le i\le3\}\cup\{(e_i+e_j)/\sqrt2:i<j\}$.
+If a polynomial of degree at most two vanishes on $\mathcal N$, it vanishes on
+the sphere: antipodes determine the linear part, the axes its diagonal
+terms and the three bisectors its mixed terms. For a fixed-width frequency
+rectangle let $K(n,m)$ be the coefficient of $(\lambda-1)(\mu-1)pq$
+in its soft phase. The following test allows a completely anisotropic
+interaction.
+\begin{theorem}\label{t:nine}
+Suppose $K(n,m)=x(n)^THx(m)$ for an unknown invertible real $4\times4$
+matrix. At nine drifts $\mathbf v=r d$, $d\in\mathcal N$, of one nonzero
+speed below both branch speeds, assume the same rest template obeys
+\[
+ K(n,m)=D_A(n)D_B(m)K(F_A(n),F_B(m)),\qquad n,m\in\mathcal N .
+\]
+Here $D_A=h(1-\alpha\mathbf v\cdot n)$, $D_B=h(1-\beta\mathbf v\cdot m)$,
+and $h>0$ and the two sky maps can differ between drifts. Then
+$H$ is a nonzero multiple of $J$, $\alpha=\beta$ and each tested $h$
+is $(1-\alpha^2 r^2)^{-1/2}$. At each tested drift both maps on the
+observed sky equal the same ordinary aberration up to a common orthogonal
+choice of output axes. The conclusion extends to every sky direction
+compared against the anchors.
+\end{theorem}
+\begin{proof}
+At each drift select four spanning $x(n)$ on either side. Their transformed
+vectors $D_j(n)x(F_j(n))$ span by invertibility of their cross pairing.
+Pairing against the opposite basis yields linear $L_j$ carrying every
+tested vector to its image, with $L_A^THL_B=H$.
+The image null conditions make $x(n)^TL_j^TJL_jx(n)=0$ on $\mathcal N$,
+hence on the sphere. Comparing antipodes and the spatial quadratic term
+gives $L_j^TJL_j\propto J$ with positive factor by inertia.
+Determinants and future time rows thus give
+$L_A=\rho\Lambda$, $L_B=\rho^{-1}M$, with $\Lambda,M$ future Lorentz
+and $M=H^{-1}\Lambda^{-T}H$. Normalization of their measured time rows gives
+\[
+ U_A=\Lambda^Te_0=\frac{(1,-\alpha\mathbf v)^T}{\sqrt{1-\alpha^2r^2}},
+ \qquad U_B=M^Te_0=\frac{(1,-\beta\mathbf v)^T}{\sqrt{1-\beta^2r^2}}.
+\]
+Each normalization cancels its own clock rate.
+Put $Q=H^{-T}JH^{-1}$. The Lorentz property of $M$ yields
+$\Lambda^{-1}Q\Lambda^{-T}=Q$, equivalently $\Lambda Q\Lambda^T=Q$.
+Thus $U_A^TQU_A=Q_{00}$. On the fixed-speed shell this is a quadratic
+identity in $d$, valid on $\mathcal N$ and hence on all of $S^2$.
+Its odd part gives $Q_{0i}=0$ and its even part gives
+$Q_{\rm sp}=-Q_{00}I$. Thus $Q=Q_{00}J$ with positive $Q_{00}$.
+Up to an overall scalar write $H=JC$ with $C$ future Lorentz.
+Then $M=C^{-1}\Lambda C$, and $Z=C^{-T}$ satisfies
+$Z M^T=\Lambda^T Z$. Taking the $J$ pairing gives
+$U_A^T J Z U_B=Z_{00}$. This is again a quadratic identity on the
+whole drift shell. Its even part, with $s=\alpha r$, $t=\beta r$, reads
+\[
+ d^T Z_{\rm sp} d = Z_{00}
+ \frac{1-\sqrt{(1-s^2)(1-t^2)}}{st}.
+\]
+The fraction is at least one by Cauchy--Schwarz, with equality precisely
+at $s=t$. Also $Z_{00}\ge1$. Choose $d$ orthogonal to the spatial
+part of the time row of $Z$. Then $Z(0,d)^T$ has zero time coordinate
+and unit spatial norm, so the left side is at most one. Hence
+$\alpha=\beta$ and $Z_{00}=1$. Now $Z=\operatorname{diag}(1,O)$ and
+$d^TOd=1$ for every unit $d$, forcing $O=I$. Thus $H\propto J$,
+$M=\Lambda$ and equality of the physical time-row constants gives
+$\rho=1$. The common unit time row determines $h$ and the sky map
+up to the stated output axes.
+\end{proof}
+\paragraph{Why a local quantum probe supplies a tensor.}
+For two independent preferred-time massless scalar Fock fields of
+arbitrary speeds and any bounded compact-local probe $O$, write its
+one-particle-of-each form factor as the vacuum nested commutator
+$\langle[a_A(k),[a_B(l),O]]\rangle$. This is a weak matrix element
+obtained by smearing on finite-particle test vectors; it requires no
+annihilator-domain assumption on $O\Omega$. At a common Cauchy time
+$\sqrt{2p}\,a_A(k)$ is the spatial Fourier transform of
+$p\phi_A+i\pi_A$, and similarly for $B$. By locality and commutation
+between species the four weak Cauchy commutator kernels have compact
+support in both spatial variables. Their Fourier transforms are entire.
+After the separable factor $(pq)^{-1/2}$ the form factor therefore has
+an off-shell smooth germ. A nonzero reduced threshold value gives a
+local logarithm, whose mixed phase tensor restricts to precisely the
+displayed bilinear $K$. Invertibility still needs measurement. Finite
+input modes with a vacuum phase reference can read this form factor by
+nine local expectation settings without global final-vacuum detection
+(see the supplement).
+\paragraph{Why rank matters.}
+For fixed unit marks $d_A,d_B$ let $K=(1-d_A\cdot n)(1-d_B\cdot m)$.
+At each drift take the ordinary aberration with the respective trial
+speed $c_j$ and rotate its image of $d_j$ back to $d_j$.
+The null-ray pairing gives
+$D_j(n)(1-d_j\cdot F_j(n))=k_j(1-d_j\cdot n)$ with
+$k_j=h(1-|\mathbf v|^2/c_j^2)/(1-\mathbf v\cdot d_j/c_j)$.
+For arbitrary unequal $c_A,c_B$ a positive common $h$ can make
+$k_A k_B=1$ at every drift. This nonzero rank-one phase coefficient is
+realizable by two directional derivatives in the bounded local
+instrument described in the supplement. The test then passes at all
+drifts despite the split speeds.
+
+\section{What can be tested with finitely many directions}
+For a second feasible input model, an independently measured nonzero homogeneous soft coefficient $p^\rho q^\kappa(A+B\,n\cdot m)$, $\rho,\kappa>0$, can be tested with one drift and 36 noncollinear direction pairs. The supplement \emph{Finite Angles} uses the nine axis/bisector-type directions below against four directions with heights $0,0,\pm1/\sqrt3$, for example $(5,12,0)/13,(-5,12,0)/13,(1,1,1)/\sqrt3,(1,1,-1)/\sqrt3$. Each lifted time row must be affine across its samples. Strict midpoint convexity at the three heights fixes both powers to 1. The cross pairing with metric $\operatorname{diag}(A,B,B,B)$ and nullity at the two opposite nonzero heights then force $B=-A$ and common physical Dopplers. The degenerate constant and pure dot cases fail at nonzero drift. This is a finite angular test of an assumed low-rank frequency coefficient, not 36 individual detection events.
+
+The theorem with an entirely unknown $P$ assumes an orientation continuum. With a separately calibrated angular template one can give an exact finite test. Suppose an injective tag of $pq(1-n\cdot m)^r$ is known over the comparison range, with an unknown exponent $r>0$, and use one nonzero drift along $z$. Use the following nine $A$ directions and four $B$ directions:
+\[
+ \{\pm e_i:1\le i\le3\}\cup\{(3e_i+4e_j)/5:i<j\},\qquad
+ \{(\epsilon_1,\epsilon_2,\epsilon_3)/\sqrt3:\epsilon_i=\pm1,\,
+                            \epsilon_1\epsilon_2\epsilon_3=1\}.
+\]
+All 36 cross-pairs are noncollinear. Equality of their tags forces $r=1$, the two speeds to agree, $h=\gamma$, and the aberration map at the 13 sampled directions up to one orthogonal change of axes. To see this, take the $r$-th root and match the cross-Gram matrices of the initial lifts and the lifts weighted by $D_i^{1/r}$. Since both initial collections span four dimensions, this gives invertible $L,M$ with $L^T\eta M=\eta$. Nullity of the $A$ images makes the quadratic $N(n)^TL^T\eta L N(n)$ vanish at the nine nodes. Opposite axes force its linear part to vanish and its three diagonal values to agree; the other three nodes fix the three mixed coefficients. Thus $L$ is conformally Lorentz and $M$ its reciprocal rescaling. The time row on the two equatorial $x$ nodes has midpoint $h^{1/r}$; on the two $z$ nodes that same midpoint is $h^{1/r}[(1-\alpha v)^{1/r}+(1+\alpha v)^{1/r}]/2$. Strict convexity or concavity gives $r=1$. The two time rows at their spanning sets are now the affine expressions (1), with equal constant terms. This forces unit scale, identical inverse speeds, and the Lorentz time row. No optimality of the 36-pair count is asserted. Generalization from these sampled directions to an arbitrary unknown sky requires additional measurements.
+
+For contrast, suppose the angular response is altogether unknown and finitely many nonparallel pairs are tested. A scattering data model $S=\exp[i\,p^\nu q^\mu J(n\cdot m)]$ with $\nu,\mu>0$ can spoof arbitrary Doppler values on a generic finite configuration. Choose the image directions so that the shifted dot products are distinct and avoid the original ones. Prescribe $J(s'_{ij})=J(s_{ij})D_A(n_i)^{-\nu}D_B(m_j)^{-\mu}$ at those finitely many points and interpolate a positive smooth function, for instance by exponentiating an interpolating real polynomial. Such tagged direction maps can be extended to smooth sphere diffeomorphisms. All frequency rectangles on these pairs pass at this tested velocity, including arbitrarily many frequencies. For $\nu+\mu\le1$ the complex frequency continuation using principal powers is contractive on the product of upper half-planes as well. This is an on-shell counterexample with a single finite comparison and unrestricted angular template, not a local-QFT construction. No finite-sample conclusion transfers to the unrestricted theorem without a quantitative model for unsampled angles.
+
+\section{Scope and related results}
+The standard correspondence between Lorentz transformations and conformal maps of a round sky is reviewed by Oblak [1]. Biswas's geometric mean-value identity describes the factorization of conformally related boundary metrics [2]. Minguzzi obtains a Doppler-dependent conformal sky relation even for Lorentz--Finsler observers [4]. Our logical input is different: the opening-angle and energy dependence of one isotropic, reproducible scalar are unknown. Equations (5)--(7) force the chordal factor and its two energy exponents together. Earlier quantum communication reconstructions use relations between a family of observables on different systems [5]. Our earlier collinear test required a direction-reversing hypothesis to select the ordinary clock in one of its forms. Here noncollinear angular information supplies an independent constraint. In a preliminary sky model the dimension and action of an observer transformation group were assumed. There is no such group premise in Theorem~\ref{t:main}.
+
+If $\partial_x P=\partial_yP=0$, a nonconstant function $P=f(n\cdot m)$ is preserved by two identical stationary sky maps for every clock and arbitrary speeds; angular contrast alone is insufficient. Derivative (5) alone also permits split speeds. For any $\alpha,\beta,\ell>0$, set $P=Q((\ell/\alpha)x+(\ell/\beta)y+\log(1-s))$, $h'(0)=0$, and both sky-field tangents to $-\ell(e-(e\cdot n)n)$. Relation (5) holds identically even if $\alpha\ne\beta$. The finite comparison removes this ambiguity. In fact an $o(v^2)$ matching residual for each setting suffices if the clock and sky are twice differentiable at rest. The first-order comparison still gives the local signed power form. Solving the four-direction equations with residual $o(v^2)$ makes each powered Doppler factor affine on the sky up to $o(v^2)$. Its second derivative contains the angular quadrupole $k_i(k_i-1)\\alpha_i^2(e\\cdot n)^2$ in addition to affine terms. This forces $k_i=1$. The null and cross pairing identities through that order then give $h'(0)=0$, $h''(0)=\\alpha^2$. The second-order test alone leaves higher velocity derivatives free. Quantitative recovery deteriorates with small speed, narrow angular aperture, flat response, or uncontrolled loss of coherence. Untracked changes of output rotation are invisible to an isotropic two-beam scalar.
+
+A fixed-width rectangle cannot certify the full scattering law, even on the tested band. For example an additional phase in $\log S$ proportional to $\sin(2\pi x/\delta)y^2 J(s)$ is invisible to the first leg's width-$\delta$ difference. Independent spatial axes, preparation stability, a common clock, and the stationary round angle convention are inputs. Angular-frequency dispersion of the detector, nonlinear or massive branches, thresholds with no regular interior window and untested matter require separate results. Most importantly, nature's reason for making a reproducible varying collision scalar available is not implied by quantum positivity. The local counterexample isolates this missing premise. The symbolic checks in the supplement verify the algebraic identities and the finite configuration, not active covariance in nature.
+\begin{thebibliography}{9}
+\bibitem{ob} B. Oblak, \emph{From the Lorentz Group to the Celestial Sphere}, \href{https://arxiv.org/abs/1508.00920}{arXiv:1508.00920}.
+\bibitem{bi} K. Biswas, \emph{On Moebius and conformal maps between boundaries of CAT($-1$) spaces}, Lemma 2.4, \href{https://arxiv.org/abs/1203.6212}{arXiv:1203.6212}.
+\bibitem{iv} I. P. Ivanov, \emph{Measuring the phase of the scattering amplitude with vortex beams}, \href{https://doi.org/10.1103/PhysRevD.85.076001}{Phys. Rev. D 85, 076001 (2012)}.
+\bibitem{mi} E. Minguzzi, \emph{The conformal transformation of the night sky}, \href{https://arxiv.org/abs/1606.07665}{arXiv:1606.07665}.
+\bibitem{hm} P. A. H\"ohn and M. P. M\"uller, \emph{An operational approach to spacetime symmetries}, \href{https://arxiv.org/abs/1412.8462}{arXiv:1412.8462}.
+\bibitem{qd} \href{https://hys-ops.github.io/fourier-kd-polytopes/orbit-uncertainty/01-foundations/KD_Orbit_Uncertainty_and_Unimodularity.pdf}{Full Fourier KD positivity, orbit uncertainty and unimodularity}, Sect. 1. Earlier application: \href{https://hys-ops.github.io/fourier-kd-polytopes/orbit-uncertainty/03-collisions/Transferring_Observer_Calibration_Through_a_Quantum_Collision.pdf}{Transferring an observer calibration through a quantum collision}.
+\bibitem{sp} J. M. Radcliffe, \emph{Some properties of coherent spin states}, J. Phys. A 4, 313 (1971), \href{https://phas.ubc.ca/~stamp/TEACHING/PHYS501/NOTES/FILES/Radcliffe_SpinCoh--JPA71.pdf}{author article facsimile}, Eqs. (3.5)--(3.8).
+\end{thebibliography}
+\end{document}

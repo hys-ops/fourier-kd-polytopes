@@ -1,0 +1,130 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.97in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue,pdftitle={When quantum signals acquire a common sky}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Var}{\operatorname{Var}}
+\title{When quantum signals acquire a common sky\\[3pt]\large Two-laboratory orbit rigidity and a local dispersive quantum model}
+\author{hys-ops \\ \small Public research preprint}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We ask when an observer change can transform a signal's direction without its frequency. On a coherent positive gapless scalar band, prepare independent radial packets in two linearly calibrated translation charts. If the angular support--orbit products remain finite after free evolution on the illuminated momentum spheres, and the charts genuinely mix space and time, the marked spectral graph must be a null cone on the tested germ. We also construct a finite-propagation local quantum medium with a preferred frame, a gapless signal and a moving phase clock. Its long-wavelength radar charts have the common Lorentz sky. At finite momentum an exact two-step directional test fails, and the moving-chart orbit product jumps to infinity, although the probability of leaving the angular singlet is only of sixth order in momentum.
+\end{abstract}
+
+\section{A time test in each laboratory}
+Take four jointly calibrated continuous additive translations. Their characters (energy--momentum transfers) transform under two linear translation calibrations by some $A\in GL(4,\mathbb R)$. No metric or boost symmetry is required for this dual-space fact. Transfers use a common zero such as the vacuum. An affine shift in a centrally extended massive sector would require a different analysis.
+
+Each laboratory resolves the same tagged scalar band, of multiplicity one, as a positive graph $E=h_j(p)$, continuous at its gapless origin and $C^1$ off it. The two graph germs are related by $A$ and all directions are covered at sufficiently small radii. A coherent scalar wave is preparable across the directions, and its measure is put into a calibrated angular half-density representation with unit sphere area $\sigma(S^2)=1$. Each lab prepares its own packet with nonzero radial amplitude on a whole tested interval. We do not require one state to be radial in both frames. Rotations used to test angular Fourier content need not be symmetries of time evolution. The spheres have \emph{fixed spatial momentum magnitude}, determined before knowing the energy.
+
+Put $\mathcal U(f)=\sigma(\{n:f(n)\ne0\})\dim\overline{\mathrm{span}}\{U(R)f:R\in SO(3)\}$. The original ergodic-action QD3 theorem [1] identifies $\mathcal U=1$ for pure states with positivity of all ordered direction--rotation Fourier KD values. The sphere is a transitive probability space and satisfies its assumptions. Fourier projections include those within each angular momentum block. Let $P_0$ project onto angular constants.
+\begin{theorem}
+On an occupied sphere, after a single fixed $t\ne0$ of scalar free evolution from a radial preparation, $\mathcal U$ is finite if and only if $h_j(r,n)$ is constant in $n$. The product is then one; otherwise it is infinite.
+\end{theorem}
+\begin{proof}
+The angular wave is proportional to $e^{-it h_j(r,n)}$. A finite orbit span is equivalent to a finite spherical-harmonic sum, by irreducibility and multiplicity one. Such a sum restricts to a Laurent polynomial on each great circle. A Laurent polynomial of unit modulus there can have only one frequency: otherwise the squared modulus has a nonzero coefficient at the difference of the extreme frequencies. This monomial has zero winding since the circle bounds a hemisphere over which the nonzero phase extends. Every great-circle restriction is therefore constant. Any two points share a great circle. Constancy of the phase implies constancy of $h_j$ by continuity on the connected sphere.
+\end{proof}
+\begin{theorem}
+Suppose both laboratories pass this finite-orbit test a.e. on the tested gapless germ with their respective preparations. Suppose some infinitesimal spatial rotation of the second lab, expressed in first-lab coordinates, has nonzero time--space mixing. Then the respective graphs satisfy $h_j(p)=c_j|p|$, $c_j>0$. After speed-unit calibration the change of transfer coordinates is conformal Lorentz and its directional action is independent of frequency.
+\end{theorem}
+\begin{proof}
+Continuity and Theorem 1 give $E=f(|p|)$ and $E'=g(|p'|)$. Pull back a second-chart rotation generator using $A$ and write its infinitesimal action as $Z(E,p)=(sE+\alpha\cdot p,\ \zeta E+Cp)$. It is tangent to the first graph. Subtract its tangency equation at $-p$ from the one at $p$ to obtain
+\[
+                  \alpha=\frac{f(r)f'(r)}r\,\zeta .
+\]
+The mixing hypothesis forces $\zeta\ne0$. If $\alpha=0$, $f$ is constant, impossible for a positive graph with a gapless origin. Integration gives $f^2=f(0)^2+\kappa r^2$, hence $f=c_1r$. The reversed chart also admits a transported mixing rotation: a conjugate of the standard $1\oplus3$ rotation group has a unique invariant line and three-plane. If all its generators were block diagonal these would be the original time line and spatial plane and $A$ would be block diagonal. Interchanging the charts gives $g=c_2r$.
+
+Writing $J_c=\operatorname{diag}(1,-c^2,-c^2,-c^2)$, the quadratic form $A^TJ_{c_2}A$ vanishes on all $(c_1,n)$ with $|n|=1$. Comparing $n,-n$ eliminates its mixed coefficients. The spatial quadratic form is constant on the unit sphere, so $A^TJ_{c_2}A=\lambda J_{c_1}$ with $\lambda>0$ by inertia. Positive multiples of a null vector give the same transformed direction, and the maps compose by matrix multiplication. On this branch the wave-packet group velocity is parallel to the momentum.
+\end{proof}
+This connects the earlier direction-only hypothesis to tests on scalar dynamics. Neither unitary microscopic evolution nor spatial isotropy of one lab supplies the second test automatically. A threshold with no preparable coherent wave also does not suffice. Exact singlet probability one is an alternative way of detecting constancy of the phase. The stronger QD3 statement rules out every finite nonminimal orbit rank.
+
+A finite-precision test uses $p_0(t)=|\int e^{-it h(n)}d\sigma|^2$. The time-averaged loss equals $\iint[1-\operatorname{sinc}(T(h(n)-h(n')))]\,d\sigma(n)d\sigma(n')$ for delays uniform in $[0,T]$. It is at least one half of the probability that an independent pair of directions satisfies $T|h(n)-h(n')|\ge2$. This controls spectral spread in probability; rare large defects or energy derivatives need independent bounds.
+
+\section{A spatially local preferred-time quantum system}
+Use units in which the low-frequency acoustic speed is one. Let $\phi=(\phi_1,\phi_2)$ be real canonical scalar fields with conjugate $\pi$. Take $M>0$, $a>0$ and $0<d^2<a$ and set
+\[
+ H=\frac12\int_{\mathbb R^3}\!\left[|\pi|^2+
+  \sum_i(\partial_i\phi)^T\begin{pmatrix}1&d\\d&a\end{pmatrix}
+  (\partial_i\phi)+M^2\phi_2^2\right]d^3x .
+\]
+Quantize the positive normal oscillators and subtract the vacuum constant. The equations have exact space translations and rotations and finite propagation, bounded by the square root of the largest eigenvalue of the gradient matrix. Its eigenvalues are distinct for $d\ne0$, ruling out a common microscopic Lorentz boost of the wave equations with the usual linear translations. The shift of $\phi_1$ forbids its restoring term at zero momentum. Positive inertia and ordinary gradient energy give its linear soft dispersion. The independent parameter $a$ allows the internal clock field to have a different gradient coefficient.
+
+For $r=|p|$ the squared normal frequencies and the small-$r$ acoustic expansion are
+\begin{align}
+ E_\pm^2&=\tfrac12\big[(1+a)r^2+M^2
+       \ \pm\sqrt{(M^2+(a-1)r^2)^2+4d^2r^4}\big],\\
+ E_-(r)&=r-\tfrac{\kappa}{2}r^3+O(r^5),\quad
+ w(r)=E_-'(r)=1-\tfrac{3\kappa}{2}r^2+O(r^4),\quad
+ \kappa=d^2/M^2 .
+\end{align}
+Consequently all soft packet speeds in $0<r\le K$ approach one uniformly at order $K^2$. This speed concerns the center of a spectrally selected packet; the front speed differs.
+
+\paragraph{An internal phase clock.}
+The optical branch has $E_+(0)=M$, $\nabla^2 E_+(0)=aI/M$. For sufficiently small constant velocity $v$, the inverse function theorem gives a carrier $k_v$ with $\nabla E_+(k_v)=v$. A narrow coherent excitation has nonzero $\phi_2$ component and its locally smeared field oscillates at the moving envelope center $x=vt$ with frequency $\omega_v=E_+(k_v)-v\cdot k_v>0$. A local field quadrature, or a bounded sine of its smearing read on repeated preparations, measures the phase. The clock rate $\alpha(v)=\omega_v/M$ need not obey a relativistic time-dilation axiom. For a bandwidth $\delta$ the error of the linearized phase is $O(T\delta^2\sup|\nabla^2E_+|)$ up to flight time $T$. For instance $\delta=T^{-2/3}$ makes both this error and the ratio of packet width to flight length vanish. A soft acoustic carrier of radius $\epsilon$ can use bandwidth $\epsilon^2$ and flight time $\epsilon^{-5/2}$; both relative width and spreading phase are then $O(\epsilon^{1/2})$. Time resolution and signal statistics remain apparatus requirements.
+
+\paragraph{Constructing observer coordinates.}
+Use the same low-frequency packets for two-way radar and the moving phase clock for time stamps. Take the parallel axis along $v$, write $\beta=|v|$ and $\gamma=(1-\beta^2)^{-1/2}$. A localized return event $(t,x)$ has limiting send/receive times determined by $|x-vt_\pm|=|t-t_\pm|$. Half the sum and half the difference of the clock readings give time and range. Solving the quadratic gives
+\[
+ t'=\alpha(v)\gamma^2(t-\beta x_\parallel),\qquad
+ |x'|^2=[\alpha(v)\gamma]^2\{\gamma^2(x_\parallel-\beta t)^2+|x_\perp|^2\}.
+\]
+Using an oriented parallel calibration, positions relative to the moving worldline can therefore be assigned the orthogonal coordinates $(\alpha\gamma^2(x_\parallel-\beta t),\alpha\gamma x_\perp)$. The resulting chart is $\alpha(v)\gamma L_v$, where $L_v$ is a conventional unit-speed Lorentz boost. This is derived from the radar protocol. The factor $\alpha(v)\gamma$ cancels in every direction. Ideal event registration and return are prescribed operations; the free field by itself is not an autonomous detector system.
+
+For an acoustic group ray $x=w(r)nt$, the direction in these coordinates is the normalization of $(\gamma(w n_\parallel-\beta), w n_\perp)$. At $w=1$ its norm is bounded below at fixed $\beta<1$. This proves uniform convergence of the directional maps to the Lorentz aberration, with error $O_v(K^2)$ for $r\le K$. Relative maps of the limiting oriented charts thus close on directions. In contrast, for a transverse incident ray the absolute ratio of parallel to transverse components is $\gamma\beta/w(r)$, explicitly chromatic at finite momentum.
+
+\paragraph{A two-step measurement on the same equality preparation.}
+Use a source with arbitrary unknown radial law supported below $K$ and vanishing angular QD3 deficit in the source chart. In an infrared-calibrated chart moving at speed $\beta$ define $A_1=2P_{\rm backward}-1$. Count the sign of asymptotic packet velocity. In the scalar band this event is a momentum multiplier: free evolution of the position generator $i\nabla_p$ adds $t\nabla E_-(p)$. Suppose $w(r)>\beta$ throughout the band and $1-\beta w(r)n_\parallel>0$. Then the event is $w(r)n_\parallel<\beta$. The source directions are uniform conditionally on $r$ by the QD3 equality theorem, and
+\[
+ A_1=\beta h,\qquad h=\mathbb E[1/w(r)]
+      =1+\tfrac{3\kappa}{2}\mathbb E[r^2]+O(K^4).
+\]
+Next calibrate a chart at double the \emph{infrared} rapidity using the soft radar geometry. Its speed relative to the source chart is $\beta_2=2\beta/(1+\beta^2)$. Use copies with the \emph{same} source radial law; impose the same sign and positivity conditions for $\beta_2$ and restrict to its clock domain. Then $A_2=\beta_2 h$. Thus
+\[
+ \beta=\sqrt{2A_1/A_2-1},\qquad h=A_1/\beta,\qquad
+ A_2-\frac{2A_1}{1+A_1^2}
+   =\frac{2\beta^3 h(h^2-1)}{(1+\beta^2)(1+\beta^2h^2)} .
+\]
+For sufficiently soft nonzero packets $w<1$, so this defect is strictly positive for $\beta>0$. Its size can approach zero with the bandwidth. The inversion uses no known radial spectrum; it is poorly conditioned for small contrasts. No assertion of arbitrary precision from finite samples is intended. If the source mean orbit product is $1+\varepsilon<\infty$, all nonconstant spheres together have probability at most $\varepsilon/2$ since their orbit product is at least three. Angular uniformization then changes each contrast by at most $\varepsilon$. The displayed double-step defect changes by at most $3\varepsilon$, since $A\mapsto2A/(1+A^2)$ is $2$-Lipschitz. Finite chart-calibration and sampling errors are additional.
+
+\section{Infinite orbit rank with a sixth-order measurable probability}
+Absorb the common unit scale of the radar chart for this calculation and use $E=\gamma(E'+\beta p'_\parallel)$ for the inverse transform on transfers. The low band is a graph near the primed origin: $p'_\parallel=\gamma(p_\parallel-\beta E_-(p))$ has positive derivative in $p_\parallel$ there. For $r'=|p'|$, $z=p'_\parallel/r'$,
+\begin{equation}\label{expansion}
+ E'(r',z)=r'-\tfrac{\kappa}{2}\gamma^4(1+\beta z)^4 r'^3+O_v(r'^5).
+\end{equation}
+Indeed $E'^2-r'^2=E^2-r^2=-\kappa r^4+O(r^6)$ and $r=\gamma(1+\beta z)r'+O_v(r'^3)$. The remainders are uniform in $z$. Opposite endpoints of the $z$ interval have different energies on all sufficiently small nonzero shells if $\kappa\beta\ne0$.
+
+Prepare a fresh primed-frame angular singlet and evolve it for fixed $t\ne0$. Its exact orbit product is infinite on each such occupied sphere. The probability outside the singlet is nevertheless
+\[
+ 1-p_0(t;r')=\frac{t^2\kappa^2\gamma^8}{4}r'^6
+      \Var_{z\sim{\rm Unif}[-1,1]}[(1+\beta z)^4]+O_{v,t}(r'^8).
+\]
+To prove the formula, average $1-\cos[t(E'(z)-E'(\tilde z))]$ over independent uniform $z,\tilde z$ and use \eqref{expansion}. The coefficient is positive for $\beta\ne0$. This is a probability of leaving the singlet, not the amplitude of an individual KD cell. The rank jump, the second-order direction error, and the sixth-order loss measure different features of the same preferred-frame model.
+
+A single signed KD cell is more sensitive at small $r'$. In the same primed preparation choose $D=\{z>0\}$ and the sole Fourier projection $P_0$. Set $\varphi_t=\int e^{-itE'}d\sigma$. With the order $\mathrm{Tr}(\rho P_0 M_D)$,
+\[
+ K_t(D,P_0)=\overline{\varphi_t}\int_D e^{-itE'}d\sigma,\qquad
+ \left.\frac{d}{dt}\operatorname{Im}K_t(D,P_0)\right|_0
+ =-\operatorname{Cov}(\mathbf1_D,E').
+\]
+Using $\operatorname{Cov}(\mathbf1_D,(1+\beta z)^4)=\beta+\beta^3/2$, we obtain at fixed nonzero delay
+\[
+ \operatorname{Im}K_t(D,P_0)
+   =\frac{\kappa t\gamma^4}{2}(\beta+\beta^3/2)r'^3
+     +O_v(|t|r'^5+|t|^3r'^9).
+\]
+Indeed the imaginary part is an integral over $D\times D^c$ of the sine of an energy difference times $t$; the $D\times D$ contribution cancels and the cubic Taylor error is bounded by $|t|^3\operatorname{osc}(E')^3/24$ for a hemisphere. This shows why the order of the two angular measurements and the orientation of the hemisphere matter. The signed KD statistic is linear in the leading microscopic dispersive coefficient, whereas the singlet loss is quadratic in it.
+
+\section{Scope and precedents}
+The universal microscopic claim fails. A shift-symmetric local model with no ordinary gradient stiffness and $\omega\propto |p|^2$ has no positive common soft speed. Adding a second gapless sector with a different acoustic speed produces inequivalent radar cones. The derivation concerns a calibrated family of observers using a marked signal; arbitrary microscopic instruments need not share its clock calibration. Interacting detectors, spin, unmarked bands and the common cone of all physical sectors remain open.
+
+Sound-clock relativity [2], scaling limits of acoustic lattices [3], and quantum-automaton models of Lorentz covariance [4] are established. Bros and Epstein infer dispersion rigidity from microcausality and positivity in all Lorentz frames [5]. These hypotheses differ from angular orbit finiteness after time evolution in two translation charts. The proposed additions are this dynamical orbit criterion, the two-chart characterization for a coherent scalar band and the operational finite-scale failures in the explicit medium. The conditional two-step inverse and the sixth-order probability illustrate how the original uncertainty product can guide a test whose error must be calibrated by a bounded observable. Exhaustive priority verification is pending.
+\begin{thebibliography}{9}
+\bibitem{qd} \href{https://hys-ops.github.io/fourier-kd-polytopes/orbit-uncertainty/01-foundations/KD_Orbit_Uncertainty_and_Unimodularity.pdf}{Full Fourier KD positivity, orbit uncertainty and unimodularity}, Sect. 1. The action and spectral assumptions used here are stated in the present manuscript.
+\bibitem{sound} S. L. Todd and N. C. Menicucci, \emph{Sound clocks and sonic relativity}. \url{https://arxiv.org/abs/1612.06870}
+\bibitem{lattice} \emph{Energy transport by acoustic modes of harmonic lattices}. \url{https://arxiv.org/abs/math-ph/0611052}
+\bibitem{walk} A. Bisio, G. M. D'Ariano and P. Perinotti, \emph{Special relativity in a discrete quantum universe}. \url{https://doi.org/10.1103/PhysRevA.94.042120}
+\bibitem{bros} J. Bros and H. Epstein, \emph{Microcausality and energy-positivity in all frames imply Lorentz invariance of dispersion laws}. \url{https://arxiv.org/abs/hep-th/0204118}
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,336 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=black,pdftitle={Transferring an observer calibration through a quantum collision}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\U}{\mathcal U}
+\newcommand{\TV}{\operatorname{TV}}
+\title{Transferring an observer calibration through a quantum collision\\[3pt]\large A clock law from a collision phase and exact orbit-uncertainty tests}
+\author{hys-ops \\ \small Public research preprint}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We ask when a calibration obtained with one material transfers to another despite unknown one-particle detectors and unknown collision dynamics. In a one-dimensional laboratory two oppositely moving linear branches start with independent speeds. If one varying coherent four-port collision phase pattern is reproducible under active frequency comparisons using a transported, direction-symmetric clock at small signed velocities, the two speeds agree and the clock rate is the Lorentz factor. Reversing the two materials selects a common directional cone even without clock parity. Equal response weight by material under reversal selects the quadratic clock form. No Lorentz transformation is assumed in these inferences. We exhibit exact alternatives when either the varying pattern or clock symmetry is removed. For a single passive lossless collision channel which responds to the total incident energy, rectangular ratios of ordered detector data identify the entire second material's energy relabelling up to an additive constant. The only exceptional response is a pure delay times a constant phase. A local, reversible two-particle contact model realizes both distinct chiral speeds and a nontrivial response. On finite coherent port registers, the original KD positivity--orbit uncertainty equality tests exactly the collision phases which independent leg calibrations cannot remove. With unknown fluctuating port phases, the minimum number of simultaneous copies is half the length of the shortest nontrivial alternating cycle. Ordinary coordinate/Fourier probabilities and commutators can agree even for inequivalent local collisions. In a different, positive-energy field model, ordinary two-time correlations already reveal unequal cones. The results distinguish identifying an observer transformation from explaining why nature realizes it.
+\end{abstract}
+
+\section{What is calibrated}
+Use two marked distinguishable particles with a coherent elastic collision port. Each input may be prepared over frequency or internal marks. We compare actual preparations and collision records at different carrier settings. A passive renaming of the axes of a single data table provides no test. Units are fixed by one two-way reference signal with speed one. Single-leg detector gains can be unknown functions of their own mark. An arbitrary response depending jointly on both particles can imitate any collision and must be excluded or independently calibrated. The incident state on the ports is known and separable, or its nonzero separable factors are included in the gains. We state separately a baseline protocol which cancels a stable correlated preparation/readout factor.
+
+For the separate inverse problem in Section~\ref{sec:inv}, in a preferred rest frame let the point collision respond to the total temporal frequency of an incoming pair by a scalar transfer function $S$. It is a bounded analytic function with $|S(z)|\le1$ for $\operatorname{Im}z>0$. On the measured open energy band it is continuous and lossless, $|S(E)|=1$. These are physical assumptions on an elastic causal passive port, stronger than positive energy of particles. The Fourier convention gives a causal delay the transfer $e^{i\tau E}$, $\tau\ge0$. The assumed dependence on a sum of energies can be realized by a localized stationary memory. General two-body scattering need not satisfy it.
+
+The reference frequency scan is converted to incident rest energy $p$ using the first material. For the second material the experimental frequency label $q$ has unknown rest energy $g(q)$. Assume $g\in C^1$, $g'\ne0$, on the scanned branch. Reference and matter scans vary independently on an open rectangle. The complex record takes the form
+\[
+ M(p,q)=A(p)B(q)\,S(p+g(q)),\qquad A(p)B(q)\ne0 .             \tag{1}
+\]
+An overall normalization common to the whole scan is harmless. Independent normalization at each individual carrier pair is a different model. Coherent marker bins in a single preparation, or phase-referenced overlapping patches, realize the common normalization in (1). Sharp frequencies are ideal limits of finite pulses.
+
+\section{A detector column and its exact invariants}
+For a pure outgoing state $\psi=\sum_{ab}\psi_{ab}|a,b\rangle$ and an unknown fixed product analyser $d=u\otimes v$ use the ordered KD value belonging to a marked port and one joint postselection,
+\[
+ K_{ab}=\langle\psi|P_d M_{ab}|\psi\rangle
+ =\langle\psi|d\rangle\,\overline{u_av_b}\,\psi_{ab}.
+\]
+Rows and columns are single-particle marks, not an assumption that the joint amplitude is a product. On entries with nonzero support and nonzero postselection amplitude,
+\[
+ C_{aa';bb'}(K)=\frac{K_{ab}K_{a'b'}}{K_{ab'}K_{a'b}}
+  =C_{aa';bb'}(\psi).                                       \tag{2}
+\]
+The two analysers may be independently chosen in two laboratories. A rectangle requires a coherent four-port state or a phase reference connecting measurements, not four independent preparations of a single eigenport with arbitrary global phases. Using an overlapping rectangle within each preparation cancels even the preparation-specific global factor.
+
+All factors in $P_d M_{ab}$ are local to the two outgoing finite-dimensional detector registers. If $P_uM_a=J_a+iL_a$ with $J_a,L_a$ Hermitian, the real part follows by correlating $J_a,J_b$ and $L_a,L_b$, and the imaginary part by the two crossed products. Equivalently a local ancilla controls $I-2M_a$ before the actual postselection, with real/imaginary Ramsey readout, so the analyser vector need not be known. Locality here refers to the separated readouts and the stated on-site collision models. We do not identify rank-one analyser projections with rank-one elements of a continuum local field algebra.
+
+\begin{proposition}\label{p:gauge}
+Two nonzero full rectangular pure port tables fit one another up to independent nonzero complex leg gains exactly when their rectangles (2) all agree. On a support graph with holes the criterion is equality of alternating products about every bipartite cycle. For a record indexed by time in addition, one fixed calibration fitting all times, up to a scalar per time, requires the baseline criterion and constancy in time of every relative ratio $T_x(t)/T_o(t)$, $T_x(t)=\psi_x^{(2)}(t)/\psi_x^{(1)}(t)$, with a nonzero anchor $o$.
+\end{proposition}
+\begin{proof}
+On a full table $T_{ab}T_{00}=T_{a0}T_{0b}$ gives the factors. On a graph assign gains along a spanning forest. Each remaining edge is consistent exactly when the fundamental cycle it closes has unit alternating product. A forest has no phase information of this kind. For temporal data the missing scalar per time disappears upon division by the reference coordinate. Even a fixed unknown joint rank-one analyser per laboratory cancels in $[K_x(t)K_o(t_0)]/[K_o(t)K_x(t_0)]$. Comparing this quantity between laboratories proves the last claim if entries and overlaps stay nonzero. A detector with arbitrary joint time dependence defeats this cancellation.
+\end{proof}
+This use of one postselection is related to direct wavefunction readout [2]. Loop invariants of gains and row/column phases are established in interferometry and complex Hadamard theory [3]. Our issue is whether the invariant data impose a relativistic transfer or identify a second material.
+
+\section{A collision pattern can determine the clock law itself}
+We temporarily drop the choice of a relativistic clock used in the inverse problem below. Fix an inertial laboratory with time and distance standards. In this chart the two marked branches have positive frequencies and signed wave numbers $(p,p)$ and $(q,-q/u)$, with an unknown constant $u>0$. Units set the first speed to one. For a single kind of transported clock on $x=vt$ write $h(v)=dt/d\tau$, with $h(0)=1$. These are rates in one fixed synchronization convention. The tested inputs are a linear dispersion for each branch, constant clock rate in uniform motion, and the phase of a plane wave evaluated on the clock. They give two physically readable frequency ratios,
+\[
+ a(v)=h(v)(1-v),\qquad b(v)=h(v)(1+v/u).
+\]
+No transformation of a spatial coordinate and no clock dilation formula enter this step. Motion reversal symmetry of the clock, when used below, is an independent condition in this chart.
+
+Let $x=\log(p/p_*),y=\log(q/q_*)$ for fixed units $p_*,q_*>0$. Choose fixed log frequency spacings $\delta,\epsilon\ne0$ within a coherent band. For the nonzero elastic amplitude $S$, form the single complex rectangle pattern
+\[
+ R(x,y)=\frac{S(p,q)S(e^\delta p,e^\epsilon q)}
+                   {S(e^\delta p,q)S(p,e^\epsilon q)} .
+\]
+Equation (2) reads it with arbitrary independent gains for the two particles. In a scalar lossless channel $R$ is a phase. Use the moving clock to label the same input waves, then use its reported frequencies to set \emph{fresh} inputs in the same preparation and collision protocol. A reproducible pattern means that a scan over one common open band gives
+\[
+ R(z+t(v))=R(z),\qquad z=(x,y),\qquad
+ t(v)=(\log a(v),\log b(v)).                                    \tag{A}
+\]
+If both incoming Doppler ratios are independently recorded in absolute units, they already give $h=a/(1-v)$ and $u=v/(b/h-1)$ for $v\ne0$ where the denominator is nonzero. The extra inference of the collision test is the functional restriction on which clock laws and cones can preserve that pattern. There is no need to know $u$ or $h$ to select these new inputs if their frequencies are read on the physical clock. This is an active comparison with a stable response template. Simply expressing an old event in a new chart does not imply (A). Allowing a separate arbitrary two-particle transfer function at every velocity makes (A) uninformative. Nonseparable preparation phases must also be independently calibrated or removed.
+
+\begin{theorem}[Clock and speed from a varying rectangle]\label{t:clock}
+Suppose $h>0$ is $C^1$ near zero, $h(v)=h(-v)$, and (A) holds for all sufficiently small signed $v$ and every centre in an open neighborhood. Suppose $R$ is $C^1$ and at an interior centre $z_*$ one real component of $R$ has nonzero gradient. Then throughout a possibly smaller velocity interval
+\[
+ \boxed{\displaystyle u=1,\qquad h(v)=\frac{1}{\sqrt{1-v^2}}.}       \tag{B}
+\]
+In fact a stationary rate at zero and equality of the two rates at a single nonzero speed in the resulting comparison interval suffice.
+\end{theorem}
+\begin{proof}
+Choose a real component $F$ with $\nabla F(z_*)\ne0$. Differentiate (A) in $v$ at a \emph{fixed} centre $z$, and then substitute $z=z_*-t(v)$, inside the common band for $v$ small. Thus $\nabla F(z_*)\cdot t'(v)=0$ for each $v$. The curve $t$ lies on the same straight line through zero. Under $h'(0)=0$ its tangent at zero is $(-1,1/u)$, so $\log a+u\log b=0$. In particular the trace determines even the unknown speed through the rest scan, $u=F_y(z_*)/F_x(z_*)$; both components are nonzero under these hypotheses. Substitution gives the full candidate family
+\[
+ h_u(v)=\big[(1-v)(1+v/u)^u\big]^{-1/(1+u)}.                     \tag{C}
+\]
+It follows exactly that
+\[
+ \log\frac{h_u(v)}{h_u(-v)}
+ =\frac{2}{1+u}\{\operatorname{atanh}v-u\operatorname{atanh}(v/u)\}.
+\]
+For $0<v<\min(1,u)$, $s\mapsto s\operatorname{atanh}(v/s)$ is strictly decreasing on $s>v$: at $w=v/s$ its derivative is $\operatorname{atanh}w-w/(1-w^2)<0$, by integrating $(1-t^2)^{-1}$ from $0$ to $w$. Equality at $s=1$ and $s=u$ forces $u=1$, giving (B). This proof requires neither threshold data nor derivatives of order greater than one of the observations.
+\end{proof}
+If the motion interval is larger, (B) extends to every velocity reached by the same fixed-gradient argument within the measured band. For a dimensionful reference speed $c$, $v$ here is the signed laboratory velocity divided by $c$, and the second speed is $cu$. With independently known clock rate the tangent test also gives a direct cross-check. Detecting a violation of evenness for $u$ close to 1 at low speeds is difficult: the odd part of $\log h_u$ starts with $(u-1)v^3/(3u^2)$. A vanishingly small pattern contrast or an arbitrarily narrow velocity interval offers no uniform finite-noise certificate.
+
+\paragraph{Sharp failures and a physical example.}
+For any $u>0$ choose (C) and $S(p,q)=\exp(i\ell p q^u)$ in fixed dimensionless units with $\ell\ne0$. Since $ab^u=1$, (A) holds for a varying rectangle on every sufficiently small velocity interval. This exhibits the role of direction symmetry. With $u=2$ even the amplitude is real-analytic at threshold. Conversely $S=\exp(i\kappa\log(p/p_*)\log(q/q_*))$ can have a nonunit rectangle: for fixed log widths its value is the constant $\exp(i\kappa\delta\epsilon)$. It passes the test for every $u$ and every admissible $h$, including Galilean absolute time $h=1$. A single nonunit value, or even a constant nonunit pattern, cannot select a clock. For an actual relativistic example the massless tricritical-to-critical Ising flow has the chiral amplitude $S_{\rm RL}=\tanh(\theta/2-i\pi/4)$ up to a constant phase convention [12], with $e^\theta$ proportional to $pq$. Its log phase is not quadratic in $\log(pq)$; for instance the first derivative of its phase with respect to $\theta$ is $\operatorname{sech}\theta$. Hence sufficiently small fixed log rectangles vary on an open band. This example realizes the scalar scattering data in an established theory, with right and left branches of the flow; an implementation of the external coherent preparation and readout is an extra requirement.
+
+\subsection{Reversing the two materials removes the clock-parity assumption}
+\label{sec:reversed-collisions}
+
+In a fixed synchronization chart let $A$ have right speed $1/a$ and left
+speed $1/d$ in magnitude, and let $B$ have right speed $1/c$ and left
+speed $1/b$ in magnitude, with $a,b,c,d>0$. The measured frequencies on
+the clock $x=vt$ are obtained from the phase along its worldline. Write
+$h(v)=dt/d\tau>0$, $h(0)=1$. Use right and left log frequencies, in that
+order, for each collision. The shifts for $A$ right against $B$ left
+and for $B$ right against $A$ left are respectively
+\[
+ t_{ab}(v)=\big(\log[h(v)(1-av)],\log[h(v)(1+bv)]\big),\qquad
+ t_{cd}(v)=\big(\log[h(v)(1-cv)],\log[h(v)(1+dv)]\big).
+\]
+These are two physical configurations. Their elastic amplitudes and their
+fixed-width log-frequency rectangle patterns may differ.
+
+\begin{theorem}[Common directional speeds from reversed collisions]\label{t:reversed}
+Suppose $h$ is $C^1$ near zero. In each configuration let $R_{ij}$ be the
+four-port ratio at a fixed pair of nonzero log-frequency widths, and
+assume its scan is reproducible under active re-preparation, so that
+$R_{ij}(z+t_{ij}(v))=R_{ij}(z)$ for all sufficiently small signed $v$
+and all centres in an open neighborhood. In each scan suppose some
+real component $F_{ij}$ is $C^1$ with a nonzero gradient at an interior
+centre. Suppose the measured right and left shifts have strictly opposed
+slopes at rest in each configuration. Equivalently, with $k=h'(0)$,
+$-b<k<a$ and $-d<k<c$. Then $a=c$ and $b=d$. For a weight $0<w<1$
+measured by either scan in the right-left ordering, one has locally
+\[
+ h(v)^{-1}=(1-av)^w(1+bv)^{1-w},\qquad w=\frac{k+b}{a+b}.
+\]
+If the normalized response weight attached to material $A$ is the same
+when it moves right as when it moves left, then $w=1/2$. In that case
+the measured clock satisfies
+\[
+ d\tau^2=(dt-a\,dx)(dt+b\,dx)
+ =dt'^2-\left(\frac{a+b}{2}\right)^2dx^2,\qquad
+ t'=t+\frac{b-a}{2}x .
+\]
+The last statement concerns inertial clock slopes in the tested interval.
+\end{theorem}
+
+\begin{proof}
+For the forward scan choose a witness centre $z_*$ and
+$g=\nabla F_{ab}(z_*)\ne0$. Differentiate the invariance identity in
+$v$ at a fixed $z$, then put $z=z_*-t_{ab}(v)$. This yields
+$g\cdot t'_{ab}(v)=0$ on a smaller interval, hence $g\cdot t_{ab}(v)=0$.
+At zero the tangent is $(k-a,k+b)$ and has strictly opposite signs.
+Thus $g_x,g_y$ have the same sign and the measurable normalized right
+weight is $w_{ab}=g_x/(g_x+g_y)=(k+b)/(a+b)$. The line equation gives
+$\log h=-w_{ab}\log(1-av)-(1-w_{ab})\log(1+bv)$. Differentiation gives
+\[
+ (\log h)'(v)=\frac{k+abv}{(1-av)(1+bv)}
+ =\frac{k+cdv}{(1-cv)(1+dv)},
+\]
+where the second expression follows from the reverse scan. Equality on an
+open interval makes the two rational functions identical. At $1/a$ and
+$-1/b$ the forward numerator takes values $k+b$ and $k-a$; neither
+vanishes. The reverse poles are also genuine. Equality of the positive
+and negative poles separately gives $a=c$ and $b=d$. The reverse right
+weight $w_{cd}=(k+d)/(c+d)$ therefore equals $w_{ab}=w$. Material $A$
+has weight $w$ in the forward scan and weight $1-w$ in the reverse
+scan, so equality by material label forces $w=1/2$. Squaring the rate
+law and completing the square gives the stated clock form.
+\end{proof}
+
+In particular the common speed for a given direction is independent of
+the choice of linear synchronization $t\mapsto t+\sigma x$ whenever the
+chart still assigns positive travel times. Such a change adds $\sigma$
+to both right inverse speeds and subtracts it from both left inverse
+speeds. The numerical equality $a=b$ in the starting chart needs a
+separate synchronization or symmetry condition. For each scan the reported
+weight is the indicated ratio of measured derivatives in log coordinates.
+The material-label comparison is an additional test on these data.
+
+For sharpness take any $0<w<1$ and common directional inverse speeds
+$a,b$. With $p,q$ the respective right and left frequencies in fixed
+units, choose the two amplitudes $S_{AB}(p,q)=\exp(i L_1p^wq^{1-w})$
+and $S_{BA}(p,q)=\exp(i L_2p^wq^{1-w})$, with real $L_1,L_2\ne0$.
+For nonzero log widths $\delta,\epsilon$ each rectangle has phase
+$L_j(e^{w\delta}-1)(e^{(1-w)\epsilon}-1)p^w q^{1-w}$ and varies on
+every open band. Both records pass the two active tests with the displayed
+weighted clock, while their material-$A$ weights differ whenever
+$w\ne1/2$. This is an elastic frequency-phase counterexample in the
+stated data model. Local causal realizability of every such phase is an
+additional condition. After the synchronization change, the corresponding
+line element $d\tau=(dt-a\,dx)^w(dt+b\,dx)^{1-w}$ is the longitudinal
+Bogoslovsky family with anisotropy parameter $2w-1$, up to the orientation
+of the preferred null covector. Anisotropic relativistic mechanics and
+the distinction between synchronization and intrinsic anisotropy are
+treated by \href{https://arxiv.org/abs/0812.1294}{Sonego and Pin}; the
+Finsler line element is given by
+\href{https://doi.org/10.1103/PhysRevD.76.081701}{Gibbons, Gomis and Pope}.
+The balanced Doppler product used to test time dilation is already central
+to Ives--Stilwell spectroscopy, for example Eq.~(2) of
+\href{https://arxiv.org/abs/1409.7951}{Botermann et al.} The inverse
+inference here uses two potentially different collision patterns and four
+initially independent branch speeds. The common clock, plane-wave phases,
+and active repeatability of each collision pattern are physical premises.
+
+\paragraph{A two-motion version with a previously calibrated reference clock.}
+Take $h=\gamma$ and only $v=\pm\beta$, $0<\beta<\min(1,u)$. Suppose all rectangles transfer and the connected phase $C(p,q)=S(p,q)S(0,0)/[S(p,0)S(0,q)]$ has continuous nonzero axis normalization and is nontrivial in every neighborhood of threshold. Normalize (A) for these two tests on the axes, and compose the two functional identities on fresh preparations. Reference dilations cancel, while the second energy is multiplied by
+\[
+ d=b(+\beta)b(-\beta)=\frac{1-\beta^2/u^2}{1-\beta^2}.
+\]
+Thus $C(p,dq)=C(p,q)$. For $d\ne1$ iterate $d$ or $1/d$ toward zero. Continuity forces $C=1$ on a smaller neighborhood, a contradiction. Thus $u=1$. Exact zero-energy states need not be prepared; the assumption concerns the limiting phase. A single sign allows $S=\exp(ip^2q)$ with $a(+)^2b(+)=1$ at some $u\ne1$. With absolute time instead, composing the two matches contracts both frequencies by $1-\beta^2$ and $1-\beta^2/u^2$; every continuous normalized connected phase must be trivial. This comparison uses the same two linear wave branches in a fixed laboratory, not a theorem about all massive Galilei representations. Once one speed and the reference clock are calibrated, the two-motion test can propagate the speed along a connected graph of such opposite-branch collisions, provided each tested edge satisfies its hypotheses. A disconnected sector is unconstrained.
+
+For an error bound suppose $|C(p,q)-1|\le Lq^\alpha$ on a fixed row toward threshold, and $|C(p,Q)-1|\ge D>0$. Let each matching residual be bounded by $\epsilon_\pm$ at all required intermediate settings, $\rho=\min(d,d^{-1})$. Iterating the approximate identities gives $D\le n(\epsilon_++\epsilon_-)+LQ^\alpha\rho^{n\alpha}$. If $n=\lfloor D/[2(\epsilon_++\epsilon_-)]\rfloor\ge1$ with positive total error, then $|\log d|\le\log(2LQ^\alpha/D)/(n\alpha)$ and $|u^{-2}-1|\le(1-\beta^2)(e^{|\log d|}-1)/\beta^2$. The supplemental note gives a version with only projective regularity at threshold. Two signed comparisons here are tested functional equalities, not physical boost transformations composed on an unknown dispersion.
+
+\paragraph{How the hypothesis differs from earlier reconstructions.}
+Kinematic reconstructions such as L\'evy-Leblond's assume spacetime symmetries and the group structure of inertial transformations [10]. Operational reconstructions by H\"ohn and M\"uller assume a sufficiently rich family of observables measurable across systems [11]. Here (A) is a relativity requirement on one nonconstant, gain-independent part of a specified collision response in $1+1$ dimensions. No group closure of boosts on all matter is used. Conclusions are correspondingly narrower: a rest-laboratory branch speed and a transported-clock law on the tested velocities. A spacetime transformation for every event, isotropy in three dimensions, covariance of every collision, and a dynamical reason for nature to satisfy (A) are open. The argument about a translation symmetry of a measured scalar works equally well if a classical coherent-wave interferometer returns the same pattern. The specifically quantum result is its exact realization as the QD3 equality and the copy bound below, not uniqueness of quantum mechanics as a theory producing (B).
+
+\paragraph{Registration with a separately measured reference collision.}
+One may avoid the single-total-energy assumption of the following section if a common rest collision template is already measured. Choose an independently matched frequency anchor $s_0=g(q_0)$, a reference row $p_0$ and other scanned rows $p_j$. For each record $M_i$ write $V_i(w)$ for the vector of rectangles at rows $(p_j,p_0)$ and columns $(w,w_{0i})$, with $w_{00}=s_0,w_{01}=q_0$. An admissible remap fits the tested tables modulo independent gains precisely when $V_1(q)=V_0(g(q))$ for all $q$ (Proposition~\ref{p:gauge}, restricted to those rows). An injective reference curve gives $g=V_0^{-1}V_1$, and extra rows or distinct collisions furnish direct checks with the same $g$. A lower separation bound $\|V_0(s)-V_0(s')\|\ge m|s-s'|$, $m>0$, makes this inverse stable: if each observed vector is within $\epsilon$ of its true value and the fitted residual is $r$, the fitted energy error is at most $(r+2\epsilon)/m$. If neither a reference template nor a functional restriction is supplied, any invertible relabelling $g\mapsto j\circ g$ can be absorbed into $S(p,s)\mapsto S(p,j^{-1}(s))$. That ambiguity survives perfect data.
+
+\section{Recovering the second material's energy without knowing the clock inside the collision}\label{sec:inv}
+\begin{theorem}\label{t:inverse}
+Under (1) the entire family of rectangle data on an open patch determines $g'$ on its $q$ interval, provided the passive lossless port is not a constant phase times a pure delay. The only unavoidable additive freedom in $g$ on that interval is its energy zero. If $S$ is a pure delay, every rectangle is one for every $g$ and arbitrary $g$ is unidentifiable from these data.
+\end{theorem}
+\begin{proof}
+Divide $M(p,q)M(p_0,q_0)$ by $M(p,q_0)M(p_0,q)$ before differentiating. This removes arbitrary nonzero leg gains without requiring their smoothness. A continuous phase lift of the result exists locally, and its mixed derivative $K$ is independent of the choice of lift. Write $S=e^{if}$ on the real band, with $f$ real. Losslessness, continuity and Schwarz reflection give a holomorphic nonzero continuation through each smaller arc and thus a real-analytic $f$. Set $s=p+g(q)$. Then
+\[
+ K=g'(q)f''(s),\qquad J=\frac{\partial_p K}{K}=\frac{f'''(s)}{f''(s)},
+ \qquad
+ \boxed{\,g'(q)=\frac{\partial_q J}{\partial_p J}\,}.          \tag{3}
+\]
+Where used, $K$ and $\partial_pJ$ are nonzero. Although (3) contains several derivatives in $p$, it requires only one derivative of $g$; the $g'$ factor cancels in $J$. For affine $g(q)=\kappa q+b$ the lower-order formula $\kappa=(\partial_q K)/(\partial_p K)$ suffices wherever $f'''\ne0$.
+
+It remains essential to prove that the informative points exist. If $f''$ vanishes on an interval, there $S(x)=e^{i(Bx+C)}$. Reflection/analytic uniqueness makes this an identity throughout the upper half-plane, and contractivity forces $B\ge0$. If $f''\ne0$ and $(f'''/f'')'=0$ on an interval, $f''=c e^{ax}$ there for real $a$ and nonzero real $c$. For $a=0$ the phase is a genuine quadratic. A nonconstant quadratic coefficient gives $|e^{if(x+iy)}|=\exp[-(2Ax+B)y]$, unbounded on a horizontal line. For $a\ne0$ the phase is $A e^{ax}+Bx+C$ with $A\ne0$; choose $y>0$ such that $A\sin(ay)<0$ and let $ax\to+\infty$. Again the modulus is unbounded. In both cases uniqueness would impose the displayed entire response on the upper half-plane, contradicting passivity. For a non-delay, real analyticity therefore supplies an informative $p$ in every open reference band for each $q$. Integration yields $g$ up to a constant. Translating the argument of the unknown $S$ by the opposite constant preserves the assumptions and exhibits the ambiguity. Finally a pure delay separates as $e^{i\tau p}e^{i\tau g(q)}e^{iC}$.
+\end{proof}
+\paragraph{A test of the one-clock assumption itself.}
+On a smooth informative patch of normalized records write $K$ for the mixed log-phase derivative before imposing (1). Compute $J=K_p/K$ and $v=J_q/J_p$. The following is a local necessary and sufficient condition for a real phase of the form $a(p)+b(q)+f(p+g(q))$ when $KJ_p\ne0$ and $g'\ne0$. The value $v$ must be a real nonzero function of $q$ alone, and
+\[
+ (\partial_q-v\partial_p)(K/v)=0 .
+\]
+Indeed, integrate $g'=v$. The transport equation makes $K/v=h(p+g(q))$; choose $f''=h$. The remaining phase has mixed derivative zero and separates. For a lossless port the mixed log-modulus derivative must also vanish. These are consistency conditions on the observed band. They do not independently establish a causal passive continuation or the microscopic identity of the apparatus. Frequency-dependent material response unconstrained in both incident energies can counterfeit any relabelling. Unknown-link additive models have also been studied in other inverse problems [9].
+\paragraph{Second material's speed and dispersion.}
+Let the reference radar chart move at known $0<\beta<1$ relative to the memory, $\gamma=(1-\beta^2)^{-1/2}$. The frequency $q$ of a wave with rest energy $E$ and signed momentum $k$, read on that clock, is $q=\gamma(E-\beta k)$ by phase evaluation on its worldline. This uses a clock made of the reference material; no boost covariance of the tested dispersion is assumed. Setting $E=g(q)$ gives
+\[
+ k=(g(q)-q/\gamma)/\beta,\qquad
+ \frac{dE}{dk}=\frac{\beta g'(q)}{g'(q)-1/\gamma}             \tag{4}
+\]
+where the branch is a graph and the denominator does not vanish. One known anchor fixes absolute energy and momentum. For a left-moving linear branch $k=-E/u$,
+\[
+ g'(q)=[\gamma(1+\beta/u)]^{-1},\qquad
+ u=\frac{\beta\gamma g'}{1-\gamma g'} .
+\]
+An independently variable frequency scale for each material or an arbitrary pair-dependent detector response is excluded. A direct time-of-flight apparatus could measure $u$ as well. Formula (4) uses a blind collision and insensitive leg gains. Finite differences amplify noise, especially near a pure delay or a small denominator. No uniform precision is asserted.
+
+\paragraph{Local reversible realization.}
+A right-moving particle of speed one and a left-moving particle of speed $u>0$ occupy the one-of-each elastic sector. In $X=(u x_A+x_B)/(1+u)$, $r=(x_A-x_B)/(1+u)$ they obey $(\partial_t+\partial_r)\psi=0$ away from coincidence. A complex memory $\eta(t,X)$ lives at each possible coincident pair position. In normalized flux units let $a=\psi(0^-)$, $b=\psi(0^+)$ there and impose
+\[
+ \dot\eta=-(\Gamma+i\omega_0)\eta+\sqrt{2\Gamma}\,a,\qquad
+ b=a-\sqrt{2\Gamma}\eta,\qquad \Gamma>0 .
+\]
+Then $\partial_t|\eta|^2=|a|^2-|b|^2$, cancelling the pair-channel flux at that point. The output plus memory determines the input and past memory by the equations backwards on a finite time interval. This is a local lossless evolution of the combined propagation and storage channels. For a temporal carrier $e^{-iEt}$, its transfer is
+\[
+ S(E)=\frac{E-\omega_0-i\Gamma}{E-\omega_0+i\Gamma}.
+\]
+Time and $X$ translation keep total energy and spatial momentum; together they fix the two outgoing momenta at the two given chiral speeds. Thus all single-channel carrier transition probabilities equal one. A common-clock and a split-clock example arise in this very same collision model by taking $u=1$ or $u\ne1$. The chiral envelope generator on the full line is unbounded below. The scattering example is a unitary local signal model on positive input bands and does not construct a positive-energy interacting relativistic vacuum QFT. The arbitrary nonlinear dispersion inverse assumes the response law (1); the explicit local construction realizes the linear branches.
+
+\section{One reference boost constrains a preferred-time interaction}
+Suppose the two free chiral signals have passed the calibration and, in reference units, have positive energies $p,q$ and opposite momenta. The actively matched settings for Doppler factor $\lambda>0$ are $(\lambda p,q/\lambda)$. Their product is invariant. For a general $C^2$ nonzero scalar elastic amplitude on the full positive quadrant, compare its rectangles before and after this change. If they agree for every boost, or globally for two boosts with incommensurate logarithms, then
+\[
+ S(p,q)=A(p)B(q)G(pq).                                       \tag{5}
+\]
+Indeed the globally lifted complex log has mixed derivative $D(p,q)$; equality of rectangle data gives $D(\lambda p,q/\lambda)=D(p,q)$. The determinant of this rescaling is one. By density and continuity $D=d(pq)$. Choose $F$ solving $(sF')'=d(s)$ on $s>0$. Then the mixed derivative of $\log S-F(pq)$ vanishes, giving (5) and a single set of leg factors valid for all boosts. Conversely (5) passes. This is covariance of the elastic amplitude modulo unspecified leg conventions. An independently phase-calibrated clock might also measure those factors. A single discrete boost is generally weaker; smooth functions periodic in the log-rapidity direction exhibit this difference.
+
+\begin{theorem}\label{t:passive}
+Let the actual and the comparison cells have possibly different, nonzero bounded analytic passive responses $S_0(E),S_1(E)$, continuous on their scanned real arcs with nonzero, twice differentiable boundary values. Suppose that for one $\lambda\ne1$ the complex rectangles of $S_0(p+q)$ and $S_1(\lambda p+q/\lambda)$ agree on an open product patch. Both responses are pure causal delays times constants. For lossless cells it suffices to compare phases.
+\end{theorem}
+\begin{proof}
+Writing local complex logarithms $f_0,f_1$, the mixed derivatives give $f_0''(p+q)=f_1''(\lambda p+q/\lambda)$. The two arguments are independent linear coordinates on the patch. Thus each second derivative is constant on a subinterval. There the transfer equals $\exp(Az^2+Bz+C)$. The difference from this expression has continuous zero boundary values on an interval, so locally extends by reflection and vanishes identically. Analytic uniqueness gives the same expression throughout the upper half-plane. Boundedness there excludes any nonzero complex $A$ by growth on a ray. For $A=0$ it forces $B=i\tau$, $\tau\ge0$. Constants have modulus at most one. Such transfers always separate into leg factors. In particular no passive one-clock resonance with frequency-dependent delay survives this boost test, even if both the detector gains and the competing passive clock are unknown.
+\end{proof}
+This does not exclude a genuinely boost-invariant interaction $G(pq)$. Such amplitudes occur in $1+1$ dimensions [6]; they lie outside the total-energy-only clock model. Without passivity an energy-only phase $e^{ia(p+q)^2}$ is equivalent to the invariant $e^{2iapq}$ after leg phases; the physical extra input is necessary. Close equality in a finite band has no unrestricted uniform converse. The supplement gives explicit passive resonators whose mismatch tends to zero there while their single-laboratory connected phase remains of order one.
+
+\section{A finite experimental criterion and its limit}
+Take a time-step $T>0$, $\lambda=m/n\ne1$ a positive reduced rational, and a finite lossless memory with scalar response $S(E)=R(e^{iTE})$, $R=P/Q$ rational inner of degree at most $d$. Assume a reduced representation without uncancelled boundary poles on the circle. Finite unitary one-port realizations of rational inner functions are classical [4]. The lattice supplement realizes a pair collision at a site rather than presuming this network fact makes any field theory local.
+\begin{theorem}
+On any open positive carrier windows, use at most $2d(m+n)+1$ distinct nodes per leg with distinct $z=e^{iTp/n}$ and $w=e^{iTq/m}$. Equality of all boost-versus-rest rectangles anchored at one chosen row and column forces $R(z)=e^{i\delta}z^k$, $0\le k\le d$. Conversely every such response passes. Without a degree bound, every finite collection of exact carrier samples admits a non-delay, finite lossless memory identical to a constant at all those samples.
+\end{theorem}
+\begin{proof}
+The boost/rest ratio is $N/D=R(z^m w^n)/R(z^n w^m)$, with $N=P(z^m w^n)Q(z^n w^m)$, $D=Q(z^m w^n)P(z^n w^m)$. Each has degree $\le d(m+n)$ in each variable. In the equation $T(z,w)T(z_0,w_0)=T(z,w_0)T(z_0,w)$ for $T=N/D$ (here $T(z,w)$ is a ratio, distinct from the time-step), clearing denominators gives bidegree at most $2d(m+n)$. Interpolation first in $z$ and then $w$ makes this a polynomial identity. Theorem~\ref{t:passive} now applies, with the energy variable in the upper half-plane mapped into the disk. Periodicity forces the delay to be $kT$ for nonnegative integer $k$, and rational degree bounds $k$.
+\par For the converse limitation let $\zeta_j$ be the distinct sampled points of the unit circle, including all boosted samples. Set $H(z)=\sum_j w_j(\zeta_j+z)/(\zeta_j-z)$ with $w_j>0$. Its real part is positive in the disk and its generic boundary values are purely imaginary. $R=(H-1)/(H+1)$ is rational inner and tends to $1$ at all $\zeta_j$. Choose $\sum_j w_j\ne1$, so $R(0)\ne0$. It is nonconstant because $H$ has uncancelled poles at the given points. Hence it is no monomial, although it passes the finite experiment. This is exact non-identifiability even with zero statistical noise. For a fixed degree, poles approaching the circle preclude a uniform tolerance without conditioning. The supplement gives a finite-grid interpolation bound under a pole margin. Ideal carrier settings require narrow-band extrapolation or control of finite-window effects.
+\end{proof}
+
+\paragraph{Fewer settings with compact pulses.}
+For $\lambda=2$ the local-circuit supplement gives a stronger result for the specified FIFO geometry. Matched flat finite pulses make the measured response the polynomial $F(z)=\sum_{j=0}^{K}h_j w_j z^j$ of impulse coefficients with known $w_j>0$ through $K=2d$. A rational degree-$d$ response has its first nonzero coefficient by lag $d$ and, unless it is a monomial, its second by lag $2d$ (subtract the first monomial after clearing the denominator). Two suitable fixed second-leg frequencies suffice. With $z$ a rephased first-leg carrier, equality of their anchored boost tests implies $F(k a z^2)F(z)=c_0 F(a z^2)F(k^2z)$, for known unit phases $k,a$ and a nonzero constant $c_0$. Interpolation uses $3K+1$ nonzero first-leg carriers. After removing the leading monomial and dividing by the constant term, the next nonzero Taylor coefficient at order $j$ would require $k^{2j}=1$; choose $k^2$ outside these roots for $j\le K$. The resulting finite experiment certifies pure delay for this model class. The protocol permits up to $18d+1$ trial first-leg frequencies to avoid exact dark ports. It is an upper bound on resources, without an optimality claim.
+\section{Where the original KD equality gives a resource theorem}
+On a full finite product register of two finite abelian groups, the original support--orbit uncertainty $\U$ is the support fraction times the dimension of the span of translations. Its value one is equivalent to positivity for all position--Fourier KD cells [1]. For full-support states this means a character times a constant, since the orbit then has dimension one. Characters on a product separate across the two legs. Consequently a unit-modulus relative collision table can attain $\U=1$ by independent leg phase adjustments precisely when every rectangle is one. It is the regular action of programmed port shifts, not the spacetime group's regular representation.
+
+For an individual cycle take the two amplitudes $X,Y$ of its alternating assignments, including reference measurements if needed. A calibrated local isometry with heralding can turn the order-register qubit $(X,Y)$ into a vector proportional to $(X,X,X,Y)$ on $(\mathbb Z_2)^2$: first split the first arm equally three ways and attenuate the second by the same amplitude $1/\sqrt3$. A positive reference ratio from a separate measurement is not required; a complex balancing factor can be calibrated on a baseline. At nonzero $X,Y$ the product equals one iff $X=Y$, since a character constant on the first three vertices is trivial. The result avoids the opposite-sign character ambiguity on a single two-port register. The nonsinglet probability is $3|X-Y|^2/[4(3|X|^2+|Y|^2)]$. Thus ordinary interference on this prepared comparison register can substitute for a complete KD scan.
+
+\begin{theorem}\label{t:copies}
+Compare two pure port tables on a common finite bipartite support graph, with the same known coordinate moduli and relative phase $r_e$ on each edge. Suppose independent per-port phases are untracked from block to block and common to the $k$ copies within each block. Use invariant measurements, equivalently average over the full row/column phase torus. The minimum $k$ for which the two averaged states are distinguishable equals half the length of the shortest simple cycle with nonunit alternating product of $r$. If no such cycle exists, all copy numbers give identical data. On full rectangular support any inequivalence is visible at two copies and cannot be visible at one. Distinguishability means different outcome distributions, not error-free identification in one trial.
+\end{theorem}
+\begin{proof}
+A matrix element of the $k$-copy averaged density operator survives precisely if the two words of $k$ edges have identical multiplicities at every row and column. Cancel equal edges. Orient the edges of one word row-to-column and those of the other column-to-row. Each vertex is balanced, so the resulting directed multigraph splits into alternating simple cycles of length $\le 2k$. If their relative phase products are all one, the surviving matrix elements coincide, including magnitudes. Conversely, the two alternating matchings of a nontrivial cycle of length $2k$ give such a matrix element with different phase. Order copies along that cycle. The left detector selects the ordered tuple of rows, and the right detector filters the two corresponding permutations of columns. These two possibilities carry identical local phase charges, so interference on this order qubit is invariant. The left herald can be communicated classically. The right register can read the complex ratio or apply the previous QD3 test after comparing to its baseline. On full support all invariants are generated by four-cycles. If nuisance phases fluctuate independently even within a block the resource disappears. Signatures of unequal coordinate moduli have a different one-copy test.
+\end{proof}
+The invariance argument uses standard reference-frame twirling [7] and the cycle structure of bipartite graphs. The copy count is a restriction on the specified information and phase reference, not an advantage over every Born measurement. Coherent multi-copy measurements are themselves Born measurements.
+
+\paragraph{A collision missed by ordinary fixed-basis records.}
+Let each particle carry two internal bits $a,b\in\mathbb F_2^2$. Prepare a uniform pure incident wave. Two elastic local collision rules give output amplitudes $f/4$ and $g/4$, where
+\[
+ f=(-1)^{a_1a_2+b_1b_2},\qquad g=f(-1)^{a_1b_1}.
+\]
+In any product measurement where each particle independently chooses its whole coordinate or Walsh basis, all 16 joint probabilities are $1/16$ for either rule. For a one-leg transform the local two-bit chirp is bent, even after adding a linear phase from the other leg. For the full transform the alternating polar matrix of the exponent for $g$ has trivial kernel: pairing successively against the $a_2,b_2,a_1,b_1$ directions forces all four components of a radical vector to vanish. Squaring the Walsh transform and using character orthogonality then gives uniform magnitude; the same holds for $f$. All ordered coordinate/Walsh imaginary KD values vanish since the states and projectors are real. Yet with constant-Walsh postselection the real KD cell at $a=b=(1,0)$ is $+1/64$ for $f$ and $-1/64$ for $g$, since each singlet overlap is $1/4$. Their fixed-basis uncertainty products both equal 16. The minimized products after independent local port phases are one and two: strip $f$, use $i^{a_1+b_1}$ to reduce the remaining controlled sign to two Walsh terms; its Schmidt rank two excludes one. Mark labels and stable basis conventions matter.
+\par The supplementary on-site unitary FIFO construction realizes these two records in a single apparatus at actively Doppler-related energies. A pair receives the phase $f$ and is delayed only when $a_1b_1=1$; calibrated at one total energy the conditional delay adds a sign at the second. The one-body speeds agree exactly. Pure finite wavepacket postselection yields identical stated marginals and vanishing imaginary KD at both settings while the phase rectangle flips. General time-resolved Born or complementary coherent settings can distinguish the example. The complete KD table is not necessary; the key gain is access to a phase invariant missed by the specified controls.
+
+\section{A local field check on the distinct-speed question}
+There is an independent regime where a claim of extra information in KD would be false. In the preferred-time canonical Fock model in $3+1$ dimensions let
+\[
+ [\partial_t^2-D\Delta+M]\Phi=0,\quad D=\operatorname{diag}(c^2,u^2),\quad
+ M=\begin{pmatrix}a&h\\h&b\end{pmatrix}>0,\quad h\ne0,\quad c\ne u .
+\]
+For any compact-local bounded Hermitian detector with nonzero vacuum-to-one-particle component, the singular nonvacuum part of its vacuum translation spectrum sees every open portion of \emph{both} dispersion branches. Thus redesigning the detector cannot give exact covariance of the two-point response under a nontrivial reference-$c$ boost. This is positive-energy quadratic field theory with local species conversion; its intrinsic scattering is free. It complements the nonlinear contact example.
+\par Here is the proof structure. The vacuum--field commutator with the detector solves the coupled wave equation. Its Cauchy data are compactly supported distributions by finite propagation at $\max(c,u)$; their Fourier transforms are entire. The one-particle density on each positive sheet comes from the projection of these data weighted by $\omega$ as in the companion proof. On any spatial line the dispersion polynomial is
+\[
+ P(\omega,k)=(\omega^2-c^2k^2-a)(\omega^2-u^2k^2-b)-h^2 .
+\]
+Over $\mathbb C(k)$ the discriminant in $\omega^2$ has simple roots and is not a square. The norm of either root is $(c^2 k^2+a)(u^2 k^2+b)-h^2$, also with simple roots and hence nonsquare. Thus $P$ is irreducible. If the one-particle component vanishes on an open patch, analytic continuation first along the real sheet and then along the irreducible complex curve forces it to vanish on both sheets. Multiparticle spectral measures are absolutely continuous with respect to spacetime Lebesgue measure since the energy--total-momentum map is a submersion except on the null set of coincident group velocities. Positive singular data cannot be cancelled by this multiparticle part. The projective asymptotic axial slopes are $\pm c,\pm u$; no nonzero reference boost preserves this finite doubled set, as its only periodic projective directions on that plane are the two reference null slopes. The real and imaginary two-event correlations each have the same doubled singular support away from the vacuum. Complete ideal ordinary symmetrized data or commutator data suffice in this model. A detector dark to the one-particle sector, decoupled fields, missing spatial sampling, or finite signal-to-noise without a sensitivity bound invalidate the inference.
+\par See the companion proof for distributional domains, local probe realizations and the two-momentum branch-sum formula. Fewster--Verch [8] supplies important prior work on local dynamical measurement on a given causal background. Our local tests do not derive that background or the applicability of a joint Lorentz metric to all matter. The positive result concerns transferring or falsifying a calibration under specified collision and detector hypotheses. Neither independent leg gains nor a local point-memory form exhaust all possible physical apparatuses.
+\paragraph{A concrete obstruction to a direct three-dimensional extension.}
+Two initially head-on massless beams with energies $p,q$ undergo a reference boost perpendicular to both. Even in Minkowski spacetime their clock frequencies both scale by $\gamma$. Re-preparing them head-on at these frequencies changes their energy product. The actual transformed directions instead have $1-\cos\theta'=2/\gamma^2$, keeping $pq(1-\cos\theta)$ invariant. Extending the rigidity method requires joint control of directions and frequencies or another independently calibrated angular observable. More one-dimensional frequency scans do not resolve this issue.
+\begin{thebibliography}{12}
+\bibitem{qd} \href{https://hys-ops.github.io/fourier-kd-polytopes/orbit-uncertainty/01-foundations/KD_Orbit_Uncertainty_and_Unimodularity.pdf}{Full Fourier KD positivity, orbit uncertainty and unimodularity}, Sect. 1.
+\bibitem{dir} J. Lundeen et al., \emph{Direct measurement of the quantum wavefunction}, \href{https://arxiv.org/abs/1112.3575}{arXiv:1112.3575}.
+\bibitem{gain} N. Thyagarajan, R. Nityananda and J. Samuel, \emph{Invariants in co-polar interferometry}, \href{https://arxiv.org/abs/2108.11399}{arXiv:2108.11399}. W. Tadej and K. Zyczkowski, \emph{A concise guide to complex Hadamard matrices}, \href{https://arxiv.org/abs/quant-ph/0512154}{quant-ph/0512154}.
+\bibitem{col} B. Fritzsche, V. Katsnelson and B. Kirstein, \emph{The Schur algorithm in terms of system realizations}, esp. Thm 3.10, \href{https://arxiv.org/abs/0805.4732}{arXiv:0805.4732}.
+\bibitem{caus} G. Weiss, \emph{Representation of shift-invariant operators on $L^2$ by $H^\infty$ transfer functions}, \href{https://doi.org/10.1007/BF02551266}{1991}.
+\bibitem{phase} S. Dubovsky, R. Flauger and V. Gorbenko, \emph{Solving the simplest theory of quantum gravity}, \href{https://arxiv.org/abs/1205.6805}{arXiv:1205.6805}.
+\bibitem{ssr} S. Bartlett, T. Rudolph and R. Spekkens, \emph{Reference frames, superselection rules, and quantum information}, \href{https://arxiv.org/abs/quant-ph/0610030}{quant-ph/0610030}.
+\bibitem{local} C. Fewster and R. Verch, \emph{Quantum fields and local measurements}, \href{https://arxiv.org/abs/1810.06512}{arXiv:1810.06512}.
+\bibitem{index} \emph{Identification and nonparametric estimation of a transformed additively separable model}, J. Econometrics 156 (2010), 392--407, \href{https://www.sciencedirect.com/science/article/pii/S0304407609002978}{article}.
+\bibitem{levy} J.-M. L\'evy-Leblond, \emph{One more derivation of the Lorentz transformation}, Am. J. Phys. 44, 271 (1976), \href{https://doi.org/10.1119/1.10490}{doi:10.1119/1.10490}.
+\bibitem{hohn} P. H\"ohn and M. M\"uller, \emph{An operational approach to spacetime symmetries: Lorentz transformations from quantum communication}, \href{https://arxiv.org/abs/1412.8462}{arXiv:1412.8462}.
+\bibitem{ising} G. Delfino, G. Mussardo and P. Simonetti, \emph{Correlation functions along a massless flow}, \href{https://doi.org/10.1103/PhysRevD.51.R6620}{Phys. Rev. D 51, R6620 (1995)}. For the explicit chiral amplitude and dispersion, see \href{https://arxiv.org/abs/hep-th/0411193}{hep-th/0411193}, Sec. 1.
+\end{thebibliography}
+\end{document}

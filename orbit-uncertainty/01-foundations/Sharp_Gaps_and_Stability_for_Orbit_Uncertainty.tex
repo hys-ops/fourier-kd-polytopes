@@ -1,0 +1,344 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage[top=22mm,bottom=22mm,left=25mm,right=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor}
+\setmainfont{Latin Modern Roman}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Sharp gaps and stability for orbit uncertainty},pdfauthor={}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Sharp gaps and stability for orbit uncertainty\par}
+\end{center}
+\smallskip
+\noindent
+For the left regular representation, the support of a vector and the local dimension of its translation span define an uncertainty product. On unimodular groups the only possible values below $3/2$ are $1$ and $4/3$. The endpoint $4/3$ occurs precisely when a compact open subgroup contains an open subgroup of index three. In a nonunimodular group with a compact open subgroup, every value above one occurs arbitrarily close to each minimizer. In both settings we obtain stability in trace distance, with optimal leading constant $1/2$.
+
+\section*{1. The product and two elementary estimates}
+Let $G$ be a second-countable locally compact Hausdorff group with left Haar measure $m$ and left regular representation $\lambda$. For a unit vector $f\in L^2(G)$, set $S=\{f\ne0\}$ modulo null sets. Let $P$ project onto $V=\overline{\operatorname{span}}\,\lambda(G)f$. Define
+\[
+  d(V)=\frac{\operatorname{Tr}(M_E P M_E)}{m(E)},\qquad
+  u(f)=m(S)d(V),\qquad 0<m(E)<\infty ,
+\]
+where $M_E$ multiplies by $1_E$. For an orthonormal basis $(v_i)$ of $V$, the numerator is $\int_E\sum_i|v_i|^2\,dm$. The measure is left invariant since $P$ commutes with $\lambda$; its measurable density is almost everywhere constant by translation invariance and Fubini. We allow $+\infty$. Since $M_SPM_S$ fixes $f$, we have $u(f)\ge1$. In a finite group $u(f)=|S|\dim V/|G|$.
+
+Call a normalized character of a compact open subgroup, transported to a coset and extended by zero, a \emph{coset character}. Its translates, indexed by their distinct supports, form an orthonormal basis of its orbit span up to phases; it has $u=1$. The earlier equality theorem \cite{previous} identifies $u=1$ exactly with full Kirkwood--Dirac positivity of the pure state: $\langle f,QM_E f\rangle\ge0$ is real for every measurable $E$ and every projection $Q$ of $\lambda(G)''$ individually. Below we also recover the coset description of the minimizers directly. We use inner products linear in the second argument.
+
+\paragraph{Translate overlap.}
+Write $p_f=|f\rangle\langle f|$ and $\delta=u(f)-1<1/2$. Then
+$\|(M_S-p_f)(P-p_f)\|_{\mathrm{HS}}^2=\delta$.
+For $s=|\langle f,\lambda(g)f\rangle|$, resolving $\lambda(g)f$ along the line of $f$ and its orthogonal complement gives
+\[
+ \|M_S\lambda(g)f\|^2\le s^2+\delta(1-s^2).
+\]
+The same estimate at $g^{-1}$ bounds $\|M_{gS}f\|^2$. Cauchy--Schwarz on $S\cap gS$ now yields $s\le s^2+\delta(1-s^2)$. In particular
+\[
+ s=1\quad\text{or}\quad s\le b:=\frac{\delta}{1-\delta}.
+ \tag{1}
+\]
+The subgroup $H=\{g:s=1\}$ stabilizes the line of $f$. It is open by (1) and compact since regular coefficients vanish at infinity. The action of $H$ on the line is a continuous character.
+
+\paragraph{Point evaluations.}
+The basis formula gives $\|v\|_\infty\le\sqrt d\,\|v\|_2$ for $v\in V$, where $d=d(V)$. Convolution on the left by a compactly supported continuous approximate identity gives continuous vectors in $V$ converging in $L^2$, hence uniformly in their continuous representatives. Every $v$ therefore has a unique continuous representative. By covariance all evaluations have the same norm; by the basis formula its square is $d$. Write $v(x)=\sqrt d\,\langle e_x,v\rangle$ with $\|e_x\|=1$ and $e_{gx}=\lambda(g)e_x$. This also realizes each $v$ as a regular coefficient up to scale, so $v\in C_0(G)$. The eigenvector relation for $H$ holds pointwise; on every occupied right coset $Hx$, $|f|$ is constant and $f(hx)$ is a scalar times a character of $h$.
+
+\paragraph{A short proof of the first gap.}
+Suppose $G$ is unimodular and $\delta<1/3$. All occupied right $H$-cosets have equal measure. If their number is at least two, choose any distinct representatives $x_i,x_j$. The rays of $f$ and $\lambda(x_i x_j^{-1})f$ have overlap at most $b$. The sum of the two line projections has operator norm at most $1+b$. Testing it on $e_{x_i}$ gives $(|f(x_i)|^2+|f(x_j)|^2)/d\le1+b$. Averaging over the pairs gives $2/(1+\delta)\le1+b=1/(1-\delta)$, which requires $\delta\ge1/3$. Thus $f$ occupies one coset and has $u=1$. The next section determines every possible value below $3/2$.
+
+\newpage
+\section*{2. The first two gaps in unimodular groups}
+\begin{theorem}
+For every second-countable unimodular locally compact group and every unit
+vector in its left regular representation,
+\[
+ u(f)\in\{1,4/3\}\ \cup\ [3/2,\infty].
+\]
+The value $3/2$ occurs on $C_4$. More generally, whenever $u(f)<2$,
+the right ray stabilizer $K$ is compact open. The number $k$ of its
+left cosets in the support satisfies $u(f)\ge 2k/(k+1)$, and for $k=2$
+there is an integer $N\ge2$ with $u(f)=2-2/N$.
+\end{theorem}
+\begin{proof}
+Assume $u(f)=td<2$, where $t=m(S)$ and $d=d(V)$. For $g$ sufficiently
+close to the identity, $m(S\cup gS)d<2$ by translation continuity in
+$L^1$. The span of $f,\lambda(g)f$ is supported there and lies in $V$,
+so its dimension is at most this localized trace. Thus $g$ stabilizes
+the line of $f$. The full left ray stabilizer $H$ is open, and compact
+because its normalized regular coefficient has modulus one on $H$
+and vanishes at infinity. Write $h=m(H)$. The relation $\lambda(a)f=\chi(a)f$ for $a\in H$
+gives a continuous representative on each right coset $Hx$: average
+against the continuous character $\chi$ on $H$. The nonzero set is a union
+of $n=t/h$ such cosets, hence is compact and open.
+
+Put $Y=G/H$, choose representatives $g_y$ with $g_H=1$, and set
+$f_y=\lambda(g_y)f$. Each point is in exactly $n$ of their supports.
+Indeed, writing $S=\bigcup_i Hx_i$, the active indices at $x$ are
+$x x_i^{-1}H$. The supports form a locally finite family: those meeting a
+compact $E$ have indices in the image of the compact set $ES^{-1}$.
+The synthesis map $T:\ell^2(Y)\to L^2(G)$, $Te_y=f_y$, is bounded by
+$\sqrt n$ by pointwise Cauchy--Schwarz and integration. Every $Ta$ has
+the continuous representative $\sum_y a_y f_y$, locally a finite sum.
+The action of $g\in G$ sends $f_y$ to $c(g,y)f_{gy}$, $|c(g,y)|=1$;
+using the same scalars to act on $e_y$ makes $T$ equivariant.
+Changing representatives only rephases the coordinates.
+
+Let $q$ project onto $(\ker T)^\perp$, and let $U$ be the partial
+isometry in the polar decomposition of $T$. Its final projection is
+$P$, and $U$ intertwines the two actions. In particular
+$q_{yy}=p=\|Ue_H\|^2$ is constant. Put $v=Ue_H$. Then $|v|$ is
+left $H$-invariant and $|Ue_y|=|\lambda(g_y)v|$. Since
+$\sum_y|Ue_y\rangle\langle Ue_y|=P$, localization to any finite-measure
+set and Tonelli give the following identity almost everywhere:
+\[
+ d=\sum_y |v(g_y^{-1}x)|^2
+   =h^{-1}\int_G |v(g^{-1}x)|^2\,dm(g)=p/h .
+\]
+The last equality uses unimodularity.
+
+Take the discrete determinantal random subset $B\subset Y$ associated
+to $q$. We use only its elementary marginal and finite avoidance
+identities,
+\[
+ \Pr(y\in B)=q_{yy},\qquad
+ \Pr(B\cap J=\varnothing)=\det(I-q_J)\quad(J\subset Y\text{ finite}),
+\]
+where $q_J$ is the compression to $\ell^2(J)$. For existence and the avoidance formula see Lyons~\cite{Lyons}. 
+The law is $G$-invariant since monomial changes of basis preserve
+principal minors up to relabeling. Almost surely every finitely supported
+$w\in\operatorname{ran}q$ is determined by its restriction to $B$.
+Indeed, if $0\ne w$ vanishes on $B$ and has support $J$, then $q_J$ has
+eigenvalue one and $B$ missed $J$, an event of probability zero.
+There are only countably many finite $J$.
+
+For every $x$, the functional $a\mapsto (Ta)(x)$ is represented by a
+finitely supported nonzero vector $w_x$ in $\operatorname{ran}q$:
+its coordinates are the conjugates of the $f_y(x)$ in the usual
+coordinate pairing, and it kills $\ker T$ by continuity of $Ta$.
+Hence the selected columns cover every $x$. Call a point private if
+exactly one selected column is nonzero there. If $x,x'$ are private
+to the same column, $w_x$ and $w_{x'}$ are proportional on $B$, hence
+proportional everywhere. Since all left translates of $f$ occur up
+to phase among the columns, this implies that $x^{-1}x'$ belongs to
+\[
+ K=\{k\in G:f(\,\cdot\, k)\in\mathbb C f\}.
+\]
+Right translations are unitary here. Their regular matrix coefficients
+are in $C_0(G)$, so this ray stabilizer is compact. Thus each selected
+column's private set lies in one left $K$-coset, even before we know
+whether $m(K)>0$.
+
+For clarity, let $a(x)$ be the probability that $x$ is private to the
+base column $H$. It is left $H$-invariant. By equivariance, the
+probability of privacy to $y$ is $a(g_y^{-1}x)$. Integrating the private
+set bound for the base column gives $\int a\,dm\le p\,m(K)$, since only a
+selected column can have a private point. Consequently
+\[
+ \Pr(x\text{ private})=\sum_y a(g_y^{-1}x)
+ =h^{-1}\int_G a(g^{-1}x)\,dm(g)\le m(K)d .
+\]
+On the other hand, the expected number of selected columns active at $x$
+is $np=td=u(f)$. Every nonprivate point is covered at least twice, so
+\[
+ u(f)\ge 2-m(K)d .
+\]
+In particular $m(K)>0$; the compact subgroup $K$ is therefore open.
+Right covariance of $f$ makes $S$ a union of $k=t/m(K)$ left $K$-cosets.
+The preceding inequality becomes $u(f)\ge2k/(k+1)$. For $u(f)<3/2$ this forces $k\le2$. For $k=1$ the translates are disjoint or proportional and $u=1$.
+Indeed, a single coset carrying a right $K$-character is a translate of
+a subgroup character.
+
+Suppose $k=2$. The vectors with the same right $K$-character as $f$
+form an orthogonal sum of one line per left $K$-coset, identified after
+choosing phases with $\ell^2(G/K)$. Every $f_y$ has two nonzero entries.
+Join their two vertices for each $y$; repeated edges are allowed. On
+each connected component $C$, the annihilator of all its edge vectors
+inside $\ell^2(C)$ has dimension at most one: orthogonality on an edge
+determines the value at either endpoint from the other. All components
+are translates, and the setwise stabilizer of each is transitive on
+its vertices. Thus a nonzero vector in this annihilator has constant
+positive modulus there, since its line is invariant under that
+stabilizer's unitary monomial action. The annihilator vanishes on an
+infinite component. On a finite component of size $N$, the local span
+has rank $N$ or $N-1$. The global span is the orthogonal sum of these
+local spans. Its projection has constant diagonal $1$, or $1-1/N$ in
+the codimension-one case, on the normalized coset lines. Localizing to
+one coset gives $m(K)d$ equal to that diagonal. As $t=2m(K)$, the
+possibilities are $u=2$ or $u=2-2/N$, with $N\ge2$. The values below
+$3/2$ are $1$ and $4/3$. Finally, $\delta_0-\delta_1$ on $C_4$ has
+two support points and spans the three-dimensional zero-sum subspace
+under translations, giving $u=3/2$ after normalization.
+\end{proof}
+
+\paragraph{Which groups attain the first endpoint?}
+For a unimodular group, $4/3$ occurs if and only if a compact open subgroup $L$ contains an open subgroup of index three. Indeed, the component above for $u=4/3$ has three vertices. Its stabilizer $L$ acts transitively on them since $G$ is transitive on the full vertex set and permutes components. For the component containing $K$, the stabilizer of its base vertex is $K$, so $[L:K]=3$ and $L$ is compact open. Conversely, given $K\le L$ of index three, take a normalized difference of two coset indicators on $L/K$ and extend by zero outside $L$. Its translates in the three-point permutation representation span the zero-sum plane: the orbit of the supporting edge forms a connected graph on three vertices. Different left $L$-cosets contribute orthogonal planes. The support has measure $2m(L)/3$ and the orbit density is $2/m(L)$.
+For instance, on $\mathbb Z_3$ the quotient $\mathbb Z_3/3\mathbb Z_3$ realizes $4/3$. On $\mathbb Z_2$ all open subgroup indices within compact open subgroups are powers of two, and the difference of two adjacent indicators modulo $4\mathbb Z_2$ realizes $3/2$. The first value above one is thus $4/3$ and $3/2$, respectively.
+
+\section*{3. Distance to a pure KD-positive state}
+Let $\mathcal E_G$ denote the set of coset characters. For a unit vector $h$ use $p_h=|h\rangle\langle h|$.
+\begin{theorem}
+For $0\le\delta\le 1/16$ there is $h_0\in\mathcal E_G$ such that
+\[
+    D(f,h_0):=\tfrac12\|p_f-p_{h_0}\|_1
+       =\sqrt{1-|\langle f,h_0\rangle|^2}\le\sqrt{2}\,\delta .
+\]
+Uniformly in $G$ and $f$, one can choose $h_0$ with
+\[
+    D(f,h_0)\le \bigl(\tfrac12+O(\sqrt\delta)\bigr)\delta
+    \qquad (\delta\downarrow0).
+\]
+For each nonunimodular group admitting a compact open subgroup, the coefficient $1/2$ is optimal.\end{theorem}
+\begin{proof}
+Set $q(x)=|f(x)|^2/d$ and choose $x_0$ where $q$ is maximal. Write
+$q(x_0)=1-\beta$. Since $0\le q\le1$ and $d\int_S q\,dm=1$,
+we have $0\le\beta\le\delta/(1+\delta)$. On $C=Hx_0$ the value
+of $q$ is $1-\beta$. The normalized truncation
+$h_0=1_Cf/\|1_Cf\|_2$ is a coset character by the eigenvector
+relation for $H$. If $x=gx_0\notin C$, decompose $e_{x_0}$ along $f$
+and its orthogonal complement. Their norms are $\sqrt{1-\beta}$
+and $\sqrt\beta$, respectively. The overlap gap gives
+\[
+  \sqrt{q(x)}=|\langle f,\lambda(g)e_{x_0}\rangle|
+       \le b\sqrt{1-\beta}+\sqrt\beta,
+   \qquad q(x)\le t:=(b+\sqrt\beta)^2 .
+\]
+Write $\epsilon=\|1_{S\setminus C}f\|_2^2$ and $T=d\,m(C)$.
+Then $T=(1-\epsilon)/(1-\beta)$. The identity
+$\delta=d\int_S(1-q)\,dm$, split over $C$ and its complement, yields
+\[
+    \epsilon\le\frac{t}{1-t}(\delta-T\beta).
+\]
+Indeed $q\le t(1-q)/(1-t)$ off $C$.
+For $\delta\le1/16$ we have
+$t\le (19/15)^2\delta<1/8$, and the displayed estimate gives
+$\epsilon\le2\delta^2$. Since $D(f,h_0)=\sqrt\epsilon$,
+this proves the first bound, including the equality classification at
+$\delta=0$. For the sharper coefficient, $T=1+O(\delta)$ and
+$t/(1-t)=\beta+O(\delta^{3/2})$ uniformly. It follows that
+\[
+  \epsilon\le\beta(\delta-\beta)+O(\delta^{5/2})
+           \le\delta^2/4+O(\delta^{5/2}).
+\]
+Taking square roots gives the claim.
+\end{proof}
+
+
+For the original ordered tests this gives a uniform linear bound as well. At a coset character the joint value factors into its marginals by disjointness or proportionality of translates and normality on $\lambda(G)''$. Passing from $p_{h_0}$ to $p_f$ changes the expectation of $QM_E$ by at most $2D(f,h_0)$ and that of each projection by at most $D(f,h_0)$. Hence the deviation from the product of the marginals is at most $4D(f,h_0)$ for all $E,Q$.
+\paragraph{Sharpness on each nonunimodular group with a compact open subgroup.}
+Use the noncompact construction of Section~4, with $a=c\downarrow0$ and $f_c=T_ch_0/\|T_ch_0\|$. The squared masses of its successive modular levels are $(1-c^2)c^{2n}$. Every coset character occupies a single level, and $h_0$ attains the maximal squared overlap $1-c^2$. Thus $\inf_{h\in\mathcal E_G}D(f_c,h)=c$.
+
+We compute the defect to first order. On $V_0$ let $J=T_c|_{V_0}$, $B=J^*J$, and $W=P_0(R+R^*)|_{V_0}$. Expanding the resolvent in operator norm gives $B^{-1}=I-cW+O(c^2)$, with uniform constants for small $c$. Write $M_HJ=A+C$ where $A=M_H|_{V_0}$ has rank one, $A v=h_0\langle h_0,v\rangle$. From the disjoint-support basis calculation in Section~4, $A$ and $C$ are orthogonal in Hilbert--Schmidt inner product, $\|A\|_{\rm HS}=1$ and $\|C\|_{\rm HS}^2=c/(1-c)$. Since $Rh_0$ and $R^*h_0$ are supported outside $H$, $A W A^*=0$. In particular $|\operatorname{Tr}((A+C) W(A+C)^*)|=O(\sqrt c)$ by Hilbert--Schmidt Cauchy--Schwarz. The projection formula of Section~4 now gives
+\[
+ m(H)d(V_{f_c})
+ =\operatorname{Tr}((A+C)B^{-1}(A+C)^*)
+ =\frac1{1-c}+O(c^{3/2}).
+\]
+As $m(S)=m(H)/(1-c)$, this yields $\delta(f_c)=2c+O(c^{3/2})$. The ratio of the distance to the defect tends to $1/2$, on the given group and with noncompact support throughout.
+
+\section*{4. The nonunimodular spectrum}
+Write $V_h$ for the closed left orbit span of $h$.
+\begin{theorem}
+Suppose $G$ is nonunimodular and has a compact open subgroup $H$.
+Among unit vectors with noncompact essential support, the exact range of $u$ is $(1,\infty]$.
+Every $L\in(1,\infty)$ is also attained by a nonnegative locally constant unit vector supported on just two right cosets of $H$.
+\end{theorem}
+
+\begin{proof}
+Choose $s\in G$ so that $m(Es)=c\,m(E)$ with $0<c<1$.
+Passing to powers of $s$ makes $c$ arbitrarily small.
+Let $R h(x)=c^{-1/2}h(xs^{-1})$, $h_0=m(H)^{-1/2}1_H$, and $V_0=V_{h_0}$ with projection $P_0$.
+The normalized indicators $h_g$ of left cosets $gH$, one per coset, form an orthonormal basis of $V_0$.
+For fixed $g$, the supports $gHs^n$ are disjoint as $n$ varies, since their modular values differ.
+For fixed $n$ they partition $G$ as $gH$ varies, and each has measure $c^n m(H)$.
+Thus for any norm-convergent series $T=\sum_{n\ge0}b_n R^n$ and every $0<m(E)<\infty$,
+\[
+  \|M_E T P_0\|_{\mathrm{HS}}^2
+   =\sum_{gH}\|M_E T h_g\|_2^2
+   =\frac{m(E)}{m(H)}\sum_{n\ge0}|b_n|^2c^{-n},
+\]
+including an infinite value.
+
+If $T$ is invertible, it commutes with left translations, so $V_{Th_0}=TV_0$.
+Writing $J=T|_{V_0}$ and $B=J^*J$, its orthogonal projection is $J B^{-1}J^*$.
+Consequently $m(E)d(TV_0)=\|M_E J B^{-1/2}\|_{\mathrm{HS}}^2$.
+If $J$ varies continuously in operator norm and $M_E J$ varies continuously in Hilbert--Schmidt norm, this formula gives continuity of $d(TV_0)$ wherever $B$ is invertible.
+
+First take $T_a=(I-aR)^{-1}$, $0<a<1$, and normalize $T_a h_0$ to obtain $f_a$.
+Its support is the same set $S=\bigcup_{n\ge0}Hs^n$ for every $a$, with $m(S)=m(H)/(1-c)$.
+This clopen set is noncompact because its modular values escape compact subsets of $(0,\infty)$.
+The bounds $(1-a)^2 I\le B^{-1}\le(1+a)^2 I$ give, for $0<a<\sqrt{c}$,
+\[
+  \frac{(1-a)^2}{(1-c)(1-a^2/c)}
+  \ \le\ u(f_a)\ \le\
+  \frac{(1+a)^2}{(1-c)(1-a^2/c)}.
+\]
+The Hilbert--Schmidt identity applied to $T_a-T_b$ implies continuity in $a$ on this interval.
+Therefore $u(f_a)$ tends to $1/(1-c)$ as $a\downarrow0$, and tends to infinity as $a\uparrow\sqrt{c}$.
+For $\sqrt{c}\le a<1$ the same identity diverges, while $B^{-1}\ge(1-a)^2I$, so $u(f_a)=\infty$.
+For any prescribed $L>1$, choose $c$ with $1/(1-c)<L$ and apply the intermediate value theorem.
+The equality characterization for $u=1$ forces compact support up to null sets, completing the noncompact range claim.
+
+Finally take $T=I+aR$, $0<a\le1/2$, and normalize $Th_0$ to $k_a$.
+Now $S_{k_a}=H\cup Hs$ has measure $(1+c)m(H)$, and
+$(1+a)^{-2}I\le B^{-1}\le(1-a)^{-2}I$.
+The same identities give continuity for $a>0$ and
+\[
+ \lim_{a\downarrow0} u(k_a)=1+c,\qquad
+ u(k_{1/2})\ge \frac{(1+c)(1+1/(4c))}{(3/2)^2}.
+\]
+Choosing $c$ sufficiently small puts $L$ strictly between these two values.
+Continuity gives the required two-coset vector.
+\end{proof}
+
+\begin{corollary}
+Under the hypotheses of the theorem, for every unit minimizer $h$ of $u$ and every $L\in(1,\infty]$, there are unit vectors $f_j\to h$ in $L^2(G)$ with $u(f_j)=L$ and noncompact essential support. There are also compactly supported unit vectors with the same convergence and the same prescribed value. For finite $L$ the latter need only two cosets.
+\end{corollary}
+
+\begin{proof}
+By the equality characterization and a left translation and constant phase, we may assume $h=m(K)^{-1/2}\chi 1_K$, where $K$ is compact open and $\chi$ is a unitary character of $K$.
+Indeed a right coset $Hx$ is the left coset $x(x^{-1}Hx)$, and conjugation transports its character.
+The left translates of $h$, one per left coset of $K$, form an orthonormal basis of $V_h$ with the same absolute values as the corresponding normalized indicators. Thus the preceding proof applies with $K,h$ in place of $H,h_0$.
+
+Choose powers of $s$ with modular factors $c_j\to0$. In the noncompact construction the parameter realizing finite $L$ satisfies $a_j<\sqrt{c_j}$; take $a_j=\sqrt{c_j}$ for $L=\infty$.
+In the two-coset construction use the upper endpoint $a=c_j^{1/4}$: the bound
+\[
+ u(k_a)\ge (1+c_j)(1+a^2/c_j)/(1+a)^2
+\]
+there tends to infinity, while the limit as $a\downarrow0$ tends to one.
+Thus the parameters realizing any finite $L>1$ also tend to zero.
+In both constructions the operators applied to $h$ converge in norm to the identity, so their normalized outputs converge to $h$.
+
+For compact support and $L=\infty$, $K$ is infinite, since a finite open subgroup would make $G$ discrete. By Peter--Weyl choose a nonzero continuous matrix coefficient $q_j$ of each of infinitely many inequivalent irreducible representations of $K$, distinct from the type of $h$, and scale them so $\|q_j\|_\infty\le 2^{-j}$. Set $q=\sum_jq_j$ on $K$ and zero outside. For sufficiently small $\varepsilon>0$, $h+\varepsilon q$ is nonvanishing on $K$, and its left $K$-translation span is infinite-dimensional: each isotypic projection is a character average of left translations and recovers $\varepsilon q_j\ne0$. The full left $G$-translation span is the orthogonal sum of translates of that $K$-span over $G/K$. Hence its projection localized to $K$ has infinite rank and $d=\infty$. Normalize and let $\varepsilon\downarrow0$.
+\end{proof}
+
+
+
+\section*{5. What the two marginal laws determine}
+
+On a unimodular group the pair of marginal laws determines $u$. Equal Fourier marginals for unit vectors $f,g$ imply equality on $\lambda(G)''$ by spectral approximation, in particular equality of all translation coefficients. The assignment $\lambda(x)f\mapsto\lambda(x)g$ extends by the Gram identities to an intertwining isometry of their orbit spans. Extend it by zero to a partial isometry $W$ commuting with $\lambda$. For every finite positive measure $E$, integrate $\|M_{xE}WM_E\|_{\rm HS}^2$ over $x$. Tonelli gives $m(E)\|WM_E\|_{\rm HS}^2$. Covariance gives the same integral with integrand $\|M_E W M_{x^{-1}E}\|_{\rm HS}^2$, and unimodularity gives $m(E)\|M_E W\|_{\rm HS}^2$. The initial and final projections therefore have the same density, including infinity. Equal position laws also give identical essential supports.
+
+On a single nonunimodular group even the ratio of the two products can be arbitrarily large with both complete marginal laws fixed within each pair. Take $G=(\mathbb Q_2\rtimes 2^{\mathbb Z})\times K$, where $K=\prod_{j\ge0}C_2$ has probability Haar measure. Normalize $H=\mathbb Z_2\times\{1\}$ in the affine factor to measure one. For $k\ge1$, put $N=2^k$, $s=(0,2^{-k})$, $c=1/N$, $e_0=1_H$ and $e_1=R e_0$ with $R$ as in Section~4. These disjoint coset characters have orbit densities $1$ and $1/c$, and equal Fourier laws since $R$ commutes with left translations. For the independent coordinate sign characters $\chi_j$ of $K$, let
+\[
+ A=1,\qquad B=\chi_0\prod_{j=1}^k(1+i\chi_j)/\sqrt{N}.
+\]
+Both functions have constant modulus one; $B$ has $N$ nonzero Fourier coefficients, disjoint from the constant character. The two unit vectors
+\[
+ f=(e_0\otimes A+e_1\otimes B)/\sqrt2,\qquad
+ g=(e_1\otimes A+e_0\otimes B)/\sqrt2
+\]
+have the same position law by disjointness. The Fourier algebra splits over the characters of $K$, and on each sector the two component vectors are the same scalar times $e_0,e_1$ in some order. This proves equality on every Fourier projection. Independent sectors contribute additively to orbit density and both position supports have measure $1+c$. Consequently
+\[
+ \frac{u(f)}{u(g)}=\frac{1+N/c}{N+1/c}=\frac{N^2+1}{2N}.
+\]
+
+\paragraph{Relation to support uncertainty.}
+Goldstein, Guralnick and Isaacs prove the finite transitive support--dimension inequality and a refinement for primitive actions \cite{GGI}. In their primitive case, support size $t$ with $2\le t<n$ and orbit dimension $r$ satisfy $(t+1)r\ge2n$, which already gives $tr/n\ge4/3$. Their private-point argument also gives the finite gap after grouping proportional point evaluations: each class has a common size $a$, each vector support has size $t=ka$, and in a translate basis the points covered by a single basis vector belong to one class per vector. Counting incidences gives $tr\ge 2n-ar$. For $k=1$ the translates span one line per class; for $k\ge2$ this gives $tr/n\ge2k/(k+1)$. Further finite sharpenings appear in \cite{CFL}. For compact groups Alagic and Russell identify the Fourier size with the sum of representation dimensions times Fourier ranks \cite{AR}. The local trace here also treats noncompact groups and distinguishes unimodular from nonunimodular translations. We make no priority claim.
+\begin{thebibliography}{9}\small
+\bibitem{Lyons} R. Lyons, \href{https://arxiv.org/abs/math/0204325}{Determinantal probability measures}, Publ. Math. IHÉS 98 (2003), 167--212.
+\bibitem{GGI} D. Goldstein, R. M. Guralnick and I. M. Isaacs, \href{https://arxiv.org/abs/math/0310169}{Inequalities for finite group permutation modules}, Trans. Amer. Math. Soc. 357 (2005), 4017--4042.
+\bibitem{CFL} B. Chen, Y. Fan and G. Luo, \href{https://arxiv.org/abs/2211.11204}{Sharp uncertainty principle for transitive $G$-sets over arbitrary fields and finite groups}, arXiv:2211.11204v3 (2025).
+\bibitem{AR} G. Alagic and A. Russell, \href{https://arxiv.org/abs/math/0608702}{Uncertainty principles for compact groups}, Illinois J. Math. 52 (2008), 1315--1324.
+\bibitem{previous} \href{https://hys-ops.github.io/fourier-kd-polytopes/orbit-uncertainty/01-foundations/KD_Orbit_Uncertainty_and_Unimodularity.pdf}{Full Fourier KD positivity, orbit uncertainty and unimodularity}, Sections 1--3.
+\end{thebibliography}
+\end{document}

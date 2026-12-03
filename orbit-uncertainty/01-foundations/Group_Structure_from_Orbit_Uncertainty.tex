@@ -1,0 +1,372 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=22mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor}
+\setmainfont{Latin Modern Roman}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Reading group structure from orbit uncertainty},pdfauthor={}}
+\newtheorem{theorem}{Theorem}\newtheorem{corollary}[theorem]{Corollary}
+\raggedbottom\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{center}{\LARGE\bfseries Reading group structure from orbit uncertainty}\end{center}
+\noindent
+The smallest uncertainty above one recovers the prime of every nontrivial pro-$p$ group. It also detects exponent two among pro-$2$ groups. The proofs apply to nonabelian groups and extend to directed unions of compact open pro-$p$ groups. For general unimodular groups we characterize the endpoint $3/2$ by three possible compact open quotients. For abelian groups with a compact open subgroup, the least order at least three of a cyclic quotient of such a subgroup determines the first strict value. For connected compact groups we compute the finite spectrum from irreducible representation dimensions.
+
+\section*{1. The invariant and the first strict value}
+Let $G$ be a second-countable locally compact Hausdorff group with left Haar measure $m$. For a unit vector $f\in L^2(G)$ let $S_f=\{f\ne0\}$ modulo null sets, and let $V_f$ be its closed left-translation span, with projection $P$. The orbit uncertainty is
+\[
+ u_G(f)=m(S_f)d(V_f),\qquad d(V_f)=\operatorname{Tr}(M_EP M_E)/m(E)\quad(0<m(E)<\infty).
+\]
+Here $M_E$ is multiplication by $1_E$ and the density is independent of $E$ by left invariance. Since $M_{S_f}PM_{S_f}$ fixes $f$, $u_G(f)\ge1$. The equality theorem in \cite{eq} identifies $u=1$ with the pure vectors positive in all ordered Kirkwood--Dirac tests $\langle f,QM_Ef\rangle$, for every $E$ and every projection $Q\in\lambda(G)''$. On a compact group with probability Haar measure, $d(V_f)=\dim V_f$. On a finite group $u_G(f)=|S_f|\dim V_f/|G|$.
+
+\begin{theorem}\label{prime}
+Let $G$ be nontrivial and pro-$p$, or a directed union of compact open pro-$p$ subgroups for one prime $p$. Its smallest uncertainty strictly above one is
+\[
+ \gamma(G)=\min_{u_G(f)>1}u_G(f)=
+ \begin{cases}
+ 2-2/p & p\ \text{odd},\\
+ 3/2 & p=2\text{ and }g^2\ne1\text{ for some }g\in G,\\
+ 2 & p=2\text{ and }g^2=1\text{ for every }g\in G .
+ \end{cases}
+\]
+\end{theorem}
+The possible values for different primes are disjoint. For odd $p$ the reconstruction formula is $p=2/(2-\gamma(G))$. For example, $\mathbb Z_5$, $\mathbb Q_5^3$ and the nonabelian group of upper unitriangular $3\times3$ matrices over $\mathbb Q_5$ all have first strict value $8/5$.
+
+\paragraph{Two useful reductions.}
+If $u(f)<2$, the left ray stabilizer $H=\{g:\lambda(g)f\in\mathbb C f\}$ is compact open. Indeed for $g$ near the identity, $m(S_f\cup gS_f)d(V_f)<2$ by translation continuity. The localized trace bounds the dimension of $\operatorname{span}(f,\lambda(g)f)$ by this number. Compactness follows because $|\langle f,\lambda(g)f\rangle|$ vanishes at infinity and is one on $H$. On a compact profinite group, the character of $H$ on the line has open kernel: the circle has a neighborhood of the identity containing no nontrivial subgroup. The normal core of this kernel is open and fixes $f$, so $f$ descends to a finite quotient with the same product.
+
+For a finite group $P$ let $K$ be the right ray stabilizer and $k=|S_f|/|K|$. Then $u(f)\ge2k/(k+1)$. To see this, choose a basis of $V_f$ from translates of $f$. Every point is covered. Points covered by just one common basis vector have proportional evaluations on all of $V_f$. Evaluating on all translates shows that any two such points differ on the right by an element of $K$, so they lie in one left $K$-coset. With $d_0=\dim V_f$ the count of incidences between basis vectors and points gives $|S_f|d_0\ge2|P|-|K|d_0$, as asserted. This is the private-point argument of \cite{GGI} with proportional evaluations grouped together. A single occupied coset of $K$ carries a character up to translation and a scalar, giving $u=1$.
+\section*{2. The odd-prime formula and the finite rank bound}
+Fix any prime $p$. Write $D_p$ for the decreasing piecewise-linear function on $[1,\infty)$ that takes the value $1/p^a$ at $p^a$, $a\ge0$. If a finite $p$-group $P$ acts unitarily and monomially on $n$ coordinate lines, permuting the lines transitively, every nonzero vector $v$ supported on $k$ coordinates satisfies
+\[
+                \dim\operatorname{span}(Pv)/n\ \ge D_p(k).       \tag{*}
+\]
+For $1\le k\le p$ the right side is $1-(k-1)/p$. On successive powers $p^a\le k\le p^{a+1}$ the bound is the straight line between the neighboring support--dimension bounds. For abelian regular actions this is the consecutive-divisor inequality of Meshulam~\cite{Mesh}.
+
+To prove $(*)$, choose a unit vector at one coordinate and its translates as a basis. The monomial multipliers then belong to the image of the base stabilizer's character, so all are $p$-power roots of unity. In the field generated by the entries of $v$ and the multipliers, take a valuation extending the $p$-adic valuation of $\mathbb Q$. To obtain one, embed this finitely generated field in $\overline{\mathbb Q}_p$: send a transcendence basis to algebraically independent elements of $\mathbb Q_p$, then extend the embedding over the finite algebraic extension. Such a finite tuple exists since $\mathbb Q_p$ is uncountable and the algebraic closure of any countable subfield is countable. Divide $v$ by a nonzero entry of least valuation. All entries of its orbit matrix are now integral and the reduction of $v$ is nonzero. In the residue field of characteristic $p$ every $p$-power root of unity reduces to $1$. Thus the reduced orbit matrix is a permutation orbit matrix, its support size can only decrease, and its rank is a lower bound for the complex rank by the minor criterion.
+
+We prove the estimate for permutation orbits over any field $F$ of characteristic $p$, by induction on $n$. The case $n=1$ is immediate. In the faithful permutation image pick a central element $z$ of order $p$. Its $n/p$ cycles all have length $p$: a fixed point would force all points fixed by transitivity. Put $y=z-1$. After choosing one basepoint in each cycle, its coordinate space is identified with $F[y]/(y^p)$, and cyclic translation is multiplication by $1+y$. A nonzero cycle component $\sum_{a\in A} c_a(1+y)^a$, $A\subset\{0,\ldots,p-1\}$, has $y$-adic order at most $|A|-1$. Indeed the matrix $(\binom a j)_{0\le j<|A|,a\in A}$ is invertible: these polynomials have respective degrees $j$ with nonzero leading coefficients, and the residues $a$ are distinct.
+
+Let $e$ be the smallest order among all the nonzero components of $v$ and let $w$ consist of their coefficients of $y^e$, with zero on the remaining cycles. If $w$ has $r$ nonzero entries, then $r\ge1$ and $(e+1)r\le k$: each of those $r$ cycles uses at least $e+1$ coordinates. Every element of $P$ permutes the cycles and commutes with $z$, so it carries each chosen basepoint to a cyclic shift of a basepoint. Multiplication by such a shift preserves the leading coefficient at order $e$. The action on the degree-$e$ coefficients is therefore the permutation action on the cycle set. By induction the orbit of $w$ contains $R$ independent translates with
+\[
+                        R\ge (n/p)D_p(r).
+\]
+Lift them to the corresponding translates $v_1,\ldots,v_R$ of $v$. The $(p-e)R$ vectors $y^j v_i$, $0\le j<p-e$, all belong to its cyclic span. They are independent: in any putative relation take the least $j$ having any nonzero coefficient and read degree $e+j$ on every cycle. The independence of the $R$ leading vectors rules out that relation. Consequently the normalized rank is at least $D_p(e+1)D_p(r)$. For $1\le s\le p$ one has $D_p(s)D_p(r)\ge D_p(sr)$. To check this put $r=p^a x$, $1\le x\le p$. Using $D_p(p^a x)=p^{-a}(p+1-x)/p$, the claimed inequality, after clearing positive denominators, becomes $(p+1)(s-1)(x-1)\ge0$ when $sx\le p$ and $(p+1)(p-s)(p-x)\ge0$ when $sx\ge p$. Since $D_p$ decreases and $(e+1)r\le k$, $(*)$ follows.
+
+\paragraph{The best dimension bound for a support budget.}
+For $n=p^m$ and $1\le k\le n$, define
+\[
+ B_m(k)=\min\left\{\prod_{i=1}^m(p+1-s_i):
+        s_i\in\{1,\ldots,p\},\quad \prod_{i=1}^ms_i\le k\right\},\qquad B_0(1)=1 .
+\]
+In every transitive monomial $p$-group representation of degree $p^m$, a nonzero vector supported on at most $k$ coordinates generates an orbit span of dimension at least $B_m(k)$. Indeed, in the preceding induction $r(e+1)\le k$ and $\dim\operatorname{span}(Pv)\ge (p-e) B_{m-1}(r)$ by induction; appending $s_m=e+1$ to a minimizing $(m-1)$-tuple proves the bound. Reduction of coefficients can only decrease support size. The bound is attained, for every support budget $k$, in the regular representation of $(C_p)^m$. In one factor, choose the coefficients of the polynomial $\prod_{j=1}^{s-1}(X-e^{2\pi i j/p})$ as a vector on $C_p$. It has at most $s$ nonzero entries and its Fourier transform is nonzero at precisely $p+1-s$ characters. A tensor product for a minimizing tuple has support at most $k$ and orbit dimension exactly $B_m(k)$.
+ The product formula of Bonami and Ghobber already gives this support-budget profile in the elementary abelian regular case~\cite[Prop.~11]{BG}. The argument here gives this profile as a lower bound for every transitive monomial action above.
+
+\paragraph{Applying the lemma.}
+Normalize Haar measure on a compact pro-$p$ group $G$ to be one and suppose that $1<u(f)<2-2/p$. By Section~1 we may work in a finite quotient without changing the product. Let $K$ denote the right ray stabilizer there. For the number $k$ of occupied left $K$-cosets, the incidence count gives
+\[
+                            u(f)\ge \frac{2k}{k+1}.
+\]
+One occupied coset gives equality $u=1$, so $2\le k\le p-2$. The functions transforming on the right through the character of $f$ form a monomial space of dimension $n$ equal to the index of $K$ in that finite group, with one coordinate line per coset. The finite quotient acts monomially and transitively on these coordinate lines. For the orbit dimension $R$ in this space one has $u(f)=kR/n$. By $(*)$ this gives
+\[
+          u(f)\ge \frac{k(p+1-k)}p\ge \frac{2(p-1)}p ,
+\]
+because $(k-2)(p-1-k)\ge0$. This is the desired contradiction. Every nontrivial pro-$p$ group has a continuous quotient $C_p$, by taking a nontrivial finite quotient and a maximal subgroup therein. The pullback of the normalized difference of two point masses on $C_p$, renormalized for the chosen Haar measure, has support fraction $2/p$ and orbit dimension $p-1$. This proves attainment. When $p=3$ the interval $2\le k\le p-2$ is already empty.
+
+For the directed-union assertion it suffices to consider $u(f)<2$. By the compact open ray stabilizer lemma and unimodularity, its support is a finite union of compact open cosets, up to null sets. Choose a compact open pro-$p$ subgroup $L$ containing this compact support. The left orbit span splits as orthogonal copies of the $L$-orbit span on the left cosets of $L$; localizing its projection to $L$ gives $u_G(f)=u_L(f)$ with consistent Haar normalization. Conversely any example on $L$ extends by zero with the same product. This transfers first strict values whenever the compact subgroup realizing the upper bound is present. In particular it proves Theorem~\ref{prime} for odd $p$. For the upper unitriangular Heisenberg example the subgroups given by $x,y\in p^{-j}\mathbb Z_p$, $z\in p^{-2j}\mathbb Z_p$ in coordinates $(x,y,z)$ exhaust the group. They are isomorphic by scaling to the group of integral upper unitriangular matrices, which is pro-$p$ by reduction modulo $p^n$. Here $z$ is the upper-right entry.
+\section*{3. The prime two and the Walsh transform}
+\begin{theorem}
+Let $V=\mathbb F_2^n$, $n\ge1$, and let $f:V\to\mathbb C$ be nonzero.
+For its Walsh transform $\widehat f(\xi)=\sum_{x\in V}f(x)(-1)^{\xi(x)}$,
+\[
+ \frac{|\operatorname{supp} f|\,|\operatorname{supp}\widehat f|}{2^n}
+ \quad\text{equals }1\text{ or is at least }2 .
+\]
+Both values are attained.
+\end{theorem}
+\begin{proof}
+For counting measure the displayed ratio equals $u(f)$ since the
+characters with nonzero coefficient span the translation orbit. For
+$n=0$ the only ratio is one. For $n=1$ the Walsh transform sends
+$(a,b)$ to $(a+b,a-b)$, giving ratios one or two.
+
+Proceed by induction, writing $N=2^n$, $S=\operatorname{supp}f$,
+$T=\operatorname{supp}\widehat f$, $s=|S|$ and $t=|T|$.
+If $S$ lies in an affine hyperplane, translate it into the parallel
+linear hyperplane $W$. The transform of $f|_W$ has the same magnitude
+at both extensions of each character of $W$ to $V$. Thus $t$ is twice
+the new spectral support size, and $st/N$ is unchanged in dimension
+$n-1$. If $T$ lies in an affine hyperplane, apply the same reasoning
+to $\widehat f$: the double Walsh transform is $Nf$. Induction proves
+the result in either reduction, including every case where a
+hyperplane slice is empty. We may assume that both $S$ and $T$
+affinely span their entire spaces.
+
+Suppose $st<2N$. For each nonzero $\xi\in V^*$ split $f$ over the two
+cosets of $W=\ker\xi$. Both slices are nonzero. Translate them to $W$,
+and write $A,B$ for their transforms there. The two spectral values
+above any character of $W$ are, after ordering, $A+B,A-B$:
+one may extend that character to take value one at the chosen
+representative of the other coset. In particular $t$ is at least the
+spectral support size of each slice. Let $a$ be the smaller spatial
+slice size, and let $b$ be the spectral support size of that slice.
+Since $s\ge2a$ and $t\ge b$, we have $ab<N$. The induction hypothesis
+on the group of order $N/2$ therefore forces $ab=N/2$. In particular
+$a$ is a power of two. Also $st\ge sN/(2a)$, so
+\[
+                 s/4<a\le s/2 .
+\]
+This interval contains exactly one power of two. Thus every nonzero
+$\xi$ cuts off the same smaller number $a$ of points of $S$, and
+$|\widehat{1_S}(\xi)|=s-2a$ is constant on the nontrivial characters.
+
+For $v\ne0$ let $r(v)=|\{(x,y)\in S^2:x-y=v\}|$. The Walsh transform
+of $r$ is $|\widehat{1_S}|^2$. By inversion and the identity
+$\sum_{\xi\ne0}(-1)^{\xi(v)}=-1$, the value of $r(v)$ is independent
+of $v\ne0$. Summing over $v\ne0$ gives
+$r(v)=s(s-1)/(N-1)$. This common integer is positive because $S$
+spans and has at least two points; it is even because $(x,y)\mapsto(y,x)$
+pairs the representations of each nonzero $v=-v$. It follows that
+$s(s-1)\ge2(N-1)$, hence $s>\sqrt{2N}$ for $N>2$. Apply the same slice
+argument to $\widehat f$ to obtain $t>\sqrt{2N}$. This contradicts
+$st<2N$. Finally, a point mass realizes one, and
+$\delta_0+2\delta_v$, $v\ne0$, has two support points and no zero Walsh
+coefficient, realizing two.
+\end{proof}
+
+\begin{corollary}
+For every nontrivial second-countable locally compact group of exponent
+two, the least value of $u$ strictly above one is two. For every
+nontrivial second-countable pro-$2$ group $P$ the least value above
+one is consequently
+\[
+ \begin{cases}
+ 2,& x^2=e\text{ for every }x\in P,\\
+ 3/2,& x^2\ne e\text{ for some }x\in P.
+ \end{cases}
+\]
+\end{corollary}
+\begin{proof}
+A group of exponent two is abelian. For $u(f)<2$ the compact open
+left ray stabilizer $H$ acts by a character with values in $\{1,-1\}$.
+Its kernel $K$ is compact open, $f$ is constant on $K$-cosets, and
+finite support measure permits only finitely many nonzero cosets.
+Their images span a finite subgroup of $G/K$. Its preimage $L$ is
+compact open, and $f$ on $L$ is lifted from the elementary abelian
+group $L/K$. The orbit spans on the distinct $G/L$ cosets are
+orthogonal copies. If the quotient orbit dimension is $d_0$ and the
+quotient support size is $s_0$, the localized trace on $L$ gives
+$u(f)=s_0d_0/|L/K|$. The theorem therefore gives $u(f)=1$.
+For attainment, a nontrivial locally compact abelian group of exponent
+two has a continuous character nontrivial at some $v$ (characters
+separate points). In fact its identity component is trivial, since
+all characters take values in $\{1,-1\}$. By van Dantzig's theorem
+there is a compact open subgroup $K$ excluding $v$. Now
+$(K+\langle v\rangle)/K\cong C_2$ supplies a two-coset example by
+lifting the preceding finite construction.
+
+Every open subgroup of a pro-$2$ group is pro-$2$, so none has a
+continuous quotient $C_3$ or $A_4$. If $x^2\ne e$, some finite
+$2$-group quotient detects $x^2$; the image of $x$ has order at least
+four and generates a cyclic subgroup containing a copy of $C_4$.
+Its inverse image is compact open and surjects onto $C_4$. The unimodular gap and the index-three criterion in \cite{gaps} exclude $4/3$ and every value strictly between
+$1$ and $3/2$, and realize $3/2$. If every square is trivial, the
+exponent-two case applies. For a directed union, every compact subset lies in one of the compact open pro-$2$ subgroups. If some square is nontrivial, take a subgroup containing that element; the preceding attainment argument applies there. Section~2 gives the lower bound by localization.
+\end{proof}
+\section*{4. An exact quotient test for the endpoint $3/2$}
+Put $V_4=C_2\times C_2$. In the defining irreducible representation of
+the quaternion group $Q_8\subset U(2)$, write $\mathbb T Q_8$ for the
+compact subgroup generated by $Q_8$ and the scalar circle.
+\begin{theorem}
+Let $G$ be a second-countable unimodular locally compact group.
+A unit vector with $u(f)=3/2$ exists if and only if some compact open
+$L\le G$ satisfies one of the following conditions:
+\begin{enumerate}
+\item $L$ admits a continuous quotient $C_4$ or $A_4$.
+\item $L$ admits a continuous two-dimensional unitary representation
+whose projective image is $V_4$.
+\end{enumerate}
+Equivalently, some compact open subgroup has a continuous quotient
+$C_4$, $A_4$, or $\mathbb T Q_8$. When $G$ is totally disconnected,
+$C_4$ and $A_4$ are the complete list of required quotient targets.
+\end{theorem}
+\begin{proof}
+Suppose $u(f)=3/2$. We use the incidence estimates from \cite{gaps}. Both ray stabilizers $H,K$ are compact open. Write $t=m(S_f)$ and $d=d(V_f)$.  Let $Y=G/H$, $X=G/K$, $h=m(H)$, $r=m(K)$,
+$\ell=t/h$, and $k=t/r$. All translates of $f$ transform on the right by its $K$-character. Using normalized $K$-coset lines as coordinates and choosing one representative for each distinct left translate ray,
+the synthesis matrix $T:\ell^2(Y)\to\ell^2(X)$ has $k$ nonzeros per
+column and $\ell$ per row. Different columns represent different rays,
+and so do different rows by maximality of the right stabilizer.
+The polar projections have constant diagonals $hd$ on $Y$ and $rd$
+on $X$. Write $q$ for the projection onto $(\ker T)^\perp$. The determinantal random set with projection kernel $q$ has singleton probabilities $q_{yy}$ and inclusion probabilities given by the corresponding principal minors \cite{Lyons}. Almost surely it detects every nonzero finitely supported vector in $\operatorname{ran}q$: for each of the countably many possible finite supports $J$, the chance of missing $J$ is $\det(I-q_J)=0$ if $q_J$ has eigenvalue one. Hence the selected columns cover every row; columns cannot have two private rows, since their evaluations on all columns would then be proportional. The incidence estimate in \cite{gaps} gives $u\ge2k/(k+1)$ and, interchanging
+rows and columns, $u\ge2\ell/(\ell+1)$. For the latter use a determinantal
+subset of $X$ with kernel the final projection of $T$: each selected row
+can have at most one private column, and invariant pair counting gives
+privacy probability at most $hd$ on $Y$. The expected coverage on $Y$
+is $k(rd)=u$. Thus $k,\ell\le3$; count one on either side gives $u=1$.
+
+If $k=2$, the connected edge components of the second-gap proof have
+four vertices, because $2-2/N=3/2$. If $\ell=2$, the same applies to
+$T^*$. In either case the setwise stabilizer $L$ of one component is
+compact and open: it is the union of four cosets of a compact open
+vertex stabilizer. Its transitive permutation image $F\le S_4$ on the
+vertices cannot be the regular Klein four-group, in which the orbit of
+any pair of vertices is a matching. Indeed all component edges are in
+one $L$-orbit, since they are in one $G$-orbit and edges determine their
+components.
+
+It remains to treat $k=\ell=3$. Every vertex of $X$ sees three columns.
+Write $N_x$ for the number of selected columns there. The incidence
+calculation gives $N_x\in\{1,2,3\}$, $\mathbb E N_x=3/2$ and
+$\Pr(N_x=1)\le rd=1/2$. Hence
+$3/2=2-\Pr(N_x=1)+\Pr(N_x=3)$ forces $\Pr(N_x=3)=0$.
+The three columns are therefore dependent. Otherwise their three coordinate
+vectors have independent projections under $q$, so the determinantal
+inclusion probability is strictly positive. They are pairwise
+nonproportional, so every coefficient of their dependence is nonzero.
+
+Fix one vertex $x$. Apart from $x$, its three incident columns have six
+nonzero coordinates counted with multiplicity. Each further vertex
+occurs at least twice by the dependence. If two vertices each occur
+three times, then all three columns have exactly the same three
+vertices. All their row and column degrees are exhausted, so this
+is a whole component. All such components are translates, giving
+$u=3(\dim W/3)=\dim W$, with $W$ the span on the component, impossible.
+Otherwise there are three further vertices $a,b,c$ each used twice.
+The three supports can be written $xab,xac,xbc$. The third column at
+$a$ is dependent with the first two, so must use both $b$ and $c$ to
+cancel their nonzero coefficients; its support is $abc$. All four
+vertices and columns are exhausted. The local span has dimension two
+since every triple of the four columns is dependent. Its component
+stabilizer $L$ is compact open and transitive on the four vertices:
+any $g$ sending one of those vertices to another preserves the whole
+component, and $L$ is a union of four cosets of a vertex stabilizer.
+
+In any case a transitive subgroup $F\le S_4$ is isomorphic to $C_4$,
+the regular Klein four-group, a dihedral group of order eight, $A_4$,
+or $S_4$: its order is $4,8,12$ or $24$, a Sylow $2$-subgroup
+is conjugate to the symmetries of a square, and the unique index-two
+subgroup of $S_4$ is $A_4$. Apart from
+the Klein case it contains $C_4$ or equals $A_4$. Taking the inverse
+image of that subgroup gives the required compact open quotient.
+
+If $F$ is the Klein four-group in the remaining four-triple case,
+let $W$ be the two-dimensional span on this component. The four
+coordinate functionals on $W$ give distinct projective lines, since
+the four coordinates have distinct zero patterns on the four columns.
+The unitary representation of $L$ on $W$ has projective image $F$:
+a map fixing three distinct projective lines in dimension two is
+scalar, and the four lines carry the given faithful $F$-action.
+This gives condition 2.
+Conversely, $C_4$ acting regularly on four points, and $A_4$ acting
+on four points, each have a pair whose orbit graph is connected
+(a cycle and the complete graph, respectively). The orbit of the
+difference of the two point indicators spans the three-dimensional
+zero-sum subspace of this four-point permutation module. Pull the function
+back to the compact open subgroup along its map to the four-point
+homogeneous space and extend by zero. The support has half the
+subgroup's measure, and the local orbit dimension is three, giving
+$u=3/2$ after normalization.
+
+For condition 2 let $\pi:L\to U(2)$ have projective image $V_4$ and put
+$Z=\{g\in L:\pi(g)\text{ is scalar}\}$. Choose a unit vector $v$ off
+the eigenlines of representatives of the three nonidentity projective
+classes, and a unit $w\perp v$. Then $w^*\pi(g)v=0$ precisely when
+$g\in Z$. Its support in $L$ has relative measure $3/4$. The
+representation is irreducible, since a reducible unitary group in
+dimension two is simultaneously diagonal and its projective diagonal
+circle has only one involution. Thus $\pi(L)w$ spans two dimensions
+and $z\mapsto [g\mapsto z^*\pi(g)v]$ is injective, since $\pi(L)v$
+also spans. The coefficient's left orbit span has dimension two.
+Extending by zero gives $u=(3/4)\cdot2$.
+
+To obtain the fixed list of quotient targets, put $A=\pi(L)$ under
+condition 2. If $A$ is finite, a Sylow $2$-subgroup of $A$ maps onto
+$V_4$, since its image has odd index. That Sylow subgroup is
+nonabelian by simultaneous diagonalization. A nonabelian finite
+$2$-group contains an element of order four, since groups of exponent
+two are abelian. The inverse image in $L$ of its cyclic subgroup is
+compact open and surjects onto $C_4$. In particular this applies whenever
+$G$ is totally disconnected: $L$ is then profinite, and the preimage
+of an identity neighborhood containing no nontrivial subgroup in $U(2)$
+contains an open subgroup of $L$, which $\pi$ kills.
+
+If $A$ is infinite, its closed scalar subgroup is infinite because it
+has index four, hence is the whole circle. Consequently $A$ is the
+full inverse image of its projective Klein four-group. To identify
+it, choose a nonscalar lift of a projective involution. Its square
+is scalar, so after unitary conjugacy and scalar multiplication it is
+$D=\operatorname{diag}(1,-1)$. A lift $B$ of an independent
+involution satisfies $DB=\zeta BD$; determinants give $\zeta=\pm1$.
+If $\zeta=1$, both matrices are diagonal and cannot give independent
+projective involutions. Thus $B$ is off-diagonal. Its two off-diagonal
+entries have modulus one, and diagonal conjugation and scalar
+multiplication put both equal to one. The scalar circle together with
+these two projective generators gives exactly $\mathbb T Q_8$, up to
+unitary conjugacy. Conversely its defining representation has projective
+image $V_4$. This proves the equivalences.
+
+\end{proof}
+
+\paragraph{Why the third target is needed.}
+For $G=\mathbb T Q_8$ the defining representation has projective image $V_4$, so the matrix coefficient constructed above has $u=3/2$. Every open subgroup contains the scalar circle, and every continuous homomorphism to a finite group kills that connected subgroup. The remaining quotient is a subgroup of $V_4$ and has neither $C_4$ nor $A_4$ as a quotient.
+
+\section*{5. The complete first-value test for locally compact abelian groups}
+
+Let $G$ be a nontrivial second-countable locally compact abelian group with a compact open subgroup. Define $q(G)$ to be the smallest integer $q\ge3$ such that some compact open subgroup admits a continuous quotient $C_q$. Set $q(G)=\infty$ if no such integer exists, and use $2/\infty=0$.
+
+\begin{theorem}
+The smallest uncertainty value strictly above one is
+\[
+                          2-\frac{2}{q(G)}.
+\]
+The finite possibilities for $q(G)$ are $3$, $4$, and the odd primes greater than $3$.
+\end{theorem}
+
+\begin{proof}
+Every finite cyclic group of order at least three has a quotient of order four or of odd prime order. Order $q<\infty$ gives a witness: lift the difference of two adjacent point indicators on $C_q$ to the compact open subgroup and extend by zero. On $C_q$ this function has two support points and exactly $q-1$ nonzero Fourier coefficients. Lifting multiplies the measure of each point by the same factor that divides the local orbit density. Extension by zero to an open supergroup preserves the product, because different cosets carry orthogonal translated orbit spans. The witness therefore has $u=2(q-1)/q$ on $G$ after normalization. The two gaps from \cite{gaps} give the lower bound for $q=3,4$: the possibility $4/3$ is excluded for $q=4$, since in abelian groups a subgroup of index three gives a cyclic quotient.
+
+Now let $q=p\ge5$ be prime, or let $p=\infty$. Suppose
+$1<u<2-2/p$. The structural bound of \cite{gaps} for $u<2$ gives a compact open right ray stabilizer $K$, and $S$ consists of $k$ cosets of $K$, with $u\ge 2k/(k+1)$. Thus $k\ge2$ and, for finite $p$, $k\le p-2$. Translate one occupied coset to $K$. The finitely many cosets in the support generate a finitely generated subgroup $A$ of the discrete abelian group $G/K$. Its inverse image $L$ in $G$ is open and contains the support, so we may work on $L$ by the orthogonal-coset argument above.
+
+The character through which $K$ acts on $f$ extends to $L$. Indeed a character on a subgroup of an abelian group extends algebraically to the whole group because the circle is divisible, and this extension is continuous because $K$ is open. Multiplication by a suitable character makes $f$ invariant under $K$ and preserves both support and orbit density. Identify the $K$-invariant functions on $L$ with $\ell^2(A)$ using the orthonormal basis $m(K)^{-1/2}1_{x+K}$. The orbit projection now has diagonal equal to $m(K)d(V)$, by localizing to $K$. The Fourier transform on the discrete group $A$ identifies this diagonal with the normalized Haar measure of the nonzero set of the Fourier transform of the descended function $F$. Thus
+\[
+               u=k\,\Pr_{\widehat A}(\widehat F\ne0).
+\]
+
+Write $A=E\times B$, where $E$ is its finite $2$-primary subgroup and $B\simeq\mathbb Z^r\times D$ with $D$ of finite odd order. Every finite cyclic subgroup of $A$ lifts to a compact open subgroup of $L$ and hence of $G$ with that cyclic quotient. In particular $E$ is elementary abelian. Every prime dividing $|D|$ is at least $p$ when $p<\infty$; $D$ is trivial when $p=\infty$.
+
+Let $m$ be the number of occupied $B$-coordinates of $F$, and let $t$ be the smallest support size of the corresponding nonzero functions on $E$. Then $k\ge mt$. If $m=1$, the product equals the uncertainty product of a function on the elementary abelian group $E$, for which there is no value in $(1,2)$ by the binary theorem. Assume $m\ge2$. For at least a fraction $1/t$ of the characters of $E$, the Fourier transform of the smallest slice is nonzero, by the ordinary support uncertainty inequality. At each such character the remaining function on $B$ is nonzero and supported on at most $m$ points.
+
+For $p<\infty$, any such function on $B$ has a Fourier transform nonzero on at least a fraction $(p+1-m)/p$ of $\widehat B$. Indeed after transforming the $\mathbb Z^r$ variable, the coefficients on $D$ are Laurent polynomials on the torus. Away from a Haar-null set, at least one and at most $m$ coefficients are nonzero. If $D$ is nontrivial, apply Meshulam's inequality for the consecutive divisors $1$ and $p'$ of $|D|$, where $p'\ge p$ is its least prime divisor. With $a\le m\le k<p$ nonzero coefficients it gives a Fourier-support fraction at least $(p'+1-a)/p'\ge(p+1-m)/p$. For trivial $D$ the fraction is one, which also handles $p=\infty$. See \cite{Mesh}.
+
+Multiplication of the two fractions gives $u\ge m(p+1-m)/p$ when $p<\infty$. For $2\le m\le p-2$ this is at least $2(p-1)/p$, since $(m-2)(p-1-m)\ge0$. When $p=\infty$ we get $u\ge m\ge2$. Both inequalities contradict the assumed range.
+
+It remains to attain two for $q=\infty$. If a compact open subgroup $H$ is nontrivial, take on $H$ a sum of two distinct characters with unequal nonzero coefficient moduli, and extend by zero. Its support is $H$ and its orbit there has dimension two. If $H=\{0\}$ then $G$ is discrete; the sum of two distinct point masses with unequal nonzero coefficient moduli has a nowhere-zero Fourier transform and $u=2$.
+\end{proof}
+
+The trivial group has the single value one. If $G$ has no compact open subgroup, the local finite-dimensional orbit lemma for finite uncertainty implies that every unit vector has $u=\infty$.
+
+\section*{6. Connected groups}
+On a connected noncompact group the product is infinite for every unit vector. Indeed, finite uncertainty implies existence of a compact open subgroup by the local-span theorem in \cite{eq}. A connected group has only itself as an open subgroup.
+
+For a compact connected group $G$, normalize Haar measure to one. The set of finite products is exactly
+\[
+ \left\{\sum_{\pi\in\widehat G}d_\pi r_\pi:
+  0\le r_\pi\le d_\pi,\ r_\pi\in\mathbb Z,\ 
+ 0<\#\{\pi:r_\pi\ne0\}<\infty\right\},
+\]
+where $d_\pi=\dim\pi$. Indeed, finite orbit dimension makes $f$ a finite sum of matrix coefficients by Peter--Weyl. It factors through the joint image of the finitely many representations involved, which is a compact connected matrix Lie group. A nonzero such coefficient sum is real analytic there and has a Haar-null zero set \cite{zero}. This holds on $G$ by pushforward of Haar measure. Thus $m(S_f)=1$ and $u_G(f)=\dim V_f$. In the Peter--Weyl decomposition each Fourier matrix of rank $r_\pi$ contributes $d_\pi r_\pi$ to the orbit dimension \cite{AR}. Any finite list of admissible ranks is realized by prescribing the Fourier matrices.
+
+In particular $SU(2)$ has every positive integer as a finite value; $SO(3)$ has exactly $1,3,4,5,\ldots$. Their irreducible complex representations have respectively all positive dimensions and all odd positive dimensions \cite{Bakic}. For $SO(3)$, one copy of the trivial representation added to any odd dimension at least three realizes the even integers at least four. The two groups have the same Lie algebra, but their first strict values are two and three.
+\begin{thebibliography}{9}\small
+\bibitem{eq} \href{https://hys-ops.github.io/fourier-kd-polytopes/orbit-uncertainty/01-foundations/KD_Orbit_Uncertainty_and_Unimodularity.pdf}{Full Fourier KD positivity, orbit uncertainty and unimodularity}, Sections 1--3.
+\bibitem{gaps} \href{https://hys-ops.github.io/fourier-kd-polytopes/orbit-uncertainty/01-foundations/Sharp_Gaps_and_Stability_for_Orbit_Uncertainty.pdf}{Sharp gaps and stability for orbit uncertainty}, Section 2.
+\bibitem{GGI} D. Goldstein, R. M. Guralnick and I. M. Isaacs, \href{https://arxiv.org/abs/math/0310169}{Inequalities for finite group permutation modules}, Trans. Amer. Math. Soc. 357 (2005).
+\bibitem{Mesh} R. Meshulam, \href{https://arxiv.org/abs/math/0312407}{An uncertainty inequality for finite abelian groups}, European J. Combin. 27 (2006), 63--67.
+\bibitem{BG} A. Bonami and S. Ghobber, \href{https://arxiv.org/abs/1003.5060}{Equality cases for the uncertainty principle in finite abelian groups}, Acta Sci. Math. (Szeged) 79 (2013), Proposition 11.
+\bibitem{Lyons} R. Lyons, \href{https://arxiv.org/abs/math/0204325}{Determinantal probability measures}, Publ. Math. IHÉS 98 (2003), 167--212.
+\bibitem{AR} G. Alagic and A. Russell, \href{https://arxiv.org/abs/math/0608702}{Uncertainty principles for compact groups}, Illinois J. Math. 52 (2008), 1315--1324.
+\bibitem{zero} B. Mityagin, \href{https://arxiv.org/abs/1512.07276}{The zero set of a real analytic function}, Math. Notes 107 (2020), 529--530.
+\bibitem{Bakic} P. Bakić, \href{https://www2.math.utah.edu/~bakic/files/6260_notes.pdf}{Representation theory}, lecture notes, sections on Peter--Weyl theory and compact Lie groups.
+\end{thebibliography}
+\end{document}

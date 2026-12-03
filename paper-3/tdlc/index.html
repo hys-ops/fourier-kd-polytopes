@@ -27,29 +27,16 @@
   </section>
   <section aria-labelledby="worked-examples">
     <h2 id="worked-examples">Worked examples and shorter tests</h2>
-    <p>These examples use the position measurements and central Fourier measurements of the manuscript. A shortcut for showing that the center is nonscalar need not compute the whole center or construct an extreme state.</p>
     <ol>
-      <li>
-        <p><strong>A central translation or a compact normal subgroup.</strong> A nonidentity element of the group center gives a nonscalar central unitary in the left regular representation. A nontrivial compact normal subgroup gives a nonscalar central projection by Haar averaging; the subgroup need not be open. Thus the <i>p</i>-adic Heisenberg group <span class="math">H<sub>3</sub>(ℚ<sub>p</sub>)</span>, with central translations in its last coordinate, has an infinite-rank extreme state by the manuscript's criterion. This group also occurs in <a href="https://arxiv.org/abs/1502.01789"><i>p</i>-adic Weyl quantization</a>. The KD conclusion is for the full regular representation, not for the fixed-central-character Schrödinger representation used in that work.</p>
-      </li>
-      <li>
-        <p><strong>Two <i>p</i>-adic affine groups with opposite answers.</strong> For ℚ<sub>p</sub> ⋊ p<sup>ℤ</sup>, multiplying frequency by powers of <i>p</i> preserves its unit part p<sup>−v<sub>p</sub>(ξ)</sup>ξ ∈ ℤ<sub>p</sub><sup>×</sup>. Multiplication by the indicator of any proper clopen unit set of positive measure and positive-measure complement supplies a nonscalar center projection. So an infinite-rank extreme state exists. With <em>all</em> dilations, ℚ<sub>p</sub> ⋊ ℚ<sub>p</sub><sup>×</sup>, the action on nonzero additive frequencies is instead free and transitive. Fourier transform in the additive coordinate identifies the regular algebra with the multiplication–translation crossed product on that single conull orbit. It is a type I factor, so the center is scalar and the extreme states have rank one.</p>
-      </li>
-      <li>
-        <p><strong>One compact-open corner is enough for PGL<sub>2</sub>(ℚ<sub>p</sub>).</strong> Let K = PGL<sub>2</sub>(ℤ<sub>p</sub>) and let e<sub>K</sub> average over <i>K</i>. The corner e<sub>K</sub> VN(G) e<sub>K</sub> is abelian by <a href="https://pmihes.centre-mersenne.org/articles/10.1007/BF02684781/">Satake's spherical Hecke theorem</a>. It is not one-dimensional: the identity double coset and the nearest-neighbor double coset give linearly independent operators. Since the center of this corner is Z(VN(G)) e<sub>K</sub>, this already proves that the full center is nonscalar. The full-group model therefore has an infinite-rank extreme state without needing the full Plancherel decomposition. A scalar corner alone would not prove the converse.</p>
-      </li>
+      <li><strong><i>p</i>-adic Heisenberg group:</strong> a single central translation proves the center is nonscalar, so infinite-rank extremes exist in the original model. <a href="files/KD_TDLC_Central_and_Heisenberg.pdf">Proof note (PDF)</a></li>
+      <li><strong>Two <i>p</i>-adic affine groups:</strong> powers of <i>p</i> preserve the unit part of a frequency and give infinite-rank extremes. All nonzero dilations merge the frequencies into one free orbit and give rank-one extremes only. <a href="files/KD_TDLC_Padic_Affine_Contrast.pdf">Proof note (PDF)</a></li>
+      <li><strong>PGL<sub>2</sub>(ℚ<sub>p</sub>):</strong> the commuting, nonscalar operators in one spherical corner prove the full center is nonscalar. There is no need to classify its entire spectrum. <a href="files/KD_TDLC_PGL2_Spherical_Corner.pdf">Proof note (PDF)</a></li>
     </ol>
   </section>
   <section aria-labelledby="tree-quantum-walk">
-    <h2 id="tree-quantum-walk">A separate position–energy test on the Bruhat–Tits tree</h2>
-    <p>For PGL<sub>2</sub>(ℚ<sub>2</sub>), the spherical vertex space is the infinite 3-regular Bruhat–Tits tree. The <a href="https://archive.mpim-bonn.mpg.de/id/eprint/1904/1/preprint_1996_157.pdf#page=6">nearest-neighbor Hecke operator</a> is the unweighted adjacency <i>A</i>, the Hamiltonian of the <a href="https://arxiv.org/abs/0912.0232">continuous-time walk on a homogeneous tree</a>. Here the position tests are vertices of <i>G/K</i>, and the energy tests are the spectral projections of <i>A</i>. This is a vertex model, not the full L<sup>2</sup>(G) state space.</p>
-    <p>On three consecutive vertices, take the following density matrix (zero elsewhere), with <i>c</i> = 4√6/3:</p>
-    <pre aria-label="Three-site density matrix">          [ 1    √3   1  ]
-ρ = 1/(2+c) [ √3   c    √3 ]
-          [ 1    √3   1  ]</pre>
-    <p>It is positive of rank two: the antisymmetric endpoint vector is in the kernel and the remaining 2 × 2 block is positive definite since <i>c</i> &gt; 3. Relative to the vertex spectral measure, the KD energy densities at the two endpoints are (E + √3)<sup>2</sup> / [6(2 + c)], and the middle density is [c + (2√3/3)E] / (2 + c). They follow from the distance-zero, one and two spectral kernels 1, E/3, and (E<sup>2</sup> − 3)/6, obtained by counting length-one and length-two walks from a vertex; all other position rows vanish. Both densities are nonnegative on [−2√2, 2√2].</p>
-    <p><strong>What changes with the energy resolution?</strong> In a KD-positive midpoint decomposition, both terms must have support in the same two-dimensional range. Ordered reality makes their middle-to-endpoint entry real. The interior double zero at E = −√3 and the middle-row zero at E = −2√2 then force the entries to be in the same proportions as ρ; trace one fixes the scale. The state is therefore extreme with the full energy spectrum. For a finite partition into positive-spectral-measure energy bins (ignoring null bins), those tests instead have strictly positive integrals at the three supported positions. A sufficiently small nonzero, real, trace-zero perturbation within that same range now gives a nontrivial KD-positive midpoint decomposition.</p>
-    <p><a href="https://doi.org/10.1038/s41567-023-02075-7">Optical simulations of tree lattices</a> provide a related physical platform. They do not measure this KD effect. The calculation above is a prediction about the specified infinite-tree model, not an experimental result or a transfer of the full-group infinite-rank theorem to the vertex model.</p>
+    <h2 id="tree-quantum-walk">Tree quantum walk: energy resolution matters</h2>
+    <p>On three adjacent sites of the 3-regular Bruhat–Tits tree, a rank-two state is extreme with the full energy measurement but stops being extreme when energies are grouped into finitely many bins. <a href="files/KD_TDLC_Tree_Energy_Resolution.pdf">State, calculation and proof (PDF)</a></p>
+    <p>This is a separate vertex-space result, not an experimental observation or a transfer of the full-group infinite-rank theorem.</p>
   </section>
   <section aria-labelledby="proof">
     <h2 id="proof">How the proof works</h2>

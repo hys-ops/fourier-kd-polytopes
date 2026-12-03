@@ -1,0 +1,219 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=25mm,top=21mm,bottom=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\setmainfont{Latin Modern Roman}\setmathfont{Latin Modern Math}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Full Fourier KD positivity, orbit uncertainty and unimodularity},pdfauthor={}}
+\setlength{\emergencystretch}{1.25em}\raggedbottom
+\begin{document}
+\begin{center}{\Large\bfseries Full Fourier KD positivity, orbit uncertainty\\ and unimodularity\par}\end{center}
+\noindent
+For the regular representation of a second-countable locally compact group, full Kirkwood--Dirac positivity of a vector state amounts to equality in a support uncertainty inequality. Close to equality, every ordered joint value is close to the product of its marginals. For totally disconnected groups the collection of vectors with finite uncertainty detects unimodularity. The equality theorem also applies to ergodic measure-preserving actions.
+\section*{1. Equality for ergodic actions}
+Let a second-countable locally compact group $G$ act ergodically by measure-preserving transformations on a standard, $\sigma$-finite measure space $(X,\mu)$. Assume its Koopman representation $U_g f(x)=f(g^{-1}x)$ is strongly continuous. For a unit vector $f$ set $S=\{f\ne0\}$ modulo null sets, $V=\overline{\operatorname{span}}\{U_gf:g\in G\}$, and let $P$ be the projection onto $V$. Position tests are the multipliers $M_E$; Fourier tests are all projections $Q$ of $U(G)''$, tested individually. A density $\rho$ is fully KD-positive if $\operatorname{Tr}(\rho Q M_E)\in[0,\infty)$ for every $E,Q$. Inner products are linear in the second variable.
+
+For an orthonormal basis $(v_j)$ of $V$ put $D(x)=\sum_j|v_j(x)|^2$. The identity
+\[
+       \int_E D\,d\mu=\|M_EP\|_{\rm HS}^2
+                     =\operatorname{Tr}(M_E P M_E)
+\]
+holds with extended values. The trace formula determines $D$ uniquely almost everywhere by $\sigma$-finiteness, including its possibly infinite values. For the left regular representation it is Rumin's local trace density \cite[Prop.~1.4]{Rumin}. Since $(U_gv_j)$ is another basis, $D$ is invariant modulo null sets and hence is a constant $d(V)\in(0,\infty]$. As $M_S P M_S$ fixes $f$, its trace gives
+\[
+                         \mu(S)d(V)\ge1 .
+\]
+
+\paragraph{Theorem.} Equality holds exactly when $|f\rangle\langle f|$ is fully KD-positive. Equivalently, each translate of $f$ is either proportional to $f$ or supported off $S$ modulo null sets.
+
+\begin{proof}
+At equality, $\mu(S)<\infty$ and the positive contraction $M_S P M_S$ of trace one equals $|f\rangle\langle f|$. Hence $M_SV=\mathbb C f$. If $M_SU_gf\ne0$, its proportionality to $f$ gives $S\subseteq gS$ modulo null sets. Equal finite measures imply $S=gS$ and global proportionality. The disjoint-or-proportional condition gives
+\[
+       \langle M_E f,U_g f\rangle=\|M_E f\|^2\langle f,U_g f\rangle .
+\]
+Normality extends this identity to the whole von Neumann algebra, proving KD positivity.
+
+Conversely choose a countable dense subgroup $\Gamma\le G$. It has the same operator algebra and is ergodic since invariance of $E$ amounts to commutation of $M_E$ with all $U_g$. KD positivity makes $T\mapsto\langle M_E f,Tf\rangle$ positive on the algebra, of norm $\int_E|f|^2$. Consequently $|(Tf)(x)/f(x)|\le\|T\|$ almost everywhere on $S$ for each $T$. Apply this simultaneously to rational complex linear combinations of the $U_g$, $g\in\Gamma$. After deleting a null set, evaluation extends by continuity to a unital contraction, hence a state on their unital $C^*$-algebra. Thus $\phi_x(g)=f(g^{-1}x)/f(x)$ is normalized positive definite on $\Gamma$. The measurable invariant function $\sup_{g\in\Gamma}|f(g^{-1}x)|$ is constant; on $S$ it equals $|f(x)|$. Therefore $|f|$ has constant positive value on $S$, and $|\phi_x(g)|\in\{0,1\}$. All countably many translates of exceptional sets may be discarded.
+
+For each such $x$, the unit-modulus locus $H_x$ of $\phi_x$ is the stabilizer of a line in its unitary coefficient representation, and $\phi_x|_{H_x}$ is a character. If $y=g^{-1}x\in S$, then $g\in H_x$ and $\phi_y(h)=\phi_x(gh)/\phi_x(g)=\phi_x(h)$ for every $h\in\Gamma$. Thus $x\mapsto\phi_x\in\mathbb C^\Gamma$ is constant almost everywhere on $S$: every measurable level set invariant under returns to $S$ is the intersection of $S$ with its $\Gamma$-saturation, which is null or conull. Apply this to a countable basis of the target. For each $g\in\Gamma$, $M_S U_g f$ is consequently zero or a unimodular multiple of $f$. It follows that $M_S V=\mathbb C f$, since the $\Gamma$-orbit spans $V$ densely. Thus $M_S P M_S=|f\rangle\langle f|$, proving equality.
+\end{proof}
+
+On a probability space, integrating $D$ gives $d(V)=\dim V$. In a weakly mixing probability-preserving action, constants exhaust the finite-dimensional subrepresentations. The only fully KD-positive vector state is therefore the constant vector state.
+
+\newpage
+
+\section*{2. Group translations and the uncertainty defect}
+For $X=G$ take left Haar measure $m$, write $\lambda$ for left translation, and set
+\[
+     u(f)=m(S)d(V),\qquad
+     d(V)=\frac{\operatorname{Tr}(M_EP_VM_E)}{m(E)}
+            \quad(0<m(E)<\infty).
+\]
+The denominator may be chosen using any measurable set $E$ of finite positive measure; the numerator may be infinite. Haar normalization cancels in $u(f)$. For a finite group with counting measure, $d(V)=\dim V/|G|$. This recovers the support inequality of Goldstein, Guralnick and Isaacs \cite{GGI}. Compact-group versions and quantum-group support inequalities have been studied in \cite{AR,JLW}. The local trace definition applies directly to nonunimodular groups.
+
+\paragraph{The equality vectors.}
+At $u(f)=1$ Section~1 shows that $\lambda(g)f$ and $f$ have disjoint supports or span the same line. The subgroup $H$ stabilizing that line is open: the absolute value of $\langle f,\lambda(g)f\rangle$ is continuous, takes only zero and one, and equals one precisely on $H$. It is compact because regular coefficients vanish at infinity. On $H$ the action on the line is a continuous unitary character. Since $|f|$ is left $H$-invariant, averaging over $H$ gives a representative constant on each right coset. Two nonzero cosets $Hx,Hy$ would give an overlap for $g=yx^{-1}$: the open sets $gHx$ and $Hy$ both contain $y$. This forces $g\in H$, so the cosets coincide. The eigenvector relation on that coset, or character averaging there, gives
+\[
+ f(hx)=c\chi(h),\qquad f=0\ \text{off }Hx,\qquad
+ |c|=m(Hx)^{-1/2}
+\]
+for a continuous character $\chi$ of $H$, up to null sets. Conversely, translates of such a function are disjoint or proportional. Section~1 gives full KD positivity and $u(f)=1$. In a unimodular group, Russo's Theorem~1 \cite{Russo} consequently identifies these same unit vectors as the equality cases of the unit-constant noncommutative Hausdorff--Young inequality at any interior exponent $1<p<2$ (on its $L^p$ domain).
+
+\paragraph{A bound for every ordered joint value.}
+The following argument works in Section~1 as well. Write $e=|f\rangle\langle f|$ and $P=P_V$.
+If $u(f)=1+\delta<\infty$, then
+\[
+ \big\|(M_S-e)(P-e)\big\|_{\rm HS}^2=\delta.
+\]
+This follows from $M_Se=Pe=e$ and the trace formula. For a position projection $M_E$ and a Fourier projection $Q$, put $a=\|M_Ef\|^2$, $b=\|Qf\|^2$. The vectors $(M_E-a)f$ and $(Q-b)f$ belong to the ranges of $M_S-e$ and $P-e$, respectively. Their inner product, up to conjugation, is the deviation of the ordered value from $ab$. Hence
+\[
+ \big|\langle f,QM_E f\rangle-ab\big|
+ \le \min\{1,\sqrt\delta\}\sqrt{a(1-a)b(1-b)}
+ \le\tfrac14\sqrt\delta .
+\]
+The constant $1/4$ is attained for $G=C_2$, $f=(1,i)/\sqrt2$, $E$ a singleton and $Q$ the projection onto constant functions. Both marginals are $1/2$, the joint value is $(1\pm i)/4$, and $\delta=1$. The estimate controls each test simultaneously; it does not assert trace-norm proximity to an equality vector.
+
+\paragraph{The additive and affine $3$-adic groups.}
+For $(\mathbb Q_3,+)$, Section~3 gives finite $u(f)$ exactly for locally constant compactly supported functions. For $G=\mathbb Q_3\rtimes\mathbb Q_3^\times$ take $H=\mathbb Z_3\rtimes(1+3\mathbb Z_3)$ and $s_k=(0,3^{-k})$. The left Haar density is proportional to $db\, d^\times t/|t|_3$, so right translation by $s_k$ multiplies measure by $c=3^{-k}$. With the unitary $R$ of Section~3 and $a=c$, the normalized vector proportional to $(I-aR)^{-1}1_H$ has noncompact essential support $\bigcup_{n\ge0}Hs_k^n$ and uncertainty tending to one as $k\to\infty$. It is the change in the volumes of these translated sets that permits this behavior.
+
+\newpage
+\section*{3. Detecting unimodularity from finite uncertainty}
+Let $G$ be second-countable and locally compact, with left Haar measure $m$.
+For a unit vector $f$ write $S=\{f\ne0\}$ up to null sets, $V$ for its closed left-translation span,
+and $d(V)$ for the constant satisfying
+$\operatorname{Tr}(M_E P_V M_E)=m(E)d(V)$.
+Write $u(f)=m(S)d(V)$. A function has compact essential support if it vanishes almost everywhere outside a compact set.
+
+\paragraph{Local translation dimension.}
+If $u(f)<\infty$, there is a compact open subgroup $H$ such that
+\[
+ \dim\operatorname{span}\{\lambda(h)f:h\in H\}\le\lfloor u(f)\rfloor .
+\]
+Indeed, put $L=\lfloor u(f)\rfloor+1$ and $d=d(V)>0$. Since $1_S\in L^1(G)$,
+continuity under left translation gives an open identity neighborhood $U$ with
+$m(gS\setminus S)<(L/d-m(S))/(2L)$ for $g\in U$. If $L$ independent translates
+with translating elements in $U$ existed, their joint support $T$ would satisfy
+$m(T)d<L$, whereas $V\cap L^2(T)$ has dimension at least $L$ and at most
+$\operatorname{Tr}(M_T P_V M_T)$. Thus $W=\operatorname{span}\lambda(U)f$
+has dimension less than $L$. Choose a basis $\lambda(g_i)f$ with $g_i\in U$.
+All sufficiently small $h$ satisfy $hg_i\in U$ for every $i$, hence
+$\lambda(h)W=W$. The stabilizer $H$ of $W$ is therefore an open, closed subgroup.
+It is compact: each coefficient of the left regular representation vanishes at
+infinity, but for an orthonormal basis $w_i$ of $W$ the sum
+$\sum_i|\langle w_i,\lambda(h)f\rangle|^2$ equals one on $H$.
+Since $f\in W$, the dimension bound follows. In particular, $u(f)<2$ forces
+$f$ to transform by a character under some compact open subgroup.
+
+\paragraph{The unimodular case.}
+Suppose now that $G$ is totally disconnected and unimodular. The action of
+the profinite group $H$ on $W$ has finite image. Indeed, take an open normal
+subgroup of $H$ mapping inside an identity neighborhood in the unitary group
+of $W$ containing no nontrivial subgroup. The representation kernel thus contains a compact
+open subgroup $K$. Consequently $f$ has a representative constant on each
+right coset $Kx$: averaging over $K$ projects onto the $K$-fixed vectors and gives
+the average on each such coset. All these cosets have measure $m(K)$ by
+unimodularity. Finite $m(S)$ now forces only finitely many nonzero cosets.
+Conversely, a locally constant compactly supported function is right invariant
+under some compact open $J$: cover its compact open nonzero set by finitely
+many left cosets on which it is constant, and intersect their compact open
+subgroups. Right $J$-invariant functions form a left-invariant space with
+density $1/m(J)$, as seen from the normalized indicators of $gJ$. Hence every
+such function has finite uncertainty. Thus the nonzero vectors with finite uncertainty, up to normalization and equality almost everywhere, are precisely the nonzero Bruhat test functions $C_c^\infty(G)$. Finite-dimensional local translation spans also enter the theory of polynomial functions of Landstad and Van Daele \cite{LVD}.
+
+The same argument on a totally disconnected group without unimodularity
+still gives a left $K$-invariant representative when $u(f)$ is finite. With
+respect to right Haar measure all cosets $Kx$ have the same measure. Thus
+finite right Haar measure of $S$, in addition to finite $u(f)$, again forces
+compact support and local constancy. This explains the role of the choice
+of Haar measure in the next construction.
+
+\paragraph{The nonunimodular case.}
+Suppose $G$ has a compact open subgroup $H$ and is nonunimodular. Choose $s$
+with $c=m(Hs)/m(H)<1$ and let $R$ be the unitary right translation carrying
+supports $B$ to $Bs$, explicitly $(Rh)(x)=c^{-1/2}h(xs^{-1})$.
+It commutes with all left translations. Put $f_0=1_H/\sqrt{m(H)}$,
+$V_0=\overline{\operatorname{span}}\,\lambda(G)f_0$, and
+$U=(I-aR)^{-1}$ for $0<a<\sqrt c$. The normalized vector proportional
+to $Uf_0=\sum_{n\ge0}a^nR^nf_0$ has nonzero set
+$S=\bigcup_{n\ge0}Hs^n$. These cosets have distinct values $c^n$ under the continuous homomorphism
+$x\mapsto m(Hx)/m(H)$, so no compact set contains $S$
+up to null sets. Yet $m(S)=m(H)/(1-c)$.
+
+The orbit span is $U V_0$, a closed subspace since $U$ is boundedly invertible.
+An orthonormal basis of $R^n V_0$ is formed by normalized indicators of the
+partition $\{gHs^n:gH\in G/H\}$, so
+$\|M_E R^n P_{V_0}\|_{\rm HS}^2=m(E)/(c^n m(H))$. Summing the geometric
+series in Hilbert--Schmidt norm for finite-measure $E$, and using
+$P_{UV_0}\le\|U^{-1}\|^2 U P_{V_0}U^*$ (the restriction of $U$ to $V_0$
+is bounded below), gives
+\[
+  1<u(f)\le \frac{(1+a)^2}{(1-c)(1-a/\sqrt c)^2}.
+\]
+Strictness follows from the equality classification, since the support is
+not essentially compact. Replacing $s$ by positive powers makes $c$ arbitrarily
+small. Taking $a=c$ gives a noncompactly supported vector with
+$1<u(f)<1+\varepsilon$ for every $\varepsilon>0$. Thus among totally
+disconnected groups, for which a compact open subgroup always exists,
+the finite-uncertainty vectors agree with the Bruhat test space exactly
+when the group is unimodular.
+
+\newpage
+\section*{4. Equality for finite-dimensional subspaces}
+
+Let $0\ne W\subset L^2(G,m)$ have finite dimension $r$. Let $S$ be its essential support, the union up to null sets of the supports of an orthonormal basis. Write $V=\overline{\operatorname{span}}\,\lambda(G)W$, and denote the orthogonal projections onto $W,V$ by $R,P$, respectively. The local trace identity gives
+\[
+                       m(S)d(V)\ge r .
+\]
+Indeed $M_SPM_S$ fixes $W$ and has trace $m(S)d(V)$. Equality holds exactly for the following subspaces: for some compact open $H\le G$, some nonzero finite-dimensional left-$H$-invariant $V_0\subset L^2(H)$, and finitely many distinct left cosets $x_i H$,
+\[
+          S=\bigcup_{i=1}^k x_iH\pmod 0,\qquad
+          W=\bigoplus_{i=1}^k\lambda(x_i)V_0 .
+\]
+In that case $r=k\dim V_0$.
+
+\begin{proof}
+At equality, $0<m(S)<\infty$ and $M_SPM_S=R$. This implies $PM_S=M_SP=R$: $P$ fixes $W$, and $\|Pu\|^2=0$ for $u\in L^2(S)\ominus W$. Thus all $M_{gS}$ commute with $P$, and, since they commute with $M_S$, also with $R$. Their restrictions to $W$ are commuting projections. Choose a nonzero simultaneous eigenvector $u$ and put $A=\{u\ne0\}$. For each $g$, $1_S(g^{-1}x)$ is constant almost everywhere on $A$. By Tonelli, for almost all $x,y\in A$ one has $1_S(g^{-1}x)=1_S(g^{-1}y)$ for almost all $g$. Since $g\mapsto g^{-1}x$ preserves Haar measure classes, $x^{-1}y$ then belongs to the right period group
+\[
+                   H=\{h:1_S(\mathord\cdot h)=1_S\text{ a.e.}\}.
+\]
+This subgroup is closed by continuity of right translations on $L^2(G)$, including their modular normalization. Fixing a typical $x\in A$ places almost all of $A$ in $xH$, so $H$ has positive measure and is open. For $h\in H$ right translation preserves the finite nonzero measure of $S$ and hence its modular factor is one. Thus the normalized indicator of $S$ is fixed by the unitary right translations of $H$. Its coefficient for the right regular representation belongs to $C_0(G)$ and equals one on $H$, proving compactness.
+
+Averaging $1_S$ under $H$ gives a right-$H$-invariant representative, hence $S$ is a union of finitely many left $H$-cosets up to null sets. With this representative, translates of $S$ distinguish any two different cosets $xH,yH$: otherwise $1_S(t)=1_S(tx^{-1}y)$ for every $t$, contrary to $x^{-1}y\notin H$. The quotient $G/H$ is countable. For each one of its points, intersect countably many separating masks or their complements to isolate that point. Their position projections commute with $P$, so $P$ respects each coset. As $P$ commutes with all left translations, its ranges on the respective cosets are the translates of the left-$H$-invariant subspace $V_0=V\cap L^2(H)$. Now $W=M_S V$ gives the claimed decomposition and finite fiber dimension.
+
+Conversely, the translates of any such $W$ span the direct sum of the indicated fibers over all $G/H$. The common essential support of $V_0$ is all of $H$, by left invariance and nontriviality (the invariant support indicator on $H$ is constant). Consequently $M_SPM_S=R$, which gives equality.
+\end{proof}
+
+\paragraph{Mixed states.}
+At equality the flat state $R/r$ is fully KD-positive. Indeed $P$ commutes with every Fourier projection $Q$, and $P M_E R=R M_E R$ since $M_E R$ is supported on $S$. Thus its ordered trace is $r^{-1}\operatorname{Tr}((RQR)(RM_E R))\ge0$. The converse fails: on $G=\mathbb Z/4\mathbb Z$ with counting measure take $W$ spanned by the normalized indicator of $\{0,2\}$ and the unit vector $x\mapsto i^x/2$. These orthogonal coset-character vectors both give KD-positive pure states. Their equal mixture is $R/2$. Its essential support is $G$ and the translation span has dimension three (the two parity indicators and the character), giving $m(S)d(V)=3>2$.
+
+\newpage
+\section*{5. Mixed states for a totally ergodic transformation}
+Let $T$ preserve a standard probability space $(X,\mu)$ invertibly, and suppose that $T^n$ is ergodic for every $n\ge1$. Set $Uf=f\circ T$. A density operator $\rho$ has real ordered traces for every position projection and every projection of $\{U\}''$ if and only if $\rho U=U\rho$. In that case all the ordered traces are nonnegative.
+
+\begin{proof}
+Choose a spectral decomposition $\rho=\sum_j t_j|f_j\rangle\langle f_j|$ and put $F(x)=(\sqrt{t_j}f_j(x))_j$. This measurable field belongs to $L^2(X;\ell^2)$ since $\operatorname{Tr}\rho=1$. We take inner products linear in the second variable. For each measurable $E$, reality on projections implies that the bounded functional $A\mapsto\operatorname{Tr}(\rho M_E A)$ on $\{U\}''$ is Hermitian. Consequently $\operatorname{Tr}(\rho M_E A)=\operatorname{Tr}(\rho A M_E)$ throughout that algebra. For $A=U^n$, the first quantity is the integral over $E$ of
+\[
+            a_n(x)=\langle F(x),F(T^n x)\rangle,
+\]
+and the second is its integral over $T^{-n}E$. Cauchy--Schwarz justifies integrating the series. Hence $a_n$ is $T^n$-invariant and is constant almost everywhere for every $n\ge1$.
+
+Write $Z(y)=(F(y),F(Ty))$. For almost every $x$, the sequence $Z(T^n x)$, $n\ge1$, is dense in the support of the law of $Z$: apply ergodicity to the inverse images of all positive-measure balls in a countable base. At the same $x$, simultaneously $a_n(x)=a_n(Tx)$ for every $n\ge1$. By continuity on this support,
+\[
+      \langle F(x),F(y)\rangle=\langle F(Tx),F(Ty)\rangle
+             \qquad\text{for almost every }(x,y).
+\]
+Thus the Hilbert--Schmidt kernel of $\rho$ is invariant under $T\times T$, giving $\rho U=U\rho$. Conversely, if $\rho$ commutes with $U$, then $\rho Q$ is positive trace class for every projection $Q\in\{U\}''$, and $\operatorname{Tr}(\rho Q M_E)\ge0$.
+\end{proof}
+
+Every positive eigenspace of $\rho$ is finite dimensional and $U$-invariant. Ergodicity gives one-dimensional Koopman eigenspaces, since eigenfunctions have constant modulus and the ratio of two with the same eigenvalue is invariant. The normal KD-positive states are therefore precisely the probability mixtures of the Koopman eigenfunction projectors. For weakly mixing $T$ the constant-vector state is the only one.
+
+
+{\footnotesize\begin{thebibliography}{9}\setlength\itemsep{1pt}
+\bibitem{GGI} D. Goldstein, R. M. Guralnick and I. M. Isaacs, \href{https://doi.org/10.1090/S0002-9947-05-03927-9}{Inequalities for finite group permutation modules}, Trans. Amer. Math. Soc. 357 (2005), Theorem B.
+\bibitem{Rumin} M. Rumin, \href{https://arxiv.org/abs/0906.2902}{Spectral density and Sobolev inequalities for pure and mixed states}, arXiv:0906.2902.
+\bibitem{AR} G. Alagic and A. Russell, \href{https://arxiv.org/abs/math/0608702}{Uncertainty principles for compact groups}, J. Fourier Anal. Appl. 14 (2008).
+\bibitem{JLW} C. Jiang, Z. Liu and J. Wu, \href{https://doi.org/10.1016/j.jfa.2017.09.010}{Uncertainty principles for locally compact quantum groups}, J. Funct. Anal. 274 (2018), 2399--2445.
+\bibitem{Russo} B. Russo, \href{https://escholarship.org/uc/item/65k902bf}{The norm of the $L^p$-Fourier transform on unimodular groups}, Trans. Amer. Math. Soc. (1974), Theorem 1.
+\bibitem{LVD} M. B. Landstad and A. Van Daele, \href{https://arxiv.org/abs/2309.08319}{Polynomial functions for locally compact group actions}, arXiv:2309.08319.
+\end{thebibliography}}
+\end{document}

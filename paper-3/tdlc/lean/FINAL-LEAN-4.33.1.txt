@@ -1,0 +1,3 @@
+'KD3.paper_original_TDLC_central_KD_main_with_verified_Jordan' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -24,10 +24,10 @@ hys-ops directed the research into whether reusable tests from earlier work coul
 
 [Compact groups](https://hys-ops.github.io/fourier-kd-polytopes/paper-3/compact/) · [Countable discrete groups](https://hys-ops.github.io/fourier-kd-polytopes/paper-3/discrete/). Separate written classifications for the two stated classes. The [compact Lean replay](https://hys-ops.github.io/fourier-kd-polytopes/paper-3/compact/#lean-verification) verifies existence for all infinite nonabelian second-countable compact Hausdorff groups. The [discrete Lean replay](https://hys-ops.github.io/fourier-kd-polytopes/paper-3/discrete/#lean-verification) verifies the full countable discrete nonabelian classification.
 
-[Totally disconnected, noncompact nondiscrete groups](https://hys-ops.github.io/fourier-kd-polytopes/paper-3/tdlc/). For second-countable nonabelian groups in this class, a normal infinite-rank extreme state exists exactly when the group von Neumann algebra has nonscalar center. Written proof and companion notes; the main theorem is not formalized in Lean.
+[Totally disconnected, noncompact nondiscrete groups](https://hys-ops.github.io/fourier-kd-polytopes/paper-3/tdlc/). For second-countable nonabelian groups in this class, a normal infinite-rank extreme state exists exactly when the group von Neumann algebra has nonscalar center. Written proof and companion notes. The [Lean replay](paper-3/tdlc/lean/) checks both conclusions with five literature inputs left as explicit hypotheses.
 
 ## Orbit uncertainty: companion manuscripts
 
 [Manuscript index and proof dependencies](orbit-uncertainty/README.md) · [Public research page](https://hys-ops.github.io/fourier-kd-polytopes/orbit-uncertainty/)
 
-The full Fourier equality and compact-group inverse theorem below two are separate from Paper 3’s central Fourier classification. The collision, periodic-filter and product tests use their own hypotheses. The existing classification and its Lean status are unchanged.
+The full Fourier equality and compact-group inverse theorem below two are separate from Paper 3’s central Fourier classification. The collision, periodic-filter and product tests use their own hypotheses. These companion manuscripts do not change the scope of the central Fourier classification.

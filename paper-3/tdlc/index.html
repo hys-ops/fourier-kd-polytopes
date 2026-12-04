@@ -16,7 +16,8 @@
     <nav class="links downloads" aria-label="Research materials">
       <a href="files/Central_KD_TDLC.pdf">Read the manuscript (PDF)</a>
       <a href="files/Central_KD_TDLC_Source.zip">LaTeX and companion proofs (ZIP)</a>
-      <a href="files/SHA256SUMS">Checksums</a>
+      <a href="files/SHA256SUMS">Manuscript checksums</a>
+      <a href="files/KD3_Branch4_Lean_Replay.zip">Lean source and replay (ZIP)</a>
     </nav>
     <p><a href="#worked-examples">Worked examples</a> · <a href="#tree-quantum-walk">Tree quantum-walk example</a></p>
   </header>
@@ -44,7 +45,9 @@
   </section>
   <section aria-labelledby="status">
     <h2 id="status">Proof status</h2>
-    <p>This is a written research preprint with companion proof files. The main theorem has not been formalized in Lean, and independent review of the full argument is not recorded.</p>
+    <h3 id="lean-verification">Lean verification</h3>
+    <p>The version pinned to Lean 4.33.1 checks both conclusions of the main theorem, including the compact-open-normal case with ICC quotient, with five named literature inputs as explicit hypotheses. The proof of Jordan's theorem is imported and checked, not assumed. Independent human review of the full argument is not recorded.</p>
+    <p><a href="files/KD3_Branch4_Lean_Replay.zip">Download the replay</a> · <a href="https://github.com/hys-ops/fourier-kd-polytopes/tree/main/paper-3/tdlc/lean">Read the exact Lean statement and dependency notes</a> · <a href="files/KD3_Branch4_Lean_Replay.sha256">Replay checksum</a></p>
   </section>
   <footer><a href="../">Paper 3 overview</a> · <a href="../compact/">Compact groups</a> · <a href="../discrete/">Countable discrete groups</a></footer>
 </main>

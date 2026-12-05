@@ -43,17 +43,6 @@
     <h2 id="proof">How the proof works</h2>
     <p>The argument examines what the center does after compression to compact open subgroups. A nonscalar compression can distinguish representations on such a subgroup. If all such compressions are scalar, the proof instead uses how a central operator connects distinct cosets. The nonunit-scale case constructs growing orbital rectangles, repairs the ordered measurements and extracts an extreme state in the full KD-positive state space.</p>
   </section>
-  <section aria-labelledby="finite-permutation-layer-follow-up">
-    <h2 id="finite-permutation-layer-follow-up">Supplement: smaller permutation layers for conjugacy rigidity</h2>
-    <p>The finite-quotient representation arguments above motivated a separate group-theoretic follow-up to <a href="https://arxiv.org/abs/2611.39872">Pavel Solomatin’s work on conjugacy rigidity</a> (Lemma&nbsp;19 and Theorem&nbsp;20(ii)). This is not a consequence of the KD classification and is not used in its proof.</p>
-    <p><strong>Finite layer.</strong> Let <var>M</var> be an elementary abelian normal subgroup of a finite group <var>G</var>, and put Γ&nbsp;=&nbsp;<var>G</var>/<var>M</var>. In place of the regular module, take the faithful permutation module 𝔽<sub><var>p</var></sub>[Ω], where <var>p</var> is prime. If <var>b</var> points of Ω have trivial common pointwise stabilizer and <var>p</var>&nbsp;&gt;&nbsp;<var>b</var>&nbsp;+&nbsp;2, an isomorphism between subgroups containing <var>M</var> that preserves <var>M</var> and sends each cyclic subgroup of <var>M</var> to a <var>G</var>-conjugate induces conjugation in Γ. For example, for Γ&nbsp;=&nbsp;S<sub>4</sub> one may use four coordinates instead of 24, over 𝔽<sub>7</sub>.</p>
-    <details>
-      <summary>Proof idea and what it gives for the main rigidity theorem</summary>
-      <p>On the permutation basis, the restriction of the isomorphism permutes basis vectors up to scalar. Applying the cyclic-subgroup condition to a sum of two distinct basis vectors forces those scalars to coincide. Give the <var>b</var> base points and one extra point distinct successive powers of a generator of 𝔽<sub><var>p</var></sub><sup>×</sup>. This proper interval of powers cannot be shifted onto itself by a nontrivial scalar. Agreement on the base pins down one element of Γ; varying the extra point shows that the same element accounts for every coordinate. The action is faithful, so the induced isomorphism is conjugation.</p>
-      <p>In Theorem&nbsp;20(ii), cofinally many layers of this weaker kind suffice, with Gassmann-faithfulness unchanged. The argument still finds a conjugator in each finite quotient, and compactness supplies a single conjugator in the profinite group. The four-coordinate example is a strict improvement for an individual layer, not a new arithmetic example satisfying the cofinal hypothesis.</p>
-      <p>There is also a finite-group lift: if the extension over the source quotient is nonsplit and its first cohomology with coefficients in <var>M</var> vanishes, the isomorphism itself is conjugation in <var>G</var>, not just modulo <var>M</var>. After correcting by the quotient conjugator, the nonsplit extension class forces the common scalar to be 1. The remaining crossed homomorphism is then principal and is removed by conjugation by an element of <var>M</var>.</p>
-    </details>
-  </section>
   <section aria-labelledby="status">
     <h2 id="status">Proof status</h2>
     <h3 id="lean-verification">Lean verification</h3>

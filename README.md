@@ -26,6 +26,8 @@ hys-ops directed the research into whether reusable tests from earlier work coul
 
 [Totally disconnected, noncompact nondiscrete groups](https://hys-ops.github.io/fourier-kd-polytopes/paper-3/tdlc/). For second-countable nonabelian groups in this class, a normal infinite-rank extreme state exists exactly when the group von Neumann algebra has nonscalar center. Written proof and companion notes. The [Lean replay](paper-3/tdlc/lean/) checks both conclusions with five literature inputs left as explicit hypotheses.
 
+[Connected noncompact groups](https://hys-ops.github.io/fourier-kd-polytopes/paper-3/connected/) · [Mixed noncompact groups](https://hys-ops.github.io/fourier-kd-polytopes/paper-3/mixed/). In each class, an infinite-rank normal extreme exists exactly when an original normal KD-positive state assigns positive mass to both sides of a genuine central projection. The mixed-group result gives automatic existence when the nontrivial identity component is compact. These two notes provide written proofs.
+
 ## Orbit uncertainty: companion manuscripts
 
 [Manuscript index and proof dependencies](orbit-uncertainty/README.md) · [Public research page](https://hys-ops.github.io/fourier-kd-polytopes/orbit-uncertainty/)

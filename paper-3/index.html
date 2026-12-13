@@ -6,6 +6,18 @@
   <meta name="description" content="The same central splitting condition forces an infinite-rank extreme KD-positive state in all five classes of infinite second-countable locally compact nonabelian groups.">
   <title>Central splitting forces infinite rank | Fourier KD Paper 3</title>
   <link rel="stylesheet" href="style.css">
+<style>
+  .kd-equivalence{max-width:39rem;margin:1.2rem auto 1.65rem;padding:.7rem clamp(.12rem,2vw,1.2rem) 1rem;background:#eaf1f3;border:1px solid var(--rule);border-radius:.8rem}
+  .kd-equivalence svg{display:block;width:100%;height:auto;overflow:visible}
+  .kd-equivalence figcaption{margin:.65rem .5rem 0;text-align:center;color:var(--muted);font-size:.95rem}
+  .kd-vertex{font:750 25px system-ui,sans-serif;fill:#172b35}
+  .kd-equation{font:700 31px Georgia,serif;fill:#164e63}
+  .kd-top,.kd-arrows{fill:white}
+  .kd-arrows{font:700 29px system-ui,sans-serif}
+  .kd-details{margin:1.7rem 0}
+  .kd-details dd{margin:0 0 .9rem}
+  @media(max-width:430px){.kd-equivalence{margin-inline:-.15rem}.kd-vertex{font-size:27px}.kd-equation{font-size:34px}}
+</style>
 </head>
 <body>
 <main>
@@ -15,13 +27,52 @@
     <p class="lead">Five classes of nonabelian groups, one implication. Together the five proofs cover every infinite second-countable locally compact nonabelian group.</p>
     <p><a href="#proofs">Read the five proofs</a> · <a href="#verification">See what Lean verifies</a></p>
   </header>
+  <figure class="kd-equivalence" aria-labelledby="triangle-caption">
+    <svg viewBox="0 0 620 318" role="img" aria-labelledby="kd-triangle-title kd-triangle-desc">
+      <title id="kd-triangle-title">The three equivalent conditions</title>
+      <desc id="kd-triangle-desc">A strict central split, an infinite-rank simultaneous scalar compression, and an infinite-rank extreme state. Every pair is equivalent.</desc>
+      <g fill="none" stroke="#497a84" stroke-width="3">
+        <path d="M 151 218 L 310 88 L 469 218 Z"/>
+      </g>
+      <g fill="#164e63" stroke="#f2f5f6" stroke-width="3">
+        <circle cx="222" cy="160" r="22"/>
+        <circle cx="398" cy="160" r="22"/>
+        <circle cx="310" cy="258" r="22"/>
+      </g>
+      <g class="kd-arrows" text-anchor="middle"><text x="222" y="169">⇔</text><text x="398" y="169">⇔</text><text x="310" y="267">⇔</text></g>
+      <rect x="150" y="13" width="320" height="106" rx="18" fill="#164e63"/>
+      <rect x="12" y="206" width="268" height="104" rx="16" fill="#fff" stroke="#8baeb7" stroke-width="2"/>
+      <rect x="340" y="206" width="268" height="104" rx="16" fill="#fff" stroke="#8baeb7" stroke-width="2"/>
+      <g text-anchor="middle">
+        <text class="kd-vertex kd-top" x="310" y="52">Central split</text>
+        <text class="kd-equation kd-top" x="310" y="88">0 &lt; Tr(ρQ) &lt; 1</text>
+        <text class="kd-vertex" x="146" y="243">Scalar compression</text>
+        <text class="kd-equation" x="146" y="281">PV<tspan baseline-shift="sub" font-size="17">T</tspan>P = ℂP</text>
+        <text class="kd-vertex" x="474" y="243">Extreme state</text>
+        <text class="kd-equation" x="474" y="281">rank E = ∞</text>
+      </g>
+    </svg>
+    <figcaption id="triangle-caption">All three conditions are equivalent at the level of existence for the same group. The compression has infinite rank.</figcaption>
+  </figure>
   <section class="result" aria-labelledby="result">
-    <h2 id="result">The main result: yes implies existence</h2>
+    <h2 id="result">From a central split to infinite rank</h2>
     <p><strong>The question.</strong> Is there a normal trace-one KD-positive state that gives strictly positive mass both to a central Fourier projection and to its complement?</p>
-    <p><strong>If yes,</strong> the same group has a normal KD-positive state of infinite operator rank that is extreme in the <em>full</em> normal KD-positive state space. The state that supplies the split need not itself be the extreme state.</p>
+    <p><strong>When 0 &lt; Tr(ρQ) &lt; 1,</strong> the same group has a normal KD-positive state of infinite operator rank that is extreme in the <em>full</em> normal KD-positive state space. The state that supplies the split need not itself be the extreme state.</p>
     <p>The tests are the original ones in every case: all measurable position projections and all central projections of the left regular group von Neumann algebra.</p>
   </section>
 
+  <details class="kd-details">
+    <summary>Definitions and direction of proof</summary>
+    <dl>
+      <dt><strong>Central split</strong></dt>
+      <dd>There exist a normal trace-one KD-positive state ρ and a central projection Q with 0 &lt; Tr(ρQ) &lt; 1.</dd>
+      <dt><strong>Infinite-rank simultaneous scalar compression</strong></dt>
+      <dd>There is a normal trace-one KD-positive parent T with a strict central split. On its support, write R = T<sup>1/2</sup>B<sub>R</sub>T<sup>1/2</sup> for each admissible part R of T: both R and T − R must satisfy the original unnormalized KD tests. Let V<sub>T</sub> be the norm-closed complex linear span of the resulting positive contractions B<sub>R</sub>. One infinite-rank orthogonal projection P on the support satisfies PV<sub>T</sub>P = ℂP. The same P works for every part. This is the infinite-rank version of a <a href="https://arxiv.org/abs/1802.07394">quantum anticlique</a>.</dd>
+      <dt><strong>Infinite-rank extreme state</strong></dt>
+      <dd>There exists an extreme point E of infinite operator rank in the full set of normal trace-one KD-positive states.</dd>
+    </dl>
+    <p><strong>Proof route.</strong> The five proofs below go from a central split to an infinite-rank extreme state. Such a state supplies a compression on its own support: every admissible part is a scalar multiple of it. Conversely, a simultaneous scalar compression gives the split by definition and forces infinite rank in an extreme-state decomposition: no finite-rank member can contribute a positive scalar on the infinite-dimensional subspace. These are existence equivalences, not a claim that a prescribed state or central projection is preserved, or that the compression is constructed directly from the split in all five proofs.</p>
+  </details>
   <section aria-labelledby="proofs">
     <h2 id="proofs">How the five proofs establish the same conclusion</h2>
     <p>The result is uniform in its statement. The proofs use the structure available in each group class and do not require a single construction shared by all five.</p>

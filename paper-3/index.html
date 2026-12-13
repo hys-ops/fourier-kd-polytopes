@@ -1,2 +1,59 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Fourier KD positivity · Paper 3</title><link rel="stylesheet" href="style.css"></head><body><main><header><p class="eyebrow">Fourier KD positivity · Paper 3 · hys-ops</p><h1>Central Fourier KD positivity on nonabelian groups</h1><p class="lead">Written classifications for five classes of second-countable locally compact nonabelian groups.</p></header><section class="grid" aria-label="Research notes"><article class="card"><h2><a href="compact/">Compact groups</a></h2><p>For second-countable compact nonabelian groups, infinite rank occurs exactly when the group is infinite. <a href="compact/#lean-verification">Lean existence theorem for second-countable compact groups</a>.</p></article><article class="card"><h2><a href="discrete/">Countable discrete groups</a></h2><p>The discrete nonabelian classification: in an infinite group, one nonidentity finite conjugacy class is necessary and sufficient. <a href="discrete/#lean-verification">Full discrete classification in Lean</a>.</p></article><article class="card"><h2><a href="connected/">Connected noncompact groups</a></h2><p>Infinite-rank extreme states exist exactly when an original normal KD-positive state gives a genuine central projection and its complement positive mass.</p></article><article class="card"><h2><a href="tdlc/">Totally disconnected, noncompact nondiscrete groups</a></h2><p>Infinite rank occurs exactly when the group von Neumann algebra has nonscalar center, under the hypotheses of the note. <a href="tdlc/#lean-verification">Lean replay with five explicit literature hypotheses</a>.</p></article><article class="card"><h2><a href="mixed/">Mixed noncompact groups</a></h2><p>The same central splitting criterion holds for mixed groups. A nontrivial compact identity component always gives existence.</p></article></section><p>Each note uses the center of the left regular group von Neumann algebra as its Fourier measurement. The proofs are organized by group class.</p><footer><a href="../">Paper 1</a> · <a href="../paper-2/">Paper 2: abelian groups</a></footer></main></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The same central splitting condition forces an infinite-rank extreme KD-positive state in all five classes of infinite second-countable locally compact nonabelian groups.">
+  <title>Central splitting forces infinite rank | Fourier KD Paper 3</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">Fourier KD positivity · Paper 3 · hys-ops</p>
+    <h1>Central splitting forces infinite-rank extreme states</h1>
+    <p class="lead">Five classes of nonabelian groups, one implication. Together the five proofs cover every infinite second-countable locally compact nonabelian group.</p>
+    <p><a href="#proofs">Read the five proofs</a> · <a href="#verification">See what Lean verifies</a></p>
+  </header>
+  <section class="result" aria-labelledby="result">
+    <h2 id="result">The main result: yes implies existence</h2>
+    <p><strong>The question.</strong> Is there a normal trace-one KD-positive state that gives strictly positive mass both to a central Fourier projection and to its complement?</p>
+    <p><strong>If yes,</strong> the same group has a normal KD-positive state of infinite operator rank that is extreme in the <em>full</em> normal KD-positive state space. The state that supplies the split need not itself be the extreme state.</p>
+    <p>The tests are the original ones in every case: all measurable position projections and all central projections of the left regular group von Neumann algebra.</p>
+  </section>
+
+  <section aria-labelledby="proofs">
+    <h2 id="proofs">How the five proofs establish the same conclusion</h2>
+    <p>The result is uniform in its statement. The proofs use the structure available in each group class and do not require a single construction shared by all five.</p>
+    <div class="grid">
+      <article class="card">
+        <h3><a href="compact/">Compact</a></h3>
+        <p>Every infinite group in this class already has an infinite-rank extreme state. The proof uses separation of matrix coefficients or finite quotients, then lifts through compact kernels.</p>
+      </article>
+      <article class="card">
+        <h3><a href="discrete/">Countable discrete</a></h3>
+        <p>A central split entails a nonscalar center. In the discrete setting that requires a nonidentity finite conjugacy class, the condition used in the discrete existence theorem.</p>
+      </article>
+      <article class="card">
+        <h3><a href="connected/">Connected noncompact</a></h3>
+        <p>The split is exactly the existence criterion. The proof produces witnesses by phase localization or differential corrections in the original tests.</p>
+      </article>
+      <article class="card">
+        <h3><a href="tdlc/">Totally disconnected, noncompact, nondiscrete</a></h3>
+        <p>A split makes the center nonscalar. The proof finds infinite-rank extremes by analyzing compressions to compact open subgroups and transfer between their cosets.</p>
+      </article>
+      <article class="card">
+        <h3><a href="mixed/">Mixed noncompact</a></h3>
+        <p>The split is again exactly the existence criterion. The proof handles compact and noncompact identity components, including nonsplit extensions.</p>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="verification">
+    <h2 id="verification">Proof and verification status</h2>
+    <p>Each linked note contains its written proof. Lean verifies <a href="compact/#lean-verification">compact existence</a> and the <a href="discrete/#lean-verification">discrete classification</a>. The <a href="tdlc/#lean-verification">totally disconnected replay</a> takes five named literature results as explicit hypotheses. The connected and mixed results are written preprints, not fully Lean-formalized theorems. The five proofs are not a claim of a general decision algorithm for the initial question.</p>
+  </section>
+  <footer><a href="../">Paper 1</a> · <a href="../paper-2/">Paper 2: abelian groups</a></footer>
+</main>
+</body>
+</html>

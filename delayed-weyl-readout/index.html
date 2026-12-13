@@ -9,11 +9,21 @@
 :root{color-scheme:light;--ink:#1c2929;--muted:#455955;--line:#c7d8d0;--paper:#f3f7f5;--link:#14604d}*{box-sizing:border-box}body{margin:0;font:1rem/1.65 system-ui,sans-serif;background:var(--paper);color:var(--ink)}main{max-width:55rem;margin:auto;padding:clamp(1.2rem,5vw,4rem)}header{padding-bottom:1.35rem;border-bottom:1px solid var(--line)}h1{font:700 clamp(2.05rem,5.8vw,3.65rem)/1.08 Georgia,serif;letter-spacing:-.035em;margin:.35rem 0 1rem}h2{font-size:1.35rem;line-height:1.3;margin:0 0 .5rem}p{margin:.35rem 0 1rem}a{color:var(--link);text-underline-offset:.15em;overflow-wrap:anywhere}a:focus-visible{outline:3px solid #895714;outline-offset:4px}.kicker{font-size:.88rem;font-weight:720;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.byline,.note{color:var(--muted)}section{margin:1.8rem 0}.materials{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}.materials a{display:inline-flex;align-items:center;min-height:44px;padding:.35rem .7rem;border:1px solid var(--link);border-radius:.35rem;font-weight:700}.materials a:first-child{background:var(--link);color:#fff}.result{padding:1rem 1.2rem;border:1px solid var(--line);border-left:4px solid var(--link);background:white}ol,ul{padding-left:1.35rem}li+li{margin-top:.55rem}footer{border-top:1px solid var(--line);padding-top:1rem;color:var(--muted)}
 </style>
 <style id="opening-equation-style">
-.paper-opening-equation{box-sizing:border-box;display:block;max-inline-size:48rem;margin:1.05rem 0 1.25rem;padding:.75rem clamp(.75rem,2vw,1.05rem);border:1px solid #d3cdbf;border-inline-start:3px solid #46584a;border-radius:0;background:#f7f5ef;color:#252722;text-align:start}
-.paper-opening-equation .opening-kicker{display:block;font:650 .8rem/1.35 system-ui,sans-serif;letter-spacing:.025em;margin:0 0 .38rem;color:#3d4e40}
-.paper-opening-equation .opening-formula{display:block;font:400 clamp(1.13rem,2.7vw,1.52rem)/1.42 'Cambria Math','STIX Two Math',Georgia,serif;overflow-wrap:anywhere;margin:0}
-.paper-opening-equation .opening-caption{font:400 .93rem/1.5 system-ui,sans-serif;margin:.44rem 0 0;max-inline-size:68ch;color:#45463e}
+.paper-opening-equation{box-sizing:border-box;display:block;max-inline-size:48rem;margin:1.05rem 0 1.25rem;padding:.82rem clamp(.72rem,2vw,1.08rem);border:1px solid #d3cdbf;border-inline-start:3px solid #46584a;border-radius:0;background:#f6f4ed;color:#252722;text-align:start}
+.paper-opening-equation .opening-kicker{display:block;font:650 .88rem/1.35 system-ui,sans-serif;margin:0 0 .68rem;color:#36483b}
+.paper-opening-equation .opening-caption{font:400 .93rem/1.5 system-ui,sans-serif;margin:.62rem 0 0;max-inline-size:68ch;color:#45463e}
+.paper-opening-equation .eq-cell{min-inline-size:0;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;border:1px solid #b7bbae;background:#fdfcf8;padding:.62rem .32rem;text-align:center;color:#242823}
+.paper-opening-equation .eq-name{display:block;color:#3e5142;font:650 clamp(.69rem,2.7vw,.93rem)/1.22 system-ui,sans-serif;margin:0 .24rem .55rem;padding-bottom:.4rem;border-bottom:1px solid #d4d6cc}
+.paper-opening-equation .opening-formula{display:block;font:400 clamp(1.03rem,4.1vw,1.54rem)/1.43 'Cambria Math','STIX Two Math',Georgia,serif;overflow-wrap:anywhere;margin:0}
+.paper-opening-equation .eq-symbol{align-self:center;justify-self:center;margin:0;color:#3e5142;font:400 clamp(1.16rem,5vw,1.8rem)/1 'Cambria Math',Georgia,serif}
+.paper-opening-equation .eq-row{display:grid;grid-template-columns:minmax(0,1fr) clamp(1.25rem,7vw,2.5rem) minmax(0,1fr);align-items:stretch}
+.paper-opening-equation .eq-center{display:grid;gap:.72rem}
+.paper-opening-equation .eq-emphasis{border-color:#748477;background:#e8ede5}
+.paper-opening-equation .eq-conclusion{width:min(100%,34rem);margin-inline:auto}
+.paper-opening-equation .eq-line{display:block}
+.paper-opening-equation .eq-small{font-size:.81em;color:#4f594e}
 .paper-opening-equation sub,.paper-opening-equation sup{line-height:0}
+@media(max-width:365px){.paper-opening-equation .opening-formula{font-size:1rem}.paper-opening-equation .eq-name{font-size:.69rem}}
 </style>
 </head>
 <body>
@@ -23,7 +33,7 @@
 <h1>Delayed Weyl readout from identical quantum references</h1>
 <section class="paper-opening-equation" aria-label="The exact large-register limit">
 <strong class="opening-kicker">The exact large-register limit</strong>
-<div class="opening-formula">lim<sub>n→∞</sub> A<sub>r,n</sub> = max<sub>T totally isotropic</sub> B(T)</div>
+<div class="eq-row"><div class="eq-cell"><span class="eq-name">Optimal asymptotic advantage</span><div class="opening-formula">lim<sub>n→∞</sub> A<sub>r,n</sub></div></div><span class="eq-symbol" aria-label="equals">=</span><div class="eq-cell"><span class="eq-name">Copy-index optimization</span><div class="opening-formula">max<sub>T totally isotropic</sub> B(T)</div></div></div>
 <p class="opening-caption">At fixed odd prime local dimension, spectral profile and copy count r, a finite optimization over copy-index subspaces gives the best limiting advantage, even against arbitrary collective measurements.</p>
 </section>
 
